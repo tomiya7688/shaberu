@@ -13,6 +13,8 @@ const BAR_ORIGIN := Vector2(240, 600)
 const BAR_WIDTH := 800.0
 const BAR_HEIGHT := 30.0
 
+const JP_FONT: Font = preload("res://fonts/NotoSansJP-Variable.ttf")
+
 const COLOR_BG := Color(0.1, 0.12, 0.2)
 const COLOR_INK := Color(0.1, 0.1, 0.1)
 const COLOR_FACE := Color(1.0, 0.85, 0.3)
@@ -24,7 +26,6 @@ var _press_time: float = -1.0  # elapsed time when crouch was pressed; -1 = not 
 var _done: bool = false
 var _success: bool = false
 var _result_text: String = ""
-var _font: Font = null
 
 
 func handle_command(name: StringName, pressed: bool) -> void:
@@ -69,16 +70,8 @@ func _current_hold() -> float:
 	return 0.0 if _press_time < 0.0 else _elapsed - _press_time
 
 
-func _get_font() -> Font:
-	if _font == null:
-		var sys := SystemFont.new()
-		sys.font_names = PackedStringArray(["Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", "Meiryo", "Hiragino Sans", "sans-serif"])
-		_font = sys
-	return _font
-
-
 func _text(text: String, y: float, size: int, color: Color = COLOR_INK) -> void:
-	draw_string(_get_font(), Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, VIEW_SIZE.x, size, color)
+	draw_string(JP_FONT, Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, VIEW_SIZE.x, size, color)
 
 
 func _draw() -> void:

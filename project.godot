@@ -3,6 +3,7 @@ config_version=5
 [application]
 config/name="VoiceRunner"
 run/main_scene="res://game/main.tscn"
+config/icon="res://icon.svg"
 
 [audio]
 driver/enable_input=true
@@ -12,6 +13,10 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/handheld/orientation=0
+
+[gui]
+
+theme/custom_font="res://fonts/NotoSansJP-Variable.ttf"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
