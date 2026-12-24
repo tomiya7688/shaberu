@@ -252,3 +252,16 @@ func test_minigame_names_lists_hold_voice() -> String:
 		if n.ends_with(".gd") or n.ends_with(".uid"):
 			return "extension left on name " + n
 	return ""
+
+
+func test_fire_pillar_paints_and_validates() -> String:
+	var m := EditorModel.blank(40)
+	m.set_cell(9, 9, EditorModel.TOOL_CHARS["fire"])
+	m.set_cell(10, 9, EditorModel.TOOL_CHARS["fire"])
+	if m.count("F") != 2:
+		return "fire pillars are not repeatable (count %d)" % m.count("F")
+	m.set_cell(1, 1, "S")
+	m.set_cell(38, 1, "G")
+	if not m.problems().is_empty():
+		return "stage with F reported: " + str(m.problems())
+	return ""

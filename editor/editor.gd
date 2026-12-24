@@ -7,10 +7,10 @@ const MAIN_SCRIPT := "res://game/main.gd"
 const CELL_PX := 30
 const SCROLL_STEP := 3
 const KEY_SCROLL_STEP := 2
-const TOOL_ORDER := ["empty", "solid", "spike", "start", "goal", "key"]
+const TOOL_ORDER := ["empty", "solid", "spike", "start", "goal", "key", "fire"]
 const TOOL_LABELS := {
 	"empty": "空（消しゴム）", "solid": "床", "spike": "トゲ",
-	"start": "スタート (S)", "goal": "ゴール (G)", "key": "鍵 (K)",
+	"start": "スタート (S)", "goal": "ゴール (G)", "key": "鍵 (K)", "fire": "火柱 (F)",
 }
 const COLOR_BG := Color(0.10, 0.12, 0.20)
 const COLOR_GRID := Color(1, 1, 1, 0.08)
@@ -19,6 +19,7 @@ const COLOR_SPIKE := Color(0.85, 0.25, 0.25)
 const COLOR_START := Color(0.35, 0.85, 0.45)
 const COLOR_GOAL := Color(0.95, 0.85, 0.20)
 const COLOR_KEY := Color(1.0, 0.75, 0.10)
+const COLOR_FIRE := Color(1.0, 0.45, 0.10)
 const COLOR_ERROR := Color(1.0, 0.45, 0.45)
 
 ## The editor scene is freed while test play runs, so the session lives in statics.
@@ -113,7 +114,7 @@ func _build_ui() -> void:
 	var palette := VBoxContainer.new()
 	palette.custom_minimum_size.x = 180
 	mid.add_child(palette)
-	palette.add_child(_label("道具（数字キー 1〜6）"))
+	palette.add_child(_label("道具（数字キー 1〜7）"))
 	var group := ButtonGroup.new()
 	for i in TOOL_ORDER.size():
 		var key: String = TOOL_ORDER[i]
@@ -254,7 +255,7 @@ func _test_play() -> void:
 
 
 func _has_static_var(script: GDScript, var_name: String) -> bool:
-	for p in script.get_script_property_list():
+	for p in script.get_property_list():
 		if p["name"] == var_name:
 			return true
 	return false
@@ -347,7 +348,7 @@ func _input(event: InputEvent) -> void:
 		_scroll_by(-KEY_SCROLL_STEP)
 	elif k.keycode == KEY_RIGHT and not typing:
 		_scroll_by(KEY_SCROLL_STEP)
-	elif k.keycode >= KEY_1 and k.keycode <= KEY_6 and not typing:
+	elif k.keycode >= KEY_1 and k.keycode < KEY_1 + TOOL_ORDER.size() and not typing:
 		_select_tool_index(k.keycode - KEY_1)
 	else:
 		handled = false
@@ -461,6 +462,8 @@ func _draw_cell(origin: Vector2, ch: String, font: Font) -> void:
 		"K":
 			_map.draw_circle(origin + Vector2(CELL_PX, CELL_PX) * 0.5, CELL_PX * 0.4, COLOR_KEY)
 			_draw_letter(origin, "K", font)
+		"F":
+			_draw_marker(rect, COLOR_FIRE, "F", font)
 
 
 func _draw_marker(rect: Rect2, color: Color, letter: String, font: Font) -> void:
