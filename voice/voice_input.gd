@@ -1,9 +1,13 @@
 class_name VoiceInput
 extends Node
-## Turns vowel labels (one per ~30 ms frame) into game commands, and maps the keyboard to the same commands.
-## Commands: &"jump" (pressed=true only), &"turn" (pressed=true only), &"crouch" (true on start, false on end).
+## Turns vowel/sound labels (one per ~30 ms frame) into sound events and game commands.
+## Sounds: &"a" &"i" &"u" &"e" &"o" &"ya" &"yu" &"yo" &"n" &"shi" (ya/yu/yo = i then a/u/o within 150 ms).
+## Commands come from SOUND_COMMANDS only: pulse commands fire once at onset, hold commands are
+## pressed on onset and released when the sound ends (after a 90 ms dropout tolerance).
+## Keyboard (Space, Tab, Shift, Down, digit keys 1-0) is development-only: see keyboard_enabled.
 
-signal command(name: StringName, pressed: bool)
+signal command(cmd: StringName, pressed: bool)
+signal sound(label: StringName, pressed: bool)
 
 const FRAME_MS := 30.0
 const BUS_NAME := &"VoiceMic"
@@ -11,22 +15,49 @@ const RECORD_AUDIO_PERMISSION := "android.permission.RECORD_AUDIO"
 ## An onset label must be seen this many frames in a row before it counts (2 x 30 ms).
 const DEBOUNCE_FRAMES := 2
 ## A held label ends only after this many consecutive non-matching frames (3 x 30 ms = 90 ms),
-## so short dropouts inside a sustained vowel do not re-trigger.
+## so short dropouts inside a sustained sound do not re-trigger.
 const DROPOUT_FRAMES := 3
-## "i" followed by "a" within 150 ms (5 frames) is "ya" -> turn instead of jump.
+## A vowel after "i" within 150 ms (5 frames) is a "y" composite (ya/yu/yo) instead of a plain sound.
 const TURN_WINDOW_FRAMES := 5
+
+## The one place that maps sounds to game commands. "hold": true = pressed on onset, released at end.
+const SOUND_COMMANDS := {
+	&"a": {"name": &"jump", "hold": false},
+	&"n": {"name": &"big_jump", "hold": false},
+	&"e": {"name": &"stop", "hold": true},
+	&"o": {"name": &"crouch", "hold": true},
+	&"ya": {"name": &"turn", "hold": false},
+}
+## "i" followed by a vowel within the window: the composite sound that replaces the vowel.
+const Y_COMPOSITES := {&"a": &"ya", &"u": &"yu", &"o": &"yo"}
+## Keyboard debug mapping (development builds only).
+const DIGIT_SOUNDS := {
+	KEY_1: &"a", KEY_2: &"i", KEY_3: &"u", KEY_4: &"e", KEY_5: &"o",
+	KEY_6: &"ya", KEY_7: &"yu", KEY_8: &"yo", KEY_9: &"n", KEY_0: &"shi",
+}
+## Keys that hold a command while down (development builds only).
+const KEY_HOLDS := {KEY_DOWN: &"crouch", KEY_SHIFT: &"stop"}
+
+## Keyboard input is for development only. Tests may set this to false to check release behaviour.
+var keyboard_enabled := OS.is_debug_build()
+## False until a microphone capture is running (no permission, or no input device, keeps it false).
+var mic_available := false
+## Loudness (RMS) and pitch (Hz) of the last classified frame.
+var loudness := 0.0
+var pitch_hz := 0.0
 
 var _pending: StringName = &""
 var _pending_count := 0
 var _stable: StringName = &""
+var _run_composite := false
 var _miss := 0
 var _frame := 0
 var _last_i_frame := -1
 
-## Crouch is held by the keyboard Down key and/or by a voiced "u"; one crouch signal stream for both.
-var _key_crouch := false
-var _voice_crouch := false
-var _crouch_emitted := false
+var _held_voice := {}   # command name -> held by voice
+var _held_keys := {}    # command name -> held by keyboard
+var _emitted := {}      # command name -> last emitted state
+var _held_digits := {}  # keycode -> sound label currently pressed
 
 var _classifier := VoiceClassifier.new()
 var _capture: AudioEffectCapture
@@ -37,7 +68,15 @@ var _frame_samples := 0
 var _rate := 0.0
 
 
-# ---- state machine (no audio needed; drive it with push_frame in tests) ----
+# ---- state machine (no audio needed; drive it with push_frame / process_samples) ----
+
+## Classify one 30 ms frame of audio and feed the label into the state machine.
+func process_samples(frame: PackedFloat32Array, rate: float) -> void:
+	var label := _classifier.classify(frame, rate)
+	loudness = _classifier.loudness
+	pitch_hz = _classifier.pitch_hz
+	push_frame(label)
+
 
 func push_frame(label: StringName) -> void:
 	var idx := _frame
@@ -61,47 +100,86 @@ func push_frame(label: StringName) -> void:
 	if _pending != &"" and _pending_count >= DEBOUNCE_FRAMES and _pending != _stable:
 		_stable = _pending
 		_miss = 0
-		_transition(old, _stable, idx - _pending_count + 1)
+		_end_run(old)
+		_start_run(_stable, idx - _pending_count + 1)
 	elif _stable != &"" and _miss >= DROPOUT_FRAMES:
 		_stable = &""
-		_transition(old, &"", idx)
+		_end_run(old)
 
 
-func _transition(from: StringName, to: StringName, run_start: int) -> void:
-	if from == &"u":
-		_voice_crouch = false
-		_sync_crouch()
-	if to == &"u":
-		_voice_crouch = true
-		_sync_crouch()
-	elif to == &"a":
-		var ya := _last_i_frame >= 0 and run_start - _last_i_frame <= TURN_WINDOW_FRAMES
-		if ya:
-			command.emit(&"turn", true)
+func _start_run(label: StringName, run_start: int) -> void:
+	_run_composite = false
+	var ya_window := _last_i_frame >= 0 and run_start - _last_i_frame <= TURN_WINDOW_FRAMES
+	if ya_window and Y_COMPOSITES.has(label):
+		_run_composite = true
+		_pulse(Y_COMPOSITES[label])
+		return
+	sound.emit(label, true)
+	if SOUND_COMMANDS.has(label):
+		var spec: Dictionary = SOUND_COMMANDS[label]
+		if spec["hold"]:
+			_set_voice_hold(spec["name"], true)
 		else:
-			command.emit(&"jump", true)
+			command.emit(spec["name"], true)
 
 
-func _sync_crouch() -> void:
-	var want := _key_crouch or _voice_crouch
-	if want != _crouch_emitted:
-		_crouch_emitted = want
-		command.emit(&"crouch", want)
+func _end_run(label: StringName) -> void:
+	if label == &"" or _run_composite:
+		_run_composite = false
+		return
+	sound.emit(label, false)
+	if SOUND_COMMANDS.has(label):
+		var spec: Dictionary = SOUND_COMMANDS[label]
+		if spec["hold"]:
+			_set_voice_hold(spec["name"], false)
 
 
-# ---- keyboard fallback ----
+## A composite sound: press and release at once; its command (if any) fires once.
+func _pulse(label: StringName) -> void:
+	sound.emit(label, true)
+	sound.emit(label, false)
+	if SOUND_COMMANDS.has(label):
+		var spec: Dictionary = SOUND_COMMANDS[label]
+		if not spec["hold"]:
+			command.emit(spec["name"], true)
+
+
+func _set_voice_hold(cmd: StringName, on: bool) -> void:
+	_held_voice[cmd] = on
+	_sync(cmd)
+
+
+## One command stream per name: held by voice and/or keyboard; emits only on real change.
+func _sync(cmd: StringName) -> void:
+	var want: bool = _held_voice.get(cmd, false) or _held_keys.get(cmd, false)
+	if want != _emitted.get(cmd, false):
+		_emitted[cmd] = want
+		command.emit(cmd, want)
+
+
+# ---- keyboard (development builds only) ----
 
 func handle_key(code: Key, pressed: bool) -> void:
-	match code:
-		KEY_SPACE:
-			if pressed:
-				command.emit(&"jump", true)
-		KEY_DOWN:
-			_key_crouch = pressed
-			_sync_crouch()
-		KEY_TAB:
-			if pressed:
-				command.emit(&"turn", true)
+	if not keyboard_enabled:
+		return
+	if KEY_HOLDS.has(code):
+		var cmd: StringName = KEY_HOLDS[code]
+		_held_keys[cmd] = pressed
+		_sync(cmd)
+		return
+	if DIGIT_SOUNDS.has(code):
+		var label: StringName = DIGIT_SOUNDS[code]
+		if pressed and not _held_digits.has(code):
+			_held_digits[code] = label
+			sound.emit(label, true)
+		elif not pressed and _held_digits.has(code):
+			_held_digits.erase(code)
+			sound.emit(label, false)
+		return
+	if pressed and code == KEY_SPACE:
+		command.emit(&"jump", true)
+	elif pressed and code == KEY_TAB:
+		command.emit(&"turn", true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,10 +190,39 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
-	# Losing focus while Down is held would otherwise leave the player crouched.
+	# Losing focus while a key holds a command would otherwise leave it stuck on.
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-		_key_crouch = false
-		_sync_crouch()
+		for cmd in _held_keys.keys():
+			_held_keys[cmd] = false
+			_sync(cmd)
+		for code in _held_digits.keys():
+			sound.emit(_held_digits[code], false)
+		_held_digits.clear()
+
+
+## Release everything held and clear all state (e.g. when the game pauses or changes scene).
+func reset() -> void:
+	if _stable != &"":
+		_end_run(_stable)
+	for cmd in _held_voice.keys():
+		_held_voice[cmd] = false
+		_sync(cmd)
+	for cmd in _held_keys.keys():
+		_held_keys[cmd] = false
+		_sync(cmd)
+	for code in _held_digits.keys():
+		sound.emit(_held_digits[code], false)
+	_held_digits.clear()
+	_stable = &""
+	_pending = &""
+	_pending_count = 0
+	_run_composite = false
+	_miss = 0
+	_frame = 0
+	_last_i_frame = -1
+	_accum = PackedFloat32Array()
+	loudness = 0.0
+	pitch_hz = 0.0
 
 
 # ---- microphone ----
@@ -124,6 +231,7 @@ func _ready() -> void:
 	if OS.get_name() == "Android" and not _has_record_permission():
 		OS.request_permission("RECORD_AUDIO")
 		_mic_wait_permission = true
+		mic_available = false
 	else:
 		_start_mic()
 
@@ -145,7 +253,7 @@ func _process(_delta: float) -> void:
 	while _accum.size() >= _frame_samples:
 		var frame: PackedFloat32Array = _accum.slice(0, _frame_samples)
 		_accum = _accum.slice(_frame_samples)
-		push_frame(_classifier.classify(frame, _rate))
+		process_samples(frame, _rate)
 
 
 func _has_record_permission() -> bool:
@@ -175,3 +283,4 @@ func _start_mic() -> void:
 		add_child(_mic_player)
 	_mic_player.stop()
 	_mic_player.play()
+	mic_available = _capture != null and AudioServer.get_input_device_list().size() > 0
