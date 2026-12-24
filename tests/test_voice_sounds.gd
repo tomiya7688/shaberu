@@ -239,15 +239,45 @@ func test_shi_is_sound_only() -> String:
 
 
 func test_ya_turns_and_sounds() -> String:
-	return _check_labels([&"i", &"i", &"a", &"a", &"a", &"", &"", &""], "turn+", "i+ i- ya+ ya-")
+	return _check_labels([&"i", &"i", &"a", &"a", &"a", &"", &"", &""], "turn+", "ya+ ya-")
 
 
 func test_yu_is_sound_only() -> String:
-	return _check_labels([&"i", &"i", &"u", &"u", &"u", &"", &"", &""], "", "i+ i- yu+ yu-")
+	return _check_labels([&"i", &"i", &"u", &"u", &"u", &"", &"", &""], "", "yu+ yu-")
 
 
 func test_yo_does_not_crouch() -> String:
-	return _check_labels([&"i", &"i", &"o", &"o", &"o", &"", &"", &""], "", "i+ i- yo+ yo-")
+	return _check_labels([&"i", &"i", &"o", &"o", &"o", &"", &"", &""], "", "yo+ yo-")
+
+
+func test_composites_emit_no_i() -> String:
+	# The i must not appear as a sound when ya/yu/yo follows within the window.
+	var a := _check_labels([&"i", &"i", &"a", &"a", &"a", &"", &"", &""], "turn+", "ya+ ya-")
+	if a != "":
+		return a
+	return _check_labels([&"i", &"i", &"o", &"o", &"o", &"", &"", &""], "", "yo+ yo-")
+
+
+func test_lone_i_is_emitted_after_window() -> String:
+	# Not before the 150 ms window has passed without a vowel...
+	var early := _check_labels([&"i", &"i", &"", &"", &"", &""], "", "")
+	if early != "":
+		return early
+	# ...then once: press and release.
+	return _check_labels([&"i", &"i", &"", &"", &"", &"", &"", &""], "", "i+ i-")
+
+
+func test_long_lone_i_is_emitted_once() -> String:
+	var labels: Array = []
+	for k in 8:
+		labels.append(&"i")
+	for k in 6:
+		labels.append(&"")
+	return _check_labels(labels, "", "i+ i-")
+
+
+func test_i_then_n_flushes_i_first() -> String:
+	return _check_labels([&"i", &"i", &"n", &"n", &"n", &"", &"", &""], "big_jump+", "i+ i- n+ n-")
 
 
 func test_sustained_o_dropout_crouches_once() -> String:
