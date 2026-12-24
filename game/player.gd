@@ -3,7 +3,8 @@ extends CharacterBody2D
 ## The firefly. Auto-runs forward; voice commands turn, jump and crouch.
 
 const SPEED := 220.0
-const JUMP_VELOCITY := -520.0
+const JUMP_SMALL := -420.0  ## あ
+const JUMP_BIG := -620.0    ## ん
 const GRAVITY := 1400.0
 const STAND_SIZE := Vector2(40, 60)
 const CROUCH_SIZE := Vector2(40, 30)
@@ -11,6 +12,8 @@ const CROUCH_SIZE := Vector2(40, 30)
 ## 1 = right, -1 = left.
 var direction: int = 1
 var crouching: bool = false
+## True while "ん" (stop) is held: no horizontal movement. Gravity still applies.
+var stopped: bool = false
 ## Set from is_on_floor() each physics frame. Also settable by tests.
 var on_floor: bool = false
 
@@ -41,11 +44,11 @@ func get_shape_rect() -> RectangleShape2D:
 	return _rect
 
 
-func jump() -> void:
-	# Only from the floor. A press in the air is dropped, not stored.
+## Only from the floor. A press in the air is dropped, not stored.
+func jump(strength: float = JUMP_SMALL) -> void:
 	if not on_floor:
 		return
-	velocity.y = JUMP_VELOCITY
+	velocity.y = strength
 	on_floor = false
 
 
@@ -82,17 +85,40 @@ func handle_command(command: StringName, pressed: bool) -> void:
 	match command:
 		&"jump":
 			if pressed:
-				jump()
+				jump(JUMP_SMALL)
+		&"big_jump":
+			if pressed:
+				jump(JUMP_BIG)
 		&"turn":
 			if pressed:
 				turn()
 		&"crouch":
 			set_crouch(pressed)
+		&"stop":
+			stopped = pressed
+
+
+## Releases every held input: crouch and stop. Called on respawn and on minigame transitions.
+func release_held() -> void:
+	stopped = false
+	set_crouch(false)
+
+
+## Puts the player back at `pos`, standing, facing right, with nothing held.
+func reset_for_respawn(pos: Vector2) -> void:
+	position = pos
+	velocity = Vector2.ZERO
+	direction = 1
+	on_floor = false
+	stopped = false
+	_stand_requested = false
+	_set_box(false)
 
 
 ## Pure velocity step: forward speed from direction, gravity, floor clamp.
 func step_velocity(v: Vector2, floor_contact: bool, delta: float) -> Vector2:
-	var out := Vector2(direction * SPEED, v.y + GRAVITY * delta)
+	var vx := 0.0 if stopped else direction * SPEED
+	var out := Vector2(vx, v.y + GRAVITY * delta)
 	if floor_contact and out.y > 0.0:
 		out.y = 0.0
 	return out
