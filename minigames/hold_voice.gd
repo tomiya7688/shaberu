@@ -78,8 +78,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), COLOR_BG)
 	var light := Color(1, 1, 1)
 	_text("真顔でうー", 90, 56, light)
-	_text("「う」（しゃがみ）を押し続けて、3秒でパッと離そう！", 150, 28, light)
-	_text("キーボード: 下キーを押して、3秒でパッと離す", 195, 22, Color(0.8, 0.8, 0.9))
+	_text("「お」（しゃがみ）を押し続けて、3秒でパッと離そう！", 150, 28, light)
 
 	# Silly, expressionless face ("真顔") with a pursed "う" mouth.
 	var face := Vector2(640, 380)
@@ -105,4 +104,4 @@ func _draw() -> void:
 		var color := Color(0.6, 1.0, 0.6) if _success else Color(1.0, 0.6, 0.6)
 		_text(_result_text, 520, 44, color)
 	elif _press_time < 0.0:
-		_text("「う」で スタート！", 520, 36, light)
+		_text("「お」で スタート！", 520, 36, light)
