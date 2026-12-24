@@ -1,5 +1,6 @@
 # Minigame "真顔でうー": hold crouch ("う") and release as close as possible to 3.0 s.
-# Success if the release is within 0.5 s of the target; the attempt times out (fail) at 8 s.
+# Success if the release is within 0.5 s of the target. Times out (fail) 8 s after start,
+# or 8 s after the press if the player has pressed.
 extends Node2D
 
 signal finished(success: bool)
@@ -40,11 +41,17 @@ func handle_command(name: StringName, pressed: bool) -> void:
 		_finish(ok, "%s %.2f秒" % [verdict, held])
 
 
+func _process(delta: float) -> void:
+	advance(delta)
+
+
+# Before the first press the 8 s limit counts from the start; after it, from the press.
 func advance(delta: float) -> void:
 	if _done:
 		return
 	_elapsed += delta
-	if _elapsed >= TIMEOUT_SECONDS:
+	var limit_start := 0.0 if _press_time < 0.0 else _press_time
+	if _elapsed - limit_start >= TIMEOUT_SECONDS:
 		_finish(false, "じかんぎれ…")
 	else:
 		queue_redraw()

@@ -142,3 +142,29 @@ func test_other_commands_ignored() -> String:
 	m.handle_command(&"jump", false)
 	m.free()
 	return "" if results.is_empty() else "non-crouch command affected result: %s" % str(results)
+
+
+func test_late_press_is_winnable_timeout_restarts_from_press() -> String:
+	# No press until 6 s; the 8 s limit restarts from the press, so releasing at 9 s (held 3 s) succeeds.
+	var results: Array = []
+	var m := _make(results)
+	m.advance(6.0)
+	m.handle_command(&"crouch", true)
+	m.advance(3.0)
+	m.handle_command(&"crouch", false)
+	m.free()
+	return "" if results == [true] else "expected [true], got %s" % str(results)
+
+
+func test_timeout_8s_after_press_fails() -> String:
+	var results: Array = []
+	var m := _make(results)
+	m.advance(6.0)
+	m.handle_command(&"crouch", true)
+	m.advance(7.9)
+	if not results.is_empty():
+		m.free()
+		return "fired before 8 s after press: %s" % str(results)
+	m.advance(0.2)
+	m.free()
+	return "" if results == [false] else "expected [false] 8 s after press, got %s" % str(results)
