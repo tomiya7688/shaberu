@@ -17,6 +17,8 @@ const PLAY_LIMIT_SECONDS := 15.0
 const OUTRO_SECONDS := 2.2
 const BASE_SIZE := 1.0
 const PUMP_SIZE := 0.15
+# A classifier flicker can report one あ twice; pumps closer than this are ignored.
+const PUMP_DEBOUNCE := 0.3
 const TARGET_MIN := 1.95
 const TARGET_MAX := 2.3
 const BURST_SIZE := 2.45
@@ -46,6 +48,7 @@ var _state: State = State.RULES
 var _state_time := 0.0
 var _elapsed := 0.0
 var _pumps := 0
+var _last_pump := -1000.0  # _state_time of the last counted pump
 var _success := false
 var _result_text := ""
 var _burst := false
@@ -64,10 +67,13 @@ func current_size() -> float:
 func handle_command(name: StringName, pressed: bool) -> void:
 	if _state != State.PLAY or not pressed:
 		return
+	# Only the "jump" command pumps. Sounds and "big_jump" are other channels and are ignored here.
 	if name == &"jump":
-		_pumps += 1
-		if current_size() >= BURST_SIZE - EPS:
-			_finish(false, "パーン！", true)
+		if _state_time - _last_pump >= PUMP_DEBOUNCE - EPS:
+			_last_pump = _state_time
+			_pumps += 1
+			if current_size() >= BURST_SIZE - EPS:
+				_finish(false, "パーン！", true)
 	elif name == &"turn":
 		var s := current_size()
 		if s < TARGET_MIN - EPS:

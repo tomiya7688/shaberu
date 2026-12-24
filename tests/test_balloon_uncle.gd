@@ -18,9 +18,11 @@ func _tick(m: Node2D, seconds: float) -> void:
 		m.advance(STEP)
 
 
+# Pumps spaced past the 0.3 s debounce, so each one counts.
 func _pump(m: Node2D, times: int) -> void:
 	for i in times:
 		m.handle_command(&"jump", true)
+		_tick(m, 0.35)
 
 
 func test_stop_inside_band_wins() -> String:
@@ -87,7 +89,8 @@ func test_rules_card_ignores_pumps() -> String:
 	# Seven pumps during the card would reach the band if counted; they must not be.
 	var results: Array = []
 	var m := _make(results)
-	_pump(m, 7)
+	for i in 7:
+		m.handle_command(&"jump", true)  # all at once, during the card
 	_tick(m, 2.0)
 	m.handle_command(&"turn", true)
 	_tick(m, 2.5)
@@ -149,6 +152,46 @@ func test_handle_sound_does_nothing() -> String:
 	_tick(m, 2.5)
 	m.free()
 	return "" if results == [true] else "sounds changed result: %s" % str(results)
+
+
+func test_flicker_within_debounce_counts_once() -> String:
+	# Three reports of one あ inside 0.2 s are a single pump: size 1.15, not 1.45.
+	var results: Array = []
+	var m := _make(results)
+	_tick(m, 2.0)
+	m.handle_command(&"jump", true)
+	_tick(m, 0.1)
+	m.handle_command(&"jump", true)
+	_tick(m, 0.1)
+	m.handle_command(&"jump", true)
+	var size: float = m.current_size()
+	m.free()
+	return "" if absf(size - 1.15) < 0.001 else "flicker counted as pumps: size %f" % size
+
+
+func test_pumps_0_3s_apart_each_count() -> String:
+	var results: Array = []
+	var m := _make(results)
+	_tick(m, 2.0)
+	m.handle_command(&"jump", true)
+	_tick(m, 0.3)
+	m.handle_command(&"jump", true)
+	var size: float = m.current_size()
+	m.free()
+	return "" if absf(size - 1.3) < 0.001 else "pumps 0.3 s apart: size %f, expected 1.3" % size
+
+
+func test_big_jump_and_sounds_do_not_pump() -> String:
+	# ん emits big_jump and あ also emits a sound; the balloon is on the あ jump command only.
+	var results: Array = []
+	var m := _make(results)
+	_tick(m, 2.0)
+	m.handle_command(&"big_jump", true)
+	m.handle_sound(&"a", true)
+	m.handle_sound(&"n", true)
+	var size: float = m.current_size()
+	m.free()
+	return "" if absf(size - 1.0) < 0.001 else "big_jump/sounds pumped: size %f" % size
 
 
 func test_declares_no_sounds() -> String:
