@@ -5,6 +5,8 @@ extends Node2D
 
 signal finished(success: bool)
 
+const SOUNDS: Array[StringName] = []  # this game only uses the commands (crouch)
+
 const TARGET_SECONDS := 3.0
 const TOLERANCE_SECONDS := 0.5
 const TIMEOUT_SECONDS := 8.0
@@ -40,6 +42,11 @@ func handle_command(name: StringName, pressed: bool) -> void:
 		var ok := absf(held - TARGET_SECONDS) <= TOLERANCE_SECONDS
 		var verdict := "ばっちり！" if ok else "おしい！"
 		_finish(ok, "%s %.2f秒" % [verdict, held])
+
+
+# Sound labels (a i u e o ya yu yo n shi) are not used by this game.
+func handle_sound(_label: StringName, _pressed: bool) -> void:
+	pass
 
 
 func _process(delta: float) -> void:
@@ -78,18 +85,17 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), COLOR_BG)
 	var light := Color(1, 1, 1)
 	_text("真顔でおー", 90, 56, light)
-	_text("「お」を押し続けて、3秒でパッと離そう！", 150, 28, light)
-	if OS.is_debug_build():
-		_text("開発用キー: 下キーを押して、3秒でパッと離す", 195, 22, Color(0.8, 0.8, 0.9))
+	_text("「お」（しゃがみ）を押し続けて、3秒でパッと離そう！", 150, 28, light)
 
-	# Silly, expressionless face ("真顔") with a pursed "お" mouth.
+	# Silly, expressionless face ("真顔") with a round "お" mouth.
 	var face := Vector2(640, 380)
 	draw_circle(face, 150, COLOR_FACE)
 	draw_line(face + Vector2(-95, -70), face + Vector2(-35, -70), COLOR_INK, 8)  # flat brows
 	draw_line(face + Vector2(35, -70), face + Vector2(95, -70), COLOR_INK, 8)
 	draw_circle(face + Vector2(-65, -20), 20, COLOR_INK)  # eyes
 	draw_circle(face + Vector2(65, -20), 20, COLOR_INK)
-	draw_arc(face + Vector2(0, 80), 22, 0.0, TAU, 24, COLOR_INK, 6.0)  # "お" lips
+	draw_circle(face + Vector2(0, 80), 20.0, COLOR_INK)  # "お" mouth: round O
+	draw_circle(face + Vector2(0, 80), 9.0, Color(0.6, 0.1, 0.2))
 	if _press_time >= 0.0 and not _done:
 		draw_circle(face + Vector2(-150, -120), 14, Color(0.5, 0.8, 1.0))  # sweat drop
 
