@@ -53,6 +53,10 @@ var _run_composite := false
 var _miss := 0
 var _frame := 0
 var _last_i_frame := -1
+## An "i" onset is held back until the ya window passes; a following a/u/o makes ya/yu/yo and the i is dropped.
+var _i_deferred := false
+## The "i" sound has been emitted (press) and its release is still owed.
+var _i_sounding := false
 
 var _held_voice := {}   # command name -> held by voice
 var _held_keys := {}    # command name -> held by keyboard
@@ -105,15 +109,22 @@ func push_frame(label: StringName) -> void:
 	elif _stable != &"" and _miss >= DROPOUT_FRAMES:
 		_stable = &""
 		_end_run(old)
+	_check_deferred_i(idx)
 
 
 func _start_run(label: StringName, run_start: int) -> void:
 	_run_composite = false
 	var ya_window := _last_i_frame >= 0 and run_start - _last_i_frame <= TURN_WINDOW_FRAMES
 	if ya_window and Y_COMPOSITES.has(label):
+		_i_deferred = false # the i was part of ya/yu/yo: emit no i at all
 		_run_composite = true
 		_pulse(Y_COMPOSITES[label])
 		return
+	if label == &"i":
+		_i_deferred = true
+		return
+	if _i_deferred:
+		_emit_deferred_i(true) # a different sound came first: the i was a lone one
 	sound.emit(label, true)
 	if SOUND_COMMANDS.has(label):
 		var spec: Dictionary = SOUND_COMMANDS[label]
@@ -127,11 +138,32 @@ func _end_run(label: StringName) -> void:
 	if label == &"" or _run_composite:
 		_run_composite = false
 		return
+	if label == &"i":
+		if _i_sounding:
+			_i_sounding = false
+			sound.emit(&"i", false)
+		return
 	sound.emit(label, false)
 	if SOUND_COMMANDS.has(label):
 		var spec: Dictionary = SOUND_COMMANDS[label]
 		if spec["hold"]:
 			_set_voice_hold(spec["name"], false)
+
+
+## Emit a held-back "i". run_ended: the i run has already ended, so release at once.
+func _emit_deferred_i(run_ended: bool) -> void:
+	_i_deferred = false
+	sound.emit(&"i", true)
+	if run_ended:
+		sound.emit(&"i", false)
+	else:
+		_i_sounding = true
+
+
+## Once the ya window after the last i frame has passed with no a/u/o, the i was a lone い: emit it.
+func _check_deferred_i(idx: int) -> void:
+	if _i_deferred and idx > _last_i_frame + TURN_WINDOW_FRAMES:
+		_emit_deferred_i(_stable != &"i")
 
 
 ## A composite sound: press and release at once; its command (if any) fires once.
@@ -213,6 +245,8 @@ func reset() -> void:
 	for code in _held_digits.keys():
 		sound.emit(_held_digits[code], false)
 	_held_digits.clear()
+	_i_deferred = false
+	_i_sounding = false
 	_stable = &""
 	_pending = &""
 	_pending_count = 0
