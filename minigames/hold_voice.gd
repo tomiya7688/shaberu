@@ -1,0 +1,108 @@
+# Minigame "真顔でうー": hold crouch ("う") and release as close as possible to 3.0 s.
+# Success if the release is within 0.5 s of the target; the attempt times out (fail) at 8 s.
+extends Node2D
+
+signal finished(success: bool)
+
+const TARGET_SECONDS := 3.0
+const TOLERANCE_SECONDS := 0.5
+const TIMEOUT_SECONDS := 8.0
+const VIEW_SIZE := Vector2(1280, 720)
+const BAR_ORIGIN := Vector2(240, 600)
+const BAR_WIDTH := 800.0
+const BAR_HEIGHT := 30.0
+
+const COLOR_BG := Color(0.1, 0.12, 0.2)
+const COLOR_INK := Color(0.1, 0.1, 0.1)
+const COLOR_FACE := Color(1.0, 0.85, 0.3)
+const COLOR_ZONE := Color(0.4, 0.9, 0.5, 0.6)
+const COLOR_MARKER := Color(1.0, 0.4, 0.4)
+
+var _elapsed: float = 0.0
+var _press_time: float = -1.0  # elapsed time when crouch was pressed; -1 = not pressed
+var _done: bool = false
+var _success: bool = false
+var _result_text: String = ""
+var _font: Font = null
+
+
+func handle_command(name: StringName, pressed: bool) -> void:
+	if _done or name != &"crouch":
+		return
+	if pressed:
+		if _press_time < 0.0:
+			_press_time = _elapsed
+			queue_redraw()
+	elif _press_time >= 0.0:
+		var held := _elapsed - _press_time
+		var ok := absf(held - TARGET_SECONDS) <= TOLERANCE_SECONDS
+		var verdict := "ばっちり！" if ok else "おしい！"
+		_finish(ok, "%s %.2f秒" % [verdict, held])
+
+
+func advance(delta: float) -> void:
+	if _done:
+		return
+	_elapsed += delta
+	if _elapsed >= TIMEOUT_SECONDS:
+		_finish(false, "じかんぎれ…")
+	else:
+		queue_redraw()
+
+
+func _finish(success: bool, text: String) -> void:
+	_done = true
+	_success = success
+	_result_text = text
+	queue_redraw()
+	finished.emit(success)
+
+
+func _current_hold() -> float:
+	return 0.0 if _press_time < 0.0 else _elapsed - _press_time
+
+
+func _get_font() -> Font:
+	if _font == null:
+		var sys := SystemFont.new()
+		sys.font_names = PackedStringArray(["Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", "Meiryo", "Hiragino Sans", "sans-serif"])
+		_font = sys
+	return _font
+
+
+func _text(text: String, y: float, size: int, color: Color = COLOR_INK) -> void:
+	draw_string(_get_font(), Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, VIEW_SIZE.x, size, color)
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), COLOR_BG)
+	var light := Color(1, 1, 1)
+	_text("真顔でうー", 90, 56, light)
+	_text("「う」（しゃがみ）を押し続けて、3秒でパッと離そう！", 150, 28, light)
+	_text("キーボード: 下キーを押して、3秒でパッと離す", 195, 22, Color(0.8, 0.8, 0.9))
+
+	# Silly, expressionless face ("真顔") with a pursed "う" mouth.
+	var face := Vector2(640, 380)
+	draw_circle(face, 150, COLOR_FACE)
+	draw_line(face + Vector2(-95, -70), face + Vector2(-35, -70), COLOR_INK, 8)  # flat brows
+	draw_line(face + Vector2(35, -70), face + Vector2(95, -70), COLOR_INK, 8)
+	draw_circle(face + Vector2(-65, -20), 20, COLOR_INK)  # eyes
+	draw_circle(face + Vector2(65, -20), 20, COLOR_INK)
+	draw_arc(face + Vector2(0, 80), 22, 0.0, TAU, 24, COLOR_INK, 6.0)  # "う" lips
+	if _press_time >= 0.0 and not _done:
+		draw_circle(face + Vector2(-150, -120), 14, Color(0.5, 0.8, 1.0))  # sweat drop
+
+	# Hold gauge: 0 .. TIMEOUT_SECONDS, green zone around the target.
+	var x_of := func(sec: float) -> float: return BAR_ORIGIN.x + BAR_WIDTH * clampf(sec / TIMEOUT_SECONDS, 0.0, 1.0)
+	draw_rect(Rect2(BAR_ORIGIN, Vector2(BAR_WIDTH, BAR_HEIGHT)), Color(0.25, 0.25, 0.35))
+	var zone_l: float = x_of.call(TARGET_SECONDS - TOLERANCE_SECONDS)
+	var zone_r: float = x_of.call(TARGET_SECONDS + TOLERANCE_SECONDS)
+	draw_rect(Rect2(zone_l, BAR_ORIGIN.y, zone_r - zone_l, BAR_HEIGHT), COLOR_ZONE)
+	var marker_x: float = x_of.call(_current_hold())
+	draw_rect(Rect2(marker_x - 3.0, BAR_ORIGIN.y - 8.0, 6.0, BAR_HEIGHT + 16.0), COLOR_MARKER)
+
+	if _done:
+		var color := Color(0.6, 1.0, 0.6) if _success else Color(1.0, 0.6, 0.6)
+		_text(_result_text, 520, 44, color)
+	elif _press_time < 0.0:
+		_text("「う」で スタート！", 520, 36, light)
