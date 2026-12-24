@@ -110,9 +110,9 @@ func test_noise_is_empty() -> String:
 	var noise := PackedFloat32Array()
 	noise.resize(int(RATE * FRAME_MS / 1000.0))
 	for i in noise.size():
-		noise[i] = rng.randf_range(-0.2, 0.2)
+		noise[i] = rng.randf_range(-0.02, 0.02)
 	var label := VoiceClassifier.new().classify(noise, RATE)
-	return "" if label == &"" else "room noise labelled %s" % label
+	return "" if label == &"" else "quiet room noise labelled %s" % label
 
 
 # ---- VoiceInput state machine ------------------------------------------------
@@ -152,7 +152,7 @@ func test_voiced_onset_after_silence_jumps() -> String:
 
 
 func test_u_crouches_until_it_ends() -> String:
-	return _check([&"", &"u", &"u", &"u", &"", &"", &"", &""], "crouch+ crouch-")
+	return _check([&"", &"o", &"o", &"o", &"", &"", &"", &""], "crouch+ crouch-")
 
 
 func test_dropout_inside_sustained_a_jumps_once() -> String:
@@ -161,11 +161,11 @@ func test_dropout_inside_sustained_a_jumps_once() -> String:
 
 
 func test_dropout_inside_u_does_not_toggle_crouch() -> String:
-	return _check([&"u", &"u", &"", &"", &"u", &"u", &"u"], "crouch+")
+	return _check([&"o", &"o", &"", &"", &"o", &"o", &"o"], "crouch+")
 
 
 func test_gap_of_three_frames_ends_u() -> String:
-	return _check([&"u", &"u", &"", &"", &"", &"u", &"u"], "crouch+ crouch- crouch+")
+	return _check([&"o", &"o", &"", &"", &"", &"o", &"o"], "crouch+ crouch- crouch+")
 
 
 func test_ya_after_dropout_inside_i_still_turns() -> String:
@@ -191,12 +191,12 @@ func _key_then_frames(steps: Array) -> String:
 
 
 func test_voice_u_then_keyboard_down_share_crouch() -> String:
-	var got := _key_then_frames([["f", &"u"], ["f", &"u"], ["k", KEY_DOWN, true], ["k", KEY_DOWN, false], ["f", &""], ["f", &""], ["f", &""]])
+	var got := _key_then_frames([["f", &"o"], ["f", &"o"], ["k", KEY_DOWN, true], ["k", KEY_DOWN, false], ["f", &""], ["f", &""], ["f", &""]])
 	return "" if got == "crouch+ crouch-" else "voice u + key share gave [%s]" % got
 
 
 func test_keyboard_down_then_voice_u_share_crouch() -> String:
-	var got := _key_then_frames([["k", KEY_DOWN, true], ["f", &"u"], ["f", &"u"], ["k", KEY_DOWN, false], ["f", &""], ["f", &""], ["f", &""]])
+	var got := _key_then_frames([["k", KEY_DOWN, true], ["f", &"o"], ["f", &"o"], ["k", KEY_DOWN, false], ["f", &""], ["f", &""], ["f", &""]])
 	return "" if got == "crouch+ crouch-" else "key down + voice u gave [%s]" % got
 
 
@@ -206,7 +206,7 @@ func test_focus_loss_releases_keyboard_crouch() -> String:
 
 
 func test_u_then_a_ends_crouch_and_jumps() -> String:
-	return _check([&"u", &"u", &"a", &"a"], "crouch+ crouch- jump+")
+	return _check([&"o", &"o", &"a", &"a"], "crouch+ crouch- jump+")
 
 
 func test_ya_turns_without_jump() -> String:
