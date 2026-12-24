@@ -46,18 +46,19 @@ func _ready() -> void:
 	add_child(_editor)
 
 
-## Refreshes the labels from the stage files (GameMain.stage_file). `message` is shown under the title.
+## Refreshes the labels from the stage files (GameMain.load_stage). `message` is shown under the title.
 func show_menu(show_editor: bool, message := "") -> void:
 	_message.text = message
 	for n in _buttons:
 		var b: Button = _buttons[n]
-		var data := StageData.load_file(GameMain.stage_file(n))
-		if data != null and data.validate() == "":
+		var data := GameMain.load_stage(n)
+		if data != null:
 			b.disabled = false
 			b.text = "%d  %s" % [n, data.name if data.name != "" else "(無題)"]
 		else:
 			b.disabled = true
-			b.text = "%d  %s" % [n, "壊れている" if data != null else "未作成"]
+			var broken := GameMain.missing_stage_message(n).find("壊れている") >= 0
+			b.text = "%d  %s" % [n, "壊れている" if broken else "未作成"]
 	_editor.visible = show_editor
 
 

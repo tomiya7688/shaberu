@@ -149,22 +149,50 @@ func press_panel_button(text: String) -> bool:
 
 # ---- flow ----
 
-## Path of stage `no`. For the default folder, a copy the editor saved to user:// wins over res://.
-static func stage_file(no: int) -> String:
-	var user := "%s/stage_%02d.json" % [USER_STAGE_DIR, no]
-	if stage_dir == DEFAULT_STAGE_DIR and FileAccess.file_exists(user):
-		return user
-	return "%s/stage_%02d.json" % [stage_dir, no]
+## Candidate files for stage `no`, best first. The user:// copy (what an exported build's editor saved)
+## comes first only when `use_user` is set; the res:// file is always the last candidate.
+static func stage_candidates(no: int, dir: String, user_dir: String, use_user: bool) -> Array[String]:
+	var out: Array[String] = []
+	if use_user:
+		out.append("%s/stage_%02d.json" % [user_dir, no])
+	out.append("%s/stage_%02d.json" % [dir, no])
+	return out
 
 
-static func stage_exists(no: int) -> bool:
-	return FileAccess.file_exists(stage_file(no))
+## Whether user:// stages apply: only for the default folder, and never when running from the editor
+## (the editor then shows and tests exactly the res:// stages).
+static func uses_user_stages(dir: String, running_from_editor: bool) -> bool:
+	return dir == DEFAULT_STAGE_DIR and not running_from_editor
+
+
+## The first candidate that loads and validates, or null.
+static func first_valid_stage(paths: Array[String]) -> StageData:
+	for p in paths:
+		var d := StageData.load_file(p)
+		if d != null and d.validate() == "":
+			return d
+	return null
+
+
+## Stage `no` as it will be played (valid data only), or null.
+static func load_stage(no: int) -> StageData:
+	return first_valid_stage(stage_candidates(no, stage_dir, USER_STAGE_DIR,
+		uses_user_stages(stage_dir, OS.has_feature("editor"))))
+
+
+## Title message for a stage that cannot be played: broken if a file exists, otherwise not made yet.
+static func missing_stage_message(no: int) -> String:
+	for p in stage_candidates(no, stage_dir, USER_STAGE_DIR,
+			uses_user_stages(stage_dir, OS.has_feature("editor"))):
+		if FileAccess.file_exists(p):
+			return "ステージ %d は壊れている（読み込めません）" % no
+	return "ステージ %d はまだ作られていません" % no
 
 
 func _start_stage(no: int) -> void:
-	var data := StageData.load_file(stage_file(no))
+	var data := load_stage(no)
 	if data == null:
-		_show_title("ステージ %d はまだ作られていません" % no)
+		_show_title(missing_stage_message(no))
 		return
 	_stage_no = no
 	_start_data(data)
@@ -258,7 +286,7 @@ func _finish_stage(message: String) -> void:
 func _show_result(message: String) -> void:
 	_set_state(State.RESULT)
 	var buttons: Array = []
-	if _stage_no > 0 and _stage_no < STAGE_COUNT and stage_exists(_stage_no + 1):
+	if _stage_no > 0 and _stage_no < STAGE_COUNT and load_stage(_stage_no + 1) != null:
 		buttons.append(["次のステージへ", _start_stage.bind(_stage_no + 1)])
 	buttons.append(["リトライ", _retry])
 	buttons.append(["タイトルへ", _show_title])
@@ -294,7 +322,7 @@ func _retry() -> void:
 func _show_title(message := "") -> void:
 	_clear_play()
 	_set_state(State.TITLE)
-	_title.show_menu(ResourceLoader.exists(EDITOR_SCENE), message)
+	_title.show_menu(show_editor_button(OS.is_debug_build(), ResourceLoader.exists(EDITOR_SCENE)), message)
 
 
 func _go_editor() -> void:
@@ -311,12 +339,28 @@ func _show_mic_panel() -> void:
 		[["もう一度試す", _resume], ["タイトルへ", _show_title]])
 
 
-## "" when voice can be used. On Android the microphone permission must be granted.
+## The stage editor is a debug-build tool; released builds never show its button.
+static func show_editor_button(is_debug: bool, scene_exists: bool) -> bool:
+	return is_debug and scene_exists
+
+
+## "" when voice can be used. Android needs the microphone permission; a release build on desktop
+## needs a microphone that the voice input found at startup (debug builds run without one).
 func _mic_problem() -> String:
-	if _voice == null:
+	var voice_ok := _voice != null
+	var granted := not (OS.get_name() == "Android") or (RECORD_AUDIO in OS.get_granted_permissions())
+	var mic_ok: bool = voice_ok and bool(_voice.get("mic_available"))
+	return mic_problem_text(voice_ok, OS.get_name() == "Android", granted, OS.is_debug_build(), mic_ok)
+
+
+## Pure rule behind _mic_problem (tests call it directly). "" means voice can be used.
+static func mic_problem_text(voice_ok: bool, android: bool, granted: bool, is_debug: bool, mic_ok: bool) -> String:
+	if not voice_ok:
 		return "マイクの機能を読み込めませんでした。"
-	if OS.get_name() == "Android" and not (RECORD_AUDIO in OS.get_granted_permissions()):
+	if android and not granted:
 		return "設定でこのアプリのマイクを許可してください。許可すると声で遊べます。"
+	if not is_debug and not android and not mic_ok:
+		return "マイクが見つかりません。マイクを接続してから「もう一度試す」を押してください。"
 	return ""
 
 
@@ -398,12 +442,8 @@ func _on_key_taken() -> void:
 func _release_held() -> void:
 	if _player != null:
 		_player.release_held()
-	if _voice == null:
-		return
-	if _voice.has_method("reset"):
+	if _voice != null:
 		_voice.reset()
-	else:
-		_recreate_voice()
 
 
 # ---- input routing ----
@@ -419,20 +459,6 @@ func _setup_voice() -> void:
 	_voice.command.connect(_on_command)
 	if _voice.has_signal("sound"):
 		_voice.sound.connect(_on_sound)
-
-
-## Fallback until VoiceInput.reset() exists: a fresh instance has no stale held state.
-func _recreate_voice() -> void:
-	var old = _voice
-	_voice = null
-	old.set_process(false)
-	old.set_process_unhandled_input(false)
-	if old.command.is_connected(_on_command):
-		old.command.disconnect(_on_command)
-	if old.has_signal("sound") and old.sound.is_connected(_on_sound):
-		old.sound.disconnect(_on_sound)
-	_remove_free(old)
-	_setup_voice()
 
 
 ## "お" arrives as both the crouch command and the "o" sound; both are forwarded to the minigame.
