@@ -1,7 +1,7 @@
 # Minigame "変顔写真館": the photographer shows a vowel (い/う/え/お); make that face by saying
-# the vowel out loud within SHOOT_SECONDS. Each vowel sound you make also changes your face on
-# screen, so you can see what you are doing. A wrong vowel is not a strike; keep trying.
-# A round with no matching vowel in time is a strike (a blurred photo).
+# the vowel out loud within SHOOT_SECONDS. The FIRST vowel you say in the window decides the shot:
+# the right one takes the photo, a wrong one is a strike (a blurred photo), and so is a silent window.
+# Vowels said before the shot (during the cue) only change the face on screen.
 # Win: clear ROUNDS rounds with fewer than MAX_STRIKES strikes. Lose: MAX_STRIKES strikes.
 # finished(success) is emitted exactly once.
 extends Node2D
@@ -48,7 +48,6 @@ var _phase_time: float = 0.0
 var _round: int = 0
 var _face: StringName = &""  # last vowel the player made; shapes the face on screen
 var _flash: float = 0.0  # 1 right after a successful shot, decays
-var _wrong: bool = false  # a vowel other than the target was heard during the shoot window
 var _done: bool = false
 var _success: bool = false
 var _result_text: String = ""
@@ -65,10 +64,11 @@ func handle_sound(label: StringName, pressed: bool) -> void:
 		return
 	_face = label
 	if _phase == Phase.SHOOT:
+		# The first vowel in the window decides the shot.
 		if label == _target():
 			_round_over(true, "パシャ！" if _phase_time <= QUICK_SECONDS else "ナイス変顔！")
 		else:
-			_wrong = true
+			_round_over(false, "ちがう…！ ブレた！")
 	queue_redraw()
 
 
@@ -100,7 +100,6 @@ func _tick(dt: float) -> void:
 				_enter(Phase.CUE)
 		Phase.CUE:
 			if _phase_time >= CUE_SECONDS - EPS:
-				_wrong = false
 				_enter(Phase.SHOOT)
 		Phase.SHOOT:
 			if _phase_time >= SHOOT_SECONDS - EPS:
@@ -221,7 +220,7 @@ func _draw_rules() -> void:
 	_text("変顔写真館", 200, 72, light)
 	_text("写真家が指定した母音を、声に出して変顔を作ろう", 300, 34, light)
 	_text("「い」「う」「え」「お」を %.1f 秒以内に言えたら パシャ！" % SHOOT_SECONDS, 360, 30, light)
-	_text("3回ブレたら出入り禁止。5枚撮れたら大賞", 420, 30, light)
+	_text("最初に言った母音で決まる！ 違う母音はブレ。3回ブレたら出入り禁止", 420, 30, light)
 	_text("まもなく撮影…", 570, 28, Color(1.0, 0.9, 0.5))
 
 
@@ -241,8 +240,6 @@ func _draw_hud() -> void:
 		var bar := clampf(1.0 - _phase_time / SHOOT_SECONDS, 0.0, 1.0)
 		draw_rect(Rect2(340, 676, 600, 14), Color(0.8, 0.75, 0.7))
 		draw_rect(Rect2(340, 676, 600.0 * bar, 14), COLOR_GOLD)
-		if _wrong:
-			_text("ちがう…！ もう一度", 716, 26, COLOR_NG)
 	elif _phase == Phase.RESULT:
 		_text(_result_text, 290, 40, COLOR_INK)
 

@@ -96,3 +96,17 @@ func test_finished_emitted_once() -> String:
 	m.advance(10.0)
 	m.free()
 	return "" if results == [true] else "expected exactly one [true], got %s" % str(results)
+
+
+func test_press_during_cue_does_not_start_the_moo() -> String:
+	# The cue screen does not ask for お, so an early press is ignored: the game stays in the
+	# wait phase (enum value 2 = WAIT_PRESS) and no hold is measured.
+	var results: Array = []
+	var m := _make(results)
+	m.advance(2.0)
+	m.advance(0.5)  # cue
+	m.handle_sound(&"o", true)
+	m.advance(0.6)  # cue ends at 1.0 s; the press was not a hold
+	var phase: int = m._phase
+	m.free()
+	return "" if phase == 2 and results.is_empty() else "early press started the moo: phase %d" % phase

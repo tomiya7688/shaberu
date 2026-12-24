@@ -15,7 +15,8 @@ const STEPS_TO_GOAL := 5
 const AWAY_SECONDS := 2.5  # statue faces away
 const LOOK_SECONDS := 1.5  # statue faces you, eyes open
 const WARN_SECONDS := 0.6  # eyelids twitch before it turns around
-const LOOK_GRACE := 0.25  # time to react after the eyes open before crouch is checked
+const LOOK_GRACE := 0.6  # time to react (and voice latency) after the eyes open before お is checked
+const STEP_COOLDOWN := 0.5  # an あ sooner than this after the last step is a stumble (no step)
 const CYCLE_SECONDS := AWAY_SECONDS + LOOK_SECONDS
 const EPS := 0.000001
 const SIM_STEP := 1.0 / 120.0
@@ -43,6 +44,7 @@ var _rules_time: float = 0.0
 var _play_time: float = 0.0
 var _anim: float = 0.0  # animation clock (rules, play and result)
 var _step_anim: float = -10.0  # _anim value when the last step was taken
+var _last_step_play: float = -10.0  # play time of the last counted step
 var _steps: int = 0
 var _crouching: bool = false
 var _done: bool = false
@@ -63,7 +65,10 @@ func handle_command(name: StringName, pressed: bool) -> void:
 	if _is_looking():
 		_finish(false, "みつかった！")
 		return
+	if _play_time - _last_step_play < STEP_COOLDOWN - EPS:
+		return  # stumble: too soon after the last step, so it does not count
 	_steps += 1
+	_last_step_play = _play_time
 	_step_anim = _anim
 	if _steps >= STEPS_TO_GOAL:
 		_finish(true, "ついた！")
@@ -234,7 +239,7 @@ func _draw_rules() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), Color(0.0, 0.0, 0.0, 0.6))
 	var light := Color(1, 1, 1)
 	_text("大仏がこっちを見た", 200, 72, light)
-	_text("「あ」（ジャンプ）で 1歩ずつ 大仏に近づこう", 300, 34, light)
+	_text("「あ」（ジャンプ）で 1歩ずつ 大仏に近づこう（連打はつまずく）", 300, 34, light)
 	_text("大仏が目を開けたら 「お」を押し続けて 石のふり！", 360, 34, light)
 	_text("動いたら見つかる！ 15秒以内に5歩で大仏にタッチでクリア", 420, 30, light)
 	_text("まもなくスタート…", 580, 28, Color(1.0, 0.9, 0.5))

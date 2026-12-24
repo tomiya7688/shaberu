@@ -149,3 +149,26 @@ func test_sound_labels_do_not_flip_the_face() -> String:
 	var hits: int = m.hits
 	m.free()
 	return "" if hits == 1 else "sound label flipped the face: %d hits" % hits
+
+
+func test_doing_nothing_always_loses() -> String:
+	# Generated sequences (no explicit directions): a player who never says や must lose.
+	for trial in 20:
+		var results: Array = []
+		var m := _make(results)
+		_start(m)
+		var left := 0
+		for d in m.directions:
+			if not bool(d):
+				left += 1
+		if left < 3:
+			m.free()
+			return "generated sequence has only %d left-pointing rounds: %s" % [left, str(m.directions)]
+		for r in 5:
+			if not results.is_empty():
+				break
+			_round_no_flip(m)
+		m.free()
+		if results != [false]:
+			return "doing nothing did not lose: %s directions %s" % [str(results), str(m.directions)]
+	return ""
