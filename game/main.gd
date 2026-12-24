@@ -1,6 +1,6 @@
 extends Node
-## Wires Stage, Player and VoiceInput together. Player, VoiceInput and the minigame come from
-## other branches, so they are loaded at runtime: this script parses without them.
+## Wires Stage, Player and VoiceInput together. Player, VoiceInput and the minigame are loaded at
+## runtime (load()), so this script parses even when those files are missing.
 
 const PLAYER_PATH := "res://game/player.gd"
 const VOICE_PATH := "res://voice/voice_input.gd"
@@ -12,6 +12,7 @@ var _player = null
 var _voice = null
 var _minigame = null
 var _in_minigame := false
+var _mini_layer: CanvasLayer
 var _last_label: Label
 var _status_label: Label
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 	add_child(_stage)
 	_stage.cleared.connect(_on_cleared)
 	_stage.fell.connect(_on_fell)
+	_stage.key_taken.connect(_on_key_taken)
 	_spawn_player()
 	_setup_voice()
 
@@ -32,10 +34,25 @@ func _physics_process(_delta: float) -> void:
 	_stage.check(_player.position)
 
 
-func _process(delta: float) -> void:
-	if _in_minigame and _minigame != null:
-		_minigame.advance(delta)
+# ---- accessors (used by tests/run_integration.gd) ----
 
+func get_stage() -> Stage:
+	return _stage
+
+
+func get_player():
+	return _player
+
+
+func get_voice():
+	return _voice
+
+
+func is_minigame_active() -> bool:
+	return _in_minigame
+
+
+# ---- wiring ----
 
 func _spawn_player() -> void:
 	var script := load(PLAYER_PATH) as GDScript
@@ -49,6 +66,7 @@ func _spawn_player() -> void:
 
 	var cam := Camera2D.new()
 	cam.position_smoothing_enabled = true
+	cam.position = Vector2(0, -30)  # the origin is at the feet; centre on the body
 	cam.limit_left = -260
 	cam.limit_right = 1740
 	cam.limit_top = -200
@@ -78,6 +96,12 @@ func _on_command(cmd: StringName, pressed: bool) -> void:
 		_player.handle_command(cmd, pressed)
 
 
+# ---- stage events ----
+
+func _on_key_taken() -> void:
+	_status_label.text = "鍵を手に入れた！ 右へ向きを変えて、ゴールへ進もう"
+
+
 func _on_fell() -> void:
 	_player.position = Stage.SPAWN
 	_player.velocity = Vector2.ZERO
@@ -86,7 +110,7 @@ func _on_fell() -> void:
 
 
 func _on_cleared() -> void:
-	_player.set_physics_process(false)
+	_player.set_physics_process(false)  # pause the player while the minigame runs
 	_status_label.text = "クリア！"
 	if not ResourceLoader.exists(MINIGAME_PATH):
 		return
@@ -94,9 +118,8 @@ func _on_cleared() -> void:
 	if script == null:
 		return
 	_minigame = script.new()
-	_minigame.position = _player.position + Vector2(0, -150)
 	_minigame.finished.connect(_on_minigame_finished)
-	add_child(_minigame)
+	_mini_layer.add_child(_minigame)  # the minigame draws in screen coordinates
 	_in_minigame = true
 	_status_label.text = "ミニゲーム！ 「う」を伸ばして3秒で離す"
 
@@ -106,23 +129,26 @@ func _on_minigame_finished(success: bool) -> void:
 	_status_label.text = "ミニゲーム成功！" if success else "ミニゲーム失敗…"
 
 
+# ---- HUD (default font) ----
+
 func _build_hud() -> void:
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", "Meiryo",
-		"Hiragino Sans", "MS Gothic", "sans-serif"])
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	_last_label = _make_label(layer, font, Vector2(16, 12))
-	_status_label = _make_label(layer, font, Vector2(16, 44))
-	var controls := _make_label(layer, font, Vector2(16, 660))
-	controls.text = "声：「あ」ジャンプ　「う」しゃがむ（伸ばしている間）　「や」向きを変える\n" \
-		+ "キー：Space ジャンプ　↓ しゃがむ　Tab 向きを変える"
+	_mini_layer = CanvasLayer.new()
+	_mini_layer.layer = 10
+	add_child(_mini_layer)
+	_last_label = _make_label(layer, Vector2(16, 12))
+	_status_label = _make_label(layer, Vector2(16, 44))
+	_status_label.text = "目標：左の鍵を取り、右のゴールへ"
+	var hints := _make_label(layer, Vector2(16, 620))
+	hints.text = "声：「あ」ジャンプ　「う」しゃがむ（伸ばしている間）　「や」向きを変える\n" \
+		+ "キー：Space ジャンプ　↓ しゃがむ　Tab 向きを変える\n" \
+		+ "ヒント：ゴールには左の鍵が必要。左を向いて鍵を取ってから、右を向いて進もう"
 
 
-func _make_label(layer: CanvasLayer, font: Font, pos: Vector2) -> Label:
+func _make_label(layer: CanvasLayer, pos: Vector2) -> Label:
 	var label := Label.new()
 	label.position = pos
-	label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", 22)
 	layer.add_child(label)
 	return label
