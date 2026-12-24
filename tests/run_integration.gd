@@ -39,6 +39,7 @@ func _run_all() -> void:
 	await _scenario_touch_jump_and_touch_minigame()
 	await _scenario_early_release_under_ceiling()
 	await _scenario_mic_panel_returns_to_title()
+	await _scenario_mic_retry_finds_new_microphone()
 	await _scenario_test_play_from_editor()
 
 
@@ -291,6 +292,19 @@ func _scenario_mic_panel_returns_to_title() -> void:
 	m.call("_show_mic_panel")
 	_check("mic panel pauses the game", _state(m) == GameMain.State.PAUSED)
 	_check("mic panel has a title button", m.press_panel_button("タイトルへ") and _state(m) == GameMain.State.TITLE)
+	await _end(m)
+
+
+func _scenario_mic_retry_finds_new_microphone() -> void:
+	print("-- mic panel retry looks for a microphone connected after launch")
+	var m := await _new_main()
+	_start(m, 1)
+	var v = m.get_voice()
+	v.input_device_count = func() -> int: return 0
+	m.call("_show_mic_panel")
+	v.input_device_count = func() -> int: return 1
+	_check("retry resumes play", m.press_panel_button("もう一度試す") and _state(m) == GameMain.State.PLAY)
+	_check("retry re-ran the device check and found the microphone", v.mic_available)
 	await _end(m)
 
 

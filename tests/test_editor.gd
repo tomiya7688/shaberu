@@ -265,3 +265,27 @@ func test_fire_pillar_paints_and_validates() -> String:
 	if not m.problems().is_empty():
 		return "stage with F reported: " + str(m.problems())
 	return ""
+
+
+func test_load_falls_back_to_project_stages_in_exported_builds() -> String:
+	# Exported: the user copy first (what the editor saved), then the stage shipped in res://.
+	var exported := EditorModel.read_candidates(3, false)
+	if exported.size() != 2 or exported[0] != "user://stages/stage_03.json" or exported[1] != "res://stages/stage_03.json":
+		return "exported load candidates are %s" % str(exported)
+	# In the editor only the project folder is read.
+	var in_editor := EditorModel.read_candidates(3, true)
+	if in_editor.size() != 1 or in_editor[0] != "res://stages/stage_03.json":
+		return "editor load candidates are %s" % str(in_editor)
+	return ""
+
+
+func test_editor_loads_shipped_stage_when_no_user_copy() -> String:
+	var r := EditorModel.read_stage(1)
+	if r["error"]:
+		return "shipped stage 1 reported as unreadable"
+	var m: EditorModel = r["model"]
+	if m.count("S") != 1 or m.count("G") != 1:
+		return "shipped stage 1 was not loaded (no start and goal)"
+	if not String(r["note"]).begins_with("読み込みました"):
+		return "note is " + String(r["note"])
+	return ""
