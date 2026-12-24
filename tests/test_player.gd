@@ -53,12 +53,14 @@ func test_jump_only_on_floor() -> String:
 
 func test_jump_not_buffered_in_air() -> String:
 	var p = _make()
-	p.on_floor = false
-	p.jump()  # pressed in the air: must be ignored, not stored
-	# Landing frame without a new jump press must not launch the player.
-	var v: Vector2 = p.step_velocity(p.velocity, true, 0.016)
-	if v.y < -EPS:
-		return "buffered jump fired on landing, vy=%s" % v.y
+	# Airborne frames, then a jump press while in the air.
+	p.tick(0.016, false)
+	p.jump()
+	# Land and run several frames with no new press: no jump may fire.
+	for i in 10:
+		p.tick(0.016, true)
+		if p.velocity.y < -EPS:
+			return "buffered jump fired on frame %d, vy=%s" % [i, p.velocity.y]
 	p.free()
 	return ""
 
@@ -148,5 +150,62 @@ func test_unknown_command_is_ignored() -> String:
 	p.handle_command(&"dance", true)
 	if p.direction != 1 or p.crouching or absf(p.velocity.y) > EPS:
 		return "unknown command changed state"
+	p.free()
+	return ""
+
+
+# Ceiling case: floor at y=0, ceiling 45px above the floor. The 60px standing
+# box would overlap it; the 30px crouched box would not. Real physics cannot be
+# stepped from this runner, so the overlap result is injected via try_stand(blocked).
+
+func test_release_under_ceiling_stays_crouched() -> String:
+	var p = _make()
+	p.set_crouch(true)
+	p.release_crouch()
+	p.try_stand(true)  # ceiling overlaps the standing box
+	if not p.crouching:
+		return "stood up into a ceiling"
+	if p.get_shape_rect().size != Vector2(40, 30):
+		return "box changed while blocked, got %s" % p.get_shape_rect().size
+	p.free()
+	return ""
+
+
+func test_stands_after_leaving_ceiling() -> String:
+	var p = _make()
+	p.set_crouch(true)
+	p.release_crouch()
+	p.try_stand(true)
+	p.try_stand(true)
+	if not p.crouching:
+		return "stood while still blocked"
+	p.try_stand(false)  # clear of the ceiling now
+	if p.crouching:
+		return "did not stand once clear"
+	if p.get_shape_rect().size != Vector2(40, 60):
+		return "standing box not restored, got %s" % p.get_shape_rect().size
+	p.free()
+	return ""
+
+
+func test_crouch_press_cancels_pending_standup() -> String:
+	var p = _make()
+	p.set_crouch(true)
+	p.release_crouch()
+	p.try_stand(true)  # pending, blocked
+	p.set_crouch(true)  # pressed again
+	p.try_stand(false)  # would have stood, but the request was cancelled
+	if not p.crouching:
+		return "pending stand-up not cancelled by crouch press"
+	p.free()
+	return ""
+
+
+func test_set_crouch_false_stands_when_clear() -> String:
+	var p = _make()
+	p.set_crouch(true)
+	p.set_crouch(false)  # no tree, so nothing blocks
+	if p.crouching or p.get_shape_rect().size != Vector2(40, 60):
+		return "set_crouch(false) did not stand when clear"
 	p.free()
 	return ""

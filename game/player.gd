@@ -16,6 +16,10 @@ var on_floor: bool = false
 
 var _shape_node: CollisionShape2D
 var _rect: RectangleShape2D
+## True while the player has released crouch but has not yet stood up
+## (blocked by a ceiling). Cleared by a new crouch press.
+var _stand_requested: bool = false
+var _stand_probe: RectangleShape2D
 
 
 func _init() -> void:
@@ -23,6 +27,8 @@ func _init() -> void:
 	_rect.size = STAND_SIZE
 	_shape_node = CollisionShape2D.new()
 	_shape_node.shape = _rect
+	_stand_probe = RectangleShape2D.new()
+	_stand_probe.size = STAND_SIZE
 	_place_shape()
 	add_child(_shape_node)
 
@@ -48,13 +54,32 @@ func turn() -> void:
 
 
 func set_crouch(on: bool) -> void:
-	crouching = on
-	_rect.size = CROUCH_SIZE if on else STAND_SIZE
-	_place_shape()
+	if on:
+		_stand_requested = false
+		_set_box(true)
+	else:
+		release_crouch()
+		try_stand(_stand_blocked())
 
 
-func handle_command(name: StringName, pressed: bool) -> void:
-	match name:
+## Records that crouch was released. Does not change the box.
+func release_crouch() -> void:
+	_stand_requested = true
+
+
+## Stands up only if a release is pending and the standing box is clear.
+## `blocked` is true when the 60px box would overlap world geometry.
+func try_stand(blocked: bool) -> void:
+	if not crouching or not _stand_requested:
+		return
+	if blocked:
+		return
+	_stand_requested = false
+	_set_box(false)
+
+
+func handle_command(command: StringName, pressed: bool) -> void:
+	match command:
 		&"jump":
 			if pressed:
 				jump()
@@ -73,11 +98,37 @@ func step_velocity(v: Vector2, floor_contact: bool, delta: float) -> Vector2:
 	return out
 
 
-func _physics_process(delta: float) -> void:
-	on_floor = is_on_floor()
+## One frame of game logic, without move_and_slide. Separated so tests can
+## drive several frames without a physics world.
+func tick(delta: float, floor_contact: bool) -> void:
+	on_floor = floor_contact
+	if _stand_requested:
+		try_stand(_stand_blocked())
 	velocity = step_velocity(velocity, on_floor, delta)
+
+
+func _physics_process(delta: float) -> void:
+	tick(delta, is_on_floor())
 	move_and_slide()
 	queue_redraw()
+
+
+## True if the standing box would overlap world geometry (excluding self).
+func _stand_blocked() -> bool:
+	if not is_inside_tree():
+		return false
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = _stand_probe
+	query.transform = Transform2D(0.0, global_position + Vector2(0, -STAND_SIZE.y * 0.5))
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+func _set_box(crouch: bool) -> void:
+	crouching = crouch
+	_rect.size = CROUCH_SIZE if crouch else STAND_SIZE
+	_place_shape()
 
 
 func _draw() -> void:
