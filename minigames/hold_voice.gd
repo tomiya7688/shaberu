@@ -1,9 +1,11 @@
-# Minigame "真顔でうー": hold crouch ("う") and release as close as possible to 3.0 s.
+# Minigame "真顔でおー": hold crouch ("お") and release as close as possible to 3.0 s.
 # Success if the release is within 0.5 s of the target. Times out (fail) 8 s after start,
 # or 8 s after the press if the player has pressed.
 extends Node2D
 
 signal finished(success: bool)
+
+const SOUNDS: Array[StringName] = []  # this game only uses the commands (crouch)
 
 const TARGET_SECONDS := 3.0
 const TOLERANCE_SECONDS := 0.5
@@ -42,6 +44,11 @@ func handle_command(name: StringName, pressed: bool) -> void:
 		_finish(ok, "%s %.2f秒" % [verdict, held])
 
 
+# Sound labels (a i u e o ya yu yo n shi) are not used by this game.
+func handle_sound(_label: StringName, _pressed: bool) -> void:
+	pass
+
+
 func _process(delta: float) -> void:
 	advance(delta)
 
@@ -77,18 +84,18 @@ func _text(text: String, y: float, size: int, color: Color = COLOR_INK) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), COLOR_BG)
 	var light := Color(1, 1, 1)
-	_text("真顔でうー", 90, 56, light)
-	_text("「う」（しゃがみ）を押し続けて、3秒でパッと離そう！", 150, 28, light)
-	_text("キーボード: 下キーを押して、3秒でパッと離す", 195, 22, Color(0.8, 0.8, 0.9))
+	_text("真顔でおー", 90, 56, light)
+	_text("「お」（しゃがみ）を押し続けて、3秒でパッと離そう！", 150, 28, light)
 
-	# Silly, expressionless face ("真顔") with a pursed "う" mouth.
+	# Silly, expressionless face ("真顔") with a round "お" mouth.
 	var face := Vector2(640, 380)
 	draw_circle(face, 150, COLOR_FACE)
 	draw_line(face + Vector2(-95, -70), face + Vector2(-35, -70), COLOR_INK, 8)  # flat brows
 	draw_line(face + Vector2(35, -70), face + Vector2(95, -70), COLOR_INK, 8)
 	draw_circle(face + Vector2(-65, -20), 20, COLOR_INK)  # eyes
 	draw_circle(face + Vector2(65, -20), 20, COLOR_INK)
-	draw_arc(face + Vector2(0, 80), 22, 0.0, TAU, 24, COLOR_INK, 6.0)  # "う" lips
+	draw_circle(face + Vector2(0, 80), 20.0, COLOR_INK)  # "お" mouth: round O
+	draw_circle(face + Vector2(0, 80), 9.0, Color(0.6, 0.1, 0.2))
 	if _press_time >= 0.0 and not _done:
 		draw_circle(face + Vector2(-150, -120), 14, Color(0.5, 0.8, 1.0))  # sweat drop
 
@@ -105,4 +112,4 @@ func _draw() -> void:
 		var color := Color(0.6, 1.0, 0.6) if _success else Color(1.0, 0.6, 0.6)
 		_text(_result_text, 520, 44, color)
 	elif _press_time < 0.0:
-		_text("「う」で スタート！", 520, 36, light)
+		_text("「お」で スタート！", 520, 36, light)
