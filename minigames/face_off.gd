@@ -4,7 +4,9 @@
 # Telegraph: the king winds up for WINDUP_SECONDS (the direction is visible), then the finger
 # lands. A flip counts until GRACE_SECONDS after the point, which covers ~200 ms voice latency.
 # Start: say や after the rules card (WAIT_START_LIMIT seconds to do so, else timeout).
-# 5 rounds; 3 hits lose immediately; win with at most 2 hits. finished(success) emitted exactly once.
+# 5 rounds; 3 hits lose immediately; win with at most 2 hits. The sequence always contains at
+# least 3 rounds pointing at the side you start facing, so doing nothing always loses.
+# finished(success) emitted exactly once.
 extends Node2D
 
 signal finished(success: bool)
@@ -120,10 +122,10 @@ func _enter(phase: Phase) -> void:
 
 func _start_round(round_index: int) -> void:
 	if directions.is_empty():
-		var rng := RandomNumberGenerator.new()
-		rng.randomize()
-		for i in ROUNDS:
-			directions.append(rng.randf() < 0.5)
+		# At least 3 of 5 point left (the side the face starts on), so a player who does
+		# nothing is hit 3 times and loses. Shuffled so the order is not predictable.
+		directions = [false, false, false, true, true]
+		directions.shuffle()
 	_round = round_index
 	_enter(Phase.WINDUP)
 
@@ -242,6 +244,8 @@ func _draw_player() -> void:
 		pos += Vector2(0.0, -minf(_result_time, 1.0) * 360.0)  # head pops off
 	draw_circle(pos, 80.0, COLOR_HEAD)
 	var look := 1.0 if _head_right else -1.0
+	var facing := "→" if _head_right else "←"
+	draw_string(JP_FONT, pos + Vector2(-200, -110), "あなたの顔： " + facing, HORIZONTAL_ALIGNMENT_CENTER, 400, 36, COLOR_INK)
 	draw_circle(pos + Vector2(-26 + 20 * look, -18), 12.0, COLOR_INK)
 	draw_circle(pos + Vector2(26 + 20 * look, -18), 12.0, COLOR_INK)
 	draw_arc(pos + Vector2(0, 20), 24.0, 0.2, PI - 0.2, 16, COLOR_INK, 5.0)
@@ -252,7 +256,7 @@ func _draw_rules() -> void:
 	var light := Color(1, 1, 1)
 	_text("あっち向いてや！", 150, 72, light)
 	_text("焼き芋王が指さした方向に 顔が向いていたら ぶつかる！", 250, 32, light)
-	_text("指さされる前に 「や」で顔を反対向きに", 310, 32, light)
+	_text("「や」は指が伸びる前に言おう（少し遅れてもOK）", 310, 32, light)
 	_text("5ラウンド。3回ぶつかったら負け", 370, 32, light)
 	_text("まもなく…", 560, 28, Color(1.0, 0.9, 0.5))
 

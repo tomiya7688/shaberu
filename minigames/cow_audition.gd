@@ -219,7 +219,7 @@ func _draw_panel() -> void:
 func _draw_status() -> void:
 	match _phase:
 		Phase.CUE:
-			_text("次の挑戦者… 「お」で もー！", 90, 40, Color.WHITE)
+			_text("次の挑戦者… 目標の秒数をチェック！", 90, 40, Color.WHITE)
 		Phase.WAIT_PRESS:
 			_text("「お」で スタート！", 90, 40, COLOR_GOLD)
 			var bar := clampf(1.0 - _phase_time / WAIT_PRESS_LIMIT, 0.0, 1.0)
