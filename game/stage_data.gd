@@ -17,7 +17,9 @@ var minigame := ""
 var rows: PackedStringArray = []
 
 static func from_text(text: String) -> StageData:
-	var d = JSON.parse_string(text)
+	# JSON.new().parse reports bad input through its return value, without logging an ERROR.
+	var json := JSON.new()
+	var d = json.data if json.parse(text) == OK else null
 	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("rows")) != TYPE_ARRAY:
 		return null
 	var s := StageData.new()
