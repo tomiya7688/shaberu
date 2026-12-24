@@ -113,3 +113,17 @@ func test_microphone_rules() -> String:
 	if GameMain.mic_problem_text(false, false, true, true, true) == "":
 		return "missing voice node must report a problem"
 	return ""
+
+
+func test_clearing_stage_20_shows_the_ending() -> String:
+	var ending := "全20ステージ クリア！おめでとう！"
+	if GameMain.result_body(GameMain.STAGE_COUNT, "") != ending:
+		return "stage 20 without a minigame message: " + GameMain.result_body(GameMain.STAGE_COUNT, "")
+	var with_msg := GameMain.result_body(GameMain.STAGE_COUNT, "ミニゲーム成功！")
+	if not with_msg.ends_with(ending) or not with_msg.begins_with("ミニゲーム成功！"):
+		return "stage 20 with a minigame message: " + with_msg
+	if GameMain.result_body(19, "ミニゲーム成功！") != "ミニゲーム成功！":
+		return "stage 19 must not show the ending"
+	if GameMain.result_body(1, "") != "":
+		return "stage 1 with no message should have an empty body"
+	return ""

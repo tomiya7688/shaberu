@@ -186,9 +186,24 @@ func mark_saved() -> void:
 
 # ---- files ----
 
-## Where stages are read and written. The project folder when run from the editor, the user folder in exported builds.
+const USER_STAGE_DIR := "user://stages"
+const PROJECT_STAGE_DIR := "res://stages"
+
+
+## Where stages are written. The project folder when run from the editor, the user folder in exported builds.
 static func stage_dir() -> String:
-	return "res://stages" if OS.has_feature("editor") else "user://stages"
+	return PROJECT_STAGE_DIR if OS.has_feature("editor") else USER_STAGE_DIR
+
+
+## Files that may hold stage `number`, best first. An exported build's editor saves to user:// but its
+## shipped stages are in res://, so loading falls back to the res:// copy (as game/main.gd does).
+static func read_candidates(number: int, from_editor: bool) -> Array[String]:
+	var file := "stage_%02d.json" % number
+	var out: Array[String] = []
+	if not from_editor:
+		out.append("%s/%s" % [USER_STAGE_DIR, file])
+	out.append("%s/%s" % [PROJECT_STAGE_DIR, file])
+	return out
 
 
 static func stage_path(number: int) -> String:
@@ -201,8 +216,12 @@ static func display_path(path: String) -> String:
 
 ## Returns the stage for this number. Missing files give a blank stage. "error" is true when the file exists but cannot be read.
 static func read_stage(number: int) -> Dictionary:
-	var path := stage_path(number)
-	if not FileAccess.file_exists(path):
+	var path := ""
+	for p in read_candidates(number, OS.has_feature("editor")):
+		if FileAccess.file_exists(p):
+			path = p
+			break
+	if path == "":
 		return {"model": blank(), "note": "ステージ%d はまだありません。新しく作ります。" % number, "error": false}
 	var sd := StageData.load_file(path)
 	if sd == null:

@@ -20,6 +20,7 @@ const VOICE_PATH := "res://voice/voice_input.gd"
 const MINIGAME_DIR := "res://minigames/"
 const EDITOR_SCENE := "res://editor/editor.tscn"
 const STAGE_COUNT := 20
+const ENDING_TEXT := "全20ステージ クリア！おめでとう！"
 const MINIGAME_LINGER := 3.0  ## seconds the minigame stays up after its verdict (result animation)
 const RECORD_AUDIO := "android.permission.RECORD_AUDIO"
 const COMMAND_NAMES := {&"jump": "小ジャンプ", &"big_jump": "大ジャンプ", &"turn": "向きを変える", &"crouch": "しゃがむ", &"stop": "とまる"}
@@ -290,7 +291,14 @@ func _show_result(message: String) -> void:
 		buttons.append(["次のステージへ", _start_stage.bind(_stage_no + 1)])
 	buttons.append(["リトライ", _retry])
 	buttons.append(["タイトルへ", _show_title])
-	_show_panel("ステージクリア！", message, buttons)
+	_show_panel("ステージクリア！", result_body(_stage_no, message), buttons)
+
+
+## The result panel's text: the minigame verdict, and on the last stage the ending after it.
+static func result_body(stage_no: int, message: String) -> String:
+	if stage_no < STAGE_COUNT:
+		return message
+	return ENDING_TEXT if message == "" else message + "\n" + ENDING_TEXT
 
 
 func _open_pause() -> void:
@@ -336,7 +344,14 @@ func _go_editor() -> void:
 func _show_mic_panel() -> void:
 	_set_state(State.PAUSED)
 	_show_panel("マイクを許可してください", _mic_problem(),
-		[["もう一度試す", _resume], ["タイトルへ", _show_title]])
+		[["もう一度試す", _retry_mic], ["タイトルへ", _show_title]])
+
+
+## Retry from the mic panel: looks for the microphone again, since it may have been connected after launch.
+func _retry_mic() -> void:
+	if _voice != null:
+		_voice.recheck_mic()
+	_resume()
 
 
 ## The stage editor is a debug-build tool; released builds never show its button.

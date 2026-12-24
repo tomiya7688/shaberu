@@ -41,7 +41,10 @@ const KEY_HOLDS := {KEY_DOWN: &"crouch", KEY_SHIFT: &"stop"}
 ## Keyboard input is for development only. Tests may set this to false to check release behaviour.
 var keyboard_enabled := OS.is_debug_build()
 ## False until a microphone capture is running (no permission, or no input device, keeps it false).
+## Re-checked by recheck_mic(), e.g. when the player retries after a microphone was connected.
 var mic_available := false
+## How many audio input devices are connected. A Callable so tests can stand in for plugging a mic in.
+var input_device_count: Callable = func() -> int: return AudioServer.get_input_device_list().size()
 ## Loudness (RMS) and pitch (Hz) of the last classified frame.
 var loudness := 0.0
 var pitch_hz := 0.0
@@ -294,6 +297,17 @@ func _has_record_permission() -> bool:
 	return RECORD_AUDIO_PERMISSION in OS.get_granted_permissions()
 
 
+## Re-runs the microphone check (permission and input device) and restarts the capture if it can now run.
+## Returns mic_available. Called on retry, so a microphone connected after launch is picked up.
+func recheck_mic() -> bool:
+	if OS.get_name() == "Android" and not _has_record_permission():
+		mic_available = false
+		return false
+	_mic_wait_permission = false
+	_start_mic()
+	return mic_available
+
+
 func _start_mic() -> void:
 	var bus_idx := AudioServer.get_bus_index(BUS_NAME)
 	if bus_idx == -1:
@@ -316,5 +330,6 @@ func _start_mic() -> void:
 		_mic_player.bus = BUS_NAME
 		add_child(_mic_player)
 	_mic_player.stop()
-	_mic_player.play()
-	mic_available = _capture != null and AudioServer.get_input_device_list().size() > 0
+	if is_inside_tree(): # a player outside the scene tree cannot play (tests and detached use)
+		_mic_player.play()
+	mic_available = _capture != null and input_device_count.call() > 0

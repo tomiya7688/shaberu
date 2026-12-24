@@ -158,3 +158,120 @@ func test_beat_times_are_regular() -> String:
 	var ok := is_equal_approx(m.beat_time(0), BEAT) and is_equal_approx(m.beat_time(4), BEAT * 5.0)
 	m.free()
 	return "" if ok else "beat grid is not 0.9 s"
+
+
+# ---- い through the real VoiceInput state machine ----
+# VoiceInput defers a lone い (it may be the i of ya/yu/yo), so the minigame hears it late. These tests
+# feed 30 ms frames through VoiceInput.push_frame exactly as the microphone would.
+
+const FRAME := 0.03
+## Silent frames after an utterance: the deferred い comes out 14 frames after its first frame at most.
+const TAIL_FRAMES := 8
+
+
+# Pushes an utterance of `frames` い frames, the first on play time `onset`, then silence.
+func _utter_i(m: Node2D, vi: VoiceInput, onset: float, frames: int) -> void:
+	for j in frames + TAIL_FRAMES:
+		m.advance(maxf(0.0, onset + j * FRAME - m._state_time))
+		vi.push_frame(&"i" if j < frames else &"")
+
+
+func _voice_for(m: Node2D) -> VoiceInput:
+	var vi := VoiceInput.new()  # not in a tree: only the frame state machine runs
+	vi.sound.connect(m.handle_sound)
+	return vi
+
+
+func test_on_beat_i_hits_for_every_utterance_length() -> String:
+	# 90-270 ms utterances starting on beat 2 (the い beat) must all score.
+	for frames in range(3, 10):
+		var results: Array = []
+		var m := _make(results)
+		var vi := _voice_for(m)
+		m.advance(2.0)
+		_hit_beats(m, 2)
+		_utter_i(m, vi, m.beat_time(2), frames)
+		m.advance(3.5 - m._state_time)
+		var hits: int = m._hits
+		var misses: int = m._misses
+		m.free()
+		vi.free()
+		if hits != 3 or misses != 0:
+			return "い of %d frames (%d ms) on beat: hits=%d misses=%d, expected 3 and 0" % [
+				frames, frames * 30, hits, misses]
+	return ""
+
+
+func test_voice_defers_lone_i_by_the_latency_compensated_for() -> String:
+	# The compensation constant must sit inside the real deferral range (240-420 ms).
+	var m := _make([])
+	var vi := _voice_for(m)
+	var emitted_at: Array = []
+	vi.sound.connect(func(label: StringName, pressed: bool) -> void:
+		if label == &"i" and pressed:
+			emitted_at.append(m._state_time))
+	m.advance(2.0)
+	for frames in range(3, 10):
+		emitted_at.clear()
+		m.advance(0.0)  # keep the clock where it is; onset relative to 0 below
+		var onset: float = m._state_time
+		_utter_i(m, vi, onset, frames)
+		if emitted_at.size() != 1:
+			m.free()
+			vi.free()
+			return "%d frames: い emitted %d times" % [frames, emitted_at.size()]
+		var delay: float = emitted_at[0] - onset
+		if absf(delay - m.I_LATENCY) > 0.1:
+			m.free()
+			vi.free()
+			return "%d frames: deferral %.3f s is far from I_LATENCY %.3f" % [frames, delay, m.I_LATENCY]
+	m.free()
+	vi.free()
+	return ""
+
+
+func test_i_spam_within_one_beat_scores_once() -> String:
+	# A second い just after the first (same beat) must not add a hit.
+	var results: Array = []
+	var m := _make(results)
+	var vi := _voice_for(m)
+	m.advance(2.0)
+	_hit_beats(m, 2)
+	_utter_i(m, vi, m.beat_time(2), 4)
+	_utter_i(m, vi, m.beat_time(2) + 0.2, 4)
+	m.advance(3.5 - m._state_time)
+	var hits: int = m._hits
+	var misses: int = m._misses
+	m.free()
+	vi.free()
+	return "" if hits == 3 and misses == 0 else "spam scored: hits=%d misses=%d" % [hits, misses]
+
+
+func test_i_far_off_beat_is_not_a_hit() -> String:
+	var results: Array = []
+	var m := _make(results)
+	var vi := _voice_for(m)
+	m.advance(2.0)
+	_hit_beats(m, 2)
+	_utter_i(m, vi, m.beat_time(2) + 0.6, 3)
+	m.advance(3.9 - m._state_time)
+	var hits: int = m._hits
+	var misses: int = m._misses
+	m.free()
+	vi.free()
+	return "" if hits == 2 and misses == 1 else "late い scored: hits=%d misses=%d" % [hits, misses]
+
+
+func test_a_on_next_beat_counts_when_い_was_missed() -> String:
+	# No い on beat 2; an あ on beat 3 that arrives before beat 2's extended window closes must still count.
+	var results: Array = []
+	var m := _make(results)
+	m.advance(2.0)
+	_hit_beats(m, 2)
+	m.advance(3.3 - m._state_time)
+	m.handle_sound(&"a", true)
+	m.advance(3.9 - m._state_time)
+	var hits: int = m._hits
+	var misses: int = m._misses
+	m.free()
+	return "" if hits == 3 and misses == 1 else "あ on beat 3 lost: hits=%d misses=%d" % [hits, misses]

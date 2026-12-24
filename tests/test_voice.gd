@@ -246,3 +246,31 @@ func test_keyboard_fallback() -> String:
 	vi.free()
 	var got := _describe(_events)
 	return "" if got == "jump+ crouch+ crouch- turn+" else "keyboard gave [%s]" % got
+
+
+# ---- microphone retry ----
+
+func test_mic_connected_after_launch_is_found_on_recheck() -> String:
+	# Launch with no input device, then a microphone is connected: the retry must see it.
+	var vi := VoiceInput.new()
+	var devices := [0]
+	vi.input_device_count = func() -> int: return devices[0]
+	vi.recheck_mic()
+	if vi.mic_available:
+		vi.free()
+		return "no device, but mic_available is true"
+	devices[0] = 1
+	var found: bool = vi.recheck_mic()
+	vi.free()
+	return "" if found else "mic connected after launch was not picked up on recheck"
+
+
+func test_mic_unplugged_is_reported_on_recheck() -> String:
+	var vi := VoiceInput.new()
+	var devices := [1]
+	vi.input_device_count = func() -> int: return devices[0]
+	vi.recheck_mic()
+	devices[0] = 0
+	var found: bool = vi.recheck_mic()
+	vi.free()
+	return "" if not found else "unplugged mic still reported as available"

@@ -19,6 +19,10 @@ const PLAY_LIMIT_SECONDS := 10.0
 const OUTRO_SECONDS := 2.2
 const BEAT_SECONDS := 0.9
 const WINDOW_SECONDS := 0.35
+## VoiceInput holds a lone い back until the ya window after it has passed, so it arrives 240-420 ms after
+## it was said (tests/test_mikoshi_festival.gd checks this). い is judged by when it was said, so its arrival
+## is shifted back by the mid-point. Only い is shifted; the other sounds are judged on arrival.
+const I_LATENCY := 0.33
 const TARGET_HITS := 9
 const MAX_MISSES := 4
 const EPS := 0.0001
@@ -65,11 +69,29 @@ func handle_command(_name: StringName, _pressed: bool) -> void:
 	pass
 
 
+## When a sound was said, as far as judging goes: い is judged I_LATENCY earlier than it arrives.
+static func judged_time(label: StringName, arrival: float) -> float:
+	return arrival - I_LATENCY if label == &"i" else arrival
+
+
+## Beat k's window closes this long after its beat (い can arrive late, so its window closes later).
+static func window_end(k: int) -> float:
+	return beat_time(k) + WINDOW_SECONDS + (I_LATENCY if expected_sound(k) == &"i" else 0.0)
+
+
 func handle_sound(label: StringName, pressed: bool) -> void:
 	if _state != State.PLAY or not pressed or not SOUNDS.has(label):
 		return
+	var t := judged_time(label, _state_time)
+	# A sound past the current beat's standard window cannot be for that beat any more: it is a miss, and
+	# the sound is judged against the next beat. (Ones within an い beat's extended window are still judged here.)
+	while _state == State.PLAY and t > beat_time(_cur) + WINDOW_SECONDS + EPS:
+		_register_miss()
+		_cur += 1
+	if _state != State.PLAY:
+		return
 	# Sounds away from the beat are ignored, so stray speech does not cost a miss.
-	if absf(_state_time - beat_time(_cur)) > WINDOW_SECONDS:
+	if absf(t - beat_time(_cur)) > WINDOW_SECONDS:
 		return
 	if label == expected_sound(_cur):
 		_hits += 1
@@ -93,7 +115,7 @@ func advance(delta: float) -> void:
 				_set_state(State.PLAY)
 		State.PLAY:
 			# Beats whose window has passed without a matching sound are misses.
-			while _state == State.PLAY and _state_time > beat_time(_cur) + WINDOW_SECONDS + EPS:
+			while _state == State.PLAY and _state_time > window_end(_cur) + EPS:
 				_register_miss()
 				_cur += 1
 			if _state == State.PLAY and _state_time + EPS >= PLAY_LIMIT_SECONDS:
