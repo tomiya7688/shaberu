@@ -1,0 +1,64 @@
+# Shared stage file format, used by the game, the editor and the validator.
+# JSON: {"name": String, "minigame": String ("" = none), "rows": [String x 18]}
+# Cell = 40px. Chars: . empty, # solid, ^ spike, S spawn, G goal, K key (optional).
+# S/G/K mark the cell whose BOTTOM edge is the floor the player stands on.
+# If any K exists, all keys must be collected before G clears. Falling below the grid is death.
+class_name StageData
+extends RefCounted
+
+const CELL := 40
+const ROWS := 18
+const MIN_COLS := 32
+const CHARS := ".#^SGK"
+
+var name := ""
+var minigame := ""
+var rows: PackedStringArray = []
+
+static func from_text(text: String) -> StageData:
+	var d = JSON.parse_string(text)
+	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("rows")) != TYPE_ARRAY:
+		return null
+	var s := StageData.new()
+	s.name = str(d.get("name", ""))
+	s.minigame = str(d.get("minigame", ""))
+	for r in d["rows"]:
+		s.rows.append(str(r))
+	return s
+
+static func load_file(path: String) -> StageData:
+	return from_text(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+
+func to_text() -> String:
+	return JSON.stringify({"name": name, "minigame": minigame, "rows": Array(rows)}, "  ")
+
+func width() -> int:
+	return rows[0].length() if rows.size() > 0 else 0
+
+# Returns "" when valid, else the reason.
+func validate() -> String:
+	if rows.size() != ROWS:
+		return "rows must be %d" % ROWS
+	if width() < MIN_COLS:
+		return "at least %d columns" % MIN_COLS
+	for r in rows:
+		if r.length() != width():
+			return "rows differ in length"
+		for c in r:
+			if not CHARS.contains(c):
+				return "unknown char " + c
+	if cells("S").size() != 1 or cells("G").size() != 1:
+		return "need exactly one S and one G"
+	return ""
+
+func cells(ch: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in rows.size():
+		for x in rows[y].length():
+			if rows[y][x] == ch:
+				out.append(Vector2i(x, y))
+	return out
+
+# World position of a player's feet standing in this cell.
+static func feet(cell: Vector2i) -> Vector2:
+	return Vector2((cell.x + 0.5) * CELL, (cell.y + 1) * CELL)
