@@ -168,3 +168,14 @@ func test_timeout_8s_after_press_fails() -> String:
 	m.advance(0.2)
 	m.free()
 	return "" if results == [false] else "expected [false] 8 s after press, got %s" % str(results)
+
+
+func test_sound_labels_do_not_act_as_crouch() -> String:
+	# This game only uses the command; the お sound label must not start or release the hold.
+	var results: Array = []
+	var m := _make(results)
+	m.handle_sound(&"o", true)
+	m.advance(3.0)
+	m.handle_sound(&"o", false)
+	m.free()
+	return "" if results.is_empty() else "sound label affected the result: %s" % str(results)
