@@ -1,9 +1,13 @@
 # Minigame "寝かしつけ怪獣": a giant baby monster is throwing a tantrum. Calm its rage meter to zero.
-# Rage rises by RAGE_RISE per second. Each "しー" (shi, press) lowers it by SHI_DROP.
+# Rage rises by RAGE_RISE per second. Each "しー" (shi, press) lowers it by SHI_DROP, with a
+# SHI_COOLDOWN between counted shi, so five quick shi count once.
 # Holding "ん" (n) hums and lowers it by HUM_DROP per second while held.
 # Each "あ" (a, press) wakes Dad, who rocks the baby for DAD_ROCK_SECONDS (DAD_ROCK_DROP per second).
-# Dad then naps for DAD_COOLDOWN seconds, during which "あ" does nothing.
-# Win: rage reaches 0 (the monster falls asleep). Lose: rage reaches RAGE_MAX (roar), or PLAY_LIMIT_SECONDS.
+# Dad cannot push rage below DAD_FLOOR, and naps for DAD_COOLDOWN seconds afterwards.
+# Win: rage reaches 0 AND the baby has been both shushed (shi) and hummed to (n, held HUM_MIN_SECONDS).
+# A single あ or spammed しー cannot win on its own.
+# Lose: rage reaches RAGE_MAX (roar), or PLAY_LIMIT_SECONDS.
+# This game listens to sounds only; the jump / big_jump / stop / crouch commands are ignored.
 # Flow: rules card (RULES_SECONDS) -> play -> outro (OUTRO_SECONDS) -> finished emitted once.
 extends Node2D
 
@@ -25,6 +29,9 @@ const HUM_DROP := 16.0
 const DAD_ROCK_DROP := 20.0
 const DAD_ROCK_SECONDS := 4.0
 const DAD_COOLDOWN := 6.0
+const DAD_FLOOR := 10.0
+const SHI_COOLDOWN := 0.6
+const HUM_MIN_SECONDS := 0.5
 const EPS := 0.0001
 
 const VIEW_SIZE := Vector2(1280, 720)
@@ -48,6 +55,10 @@ var _state_time := 0.0
 var _elapsed := 0.0
 var _rage := RAGE_START
 var _humming := false
+var _hum_time := 0.0  # how long the current hum has lasted
+var _shi_cd := 0.0  # seconds until the next shi counts
+var _shi_used := false
+var _hum_used := false
 var _rock_left := 0.0  # seconds Dad is still rocking the baby
 var _nap_left := 0.0  # seconds until Dad can be woken again
 var _success := false
@@ -77,9 +88,16 @@ func handle_sound(label: StringName, pressed: bool) -> void:
 	if _state != State.PLAY or not SOUNDS.has(label):
 		return
 	if label == &"n":
-		_humming = pressed
+		if pressed:
+			_humming = true
+		else:
+			_humming = false
+			_hum_time = 0.0
 	elif pressed and label == &"shi":
-		_rage -= SHI_DROP
+		if _shi_cd <= 0.0:
+			_rage -= SHI_DROP
+			_shi_used = true
+			_shi_cd = SHI_COOLDOWN
 	elif pressed and label == &"a":
 		if _rock_left <= 0.0 and _nap_left <= 0.0:
 			_rock_left = DAD_ROCK_SECONDS
@@ -109,10 +127,15 @@ func advance(delta: float) -> void:
 
 func _update_rage(delta: float) -> void:
 	_rage += RAGE_RISE * delta
+	_shi_cd = maxf(0.0, _shi_cd - delta)
 	if _humming:
 		_rage -= HUM_DROP * delta
+		_hum_time += delta
+		if _hum_time + EPS >= HUM_MIN_SECONDS:
+			_hum_used = true
 	if _rock_left > 0.0:
-		_rage -= DAD_ROCK_DROP * delta
+		# Dad eases rage down, but cannot take it below DAD_FLOOR on his own.
+		_rage = maxf(_rage - DAD_ROCK_DROP * delta, minf(_rage, DAD_FLOOR))
 		_rock_left = maxf(0.0, _rock_left - delta)
 		if _rock_left <= 0.0:
 			_nap_left = DAD_COOLDOWN
@@ -125,7 +148,7 @@ func _update_rage(delta: float) -> void:
 func _check_outcome() -> void:
 	if _state != State.PLAY:
 		return
-	if _rage <= EPS:
+	if _rage <= EPS and _shi_used and _hum_used:
 		_finish(true, "すやすや… ねんねできた！")
 	elif _rage >= RAGE_MAX - EPS:
 		_finish(false, "ガオーーッ！ 起きちゃった！")

@@ -16,6 +16,9 @@ enum State { RULES, PLAY, FLY, OUTRO, DONE }
 const RULES_SECONDS := 2.0
 const PLAY_LIMIT_SECONDS := 12.0
 const MAX_CHARGE_SECONDS := 5.0
+# Voice latency plus release lag: a release heard ~0.35 s after the player let go.
+# Landing uses the hold minus this, so releasing when the readout shows the target lands on it.
+const RELEASE_LAG_SECONDS := 0.35
 const FLIGHT_SECONDS := 1.0
 const OUTRO_SECONDS := 2.0
 const FLOORS_PER_SECOND := 5.0
@@ -79,6 +82,15 @@ func _process(delta: float) -> void:
 	advance(delta)
 
 
+# Countdown shown on screen: overheat while charging, time-out while waiting for a press.
+func status_text() -> String:
+	if _state != State.PLAY:
+		return ""
+	if _press_time >= 0.0:
+		return "オーバーヒートまで %.1f 秒" % maxf(0.0, MAX_CHARGE_SECONDS - (_state_time - _press_time))
+	return "じかんぎれまで %.1f 秒" % maxf(0.0, PLAY_LIMIT_SECONDS - _state_time)
+
+
 func handle_command(name: StringName, pressed: bool) -> void:
 	if name != &"crouch" or _state != State.PLAY:
 		return
@@ -122,7 +134,7 @@ func advance(delta: float) -> void:
 
 
 func _launch(held: float) -> void:
-	_landing_floor = floor_for_hold(held)
+	_landing_floor = floor_for_hold(maxf(0.0, held - RELEASE_LAG_SECONDS))
 	var diff := _landing_floor - target_floor
 	if absi(diff) <= FLOOR_TOLERANCE:
 		_finish(true, "ちゃくりく せいこう！", true)
@@ -225,6 +237,7 @@ func _draw() -> void:
 	if _state == State.PLAY:
 		_text("目標 %d階" % target_floor, 62, 52, COLOR_TARGET)
 		_text("「お」を おして ためる → はなして 発射！", 705, 26, Color.WHITE)
+		_text(status_text(), 115, 30, Color(0.6, 0.05, 0.05))
 	elif _state == State.FLY:
 		_text("発射！", 62, 52, COLOR_TARGET)
 	elif _state == State.OUTRO:

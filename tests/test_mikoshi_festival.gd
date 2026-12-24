@@ -138,6 +138,8 @@ func test_commands_ignored() -> String:
 	m.handle_command(&"jump", true)
 	m.handle_command(&"crouch", true)
 	m.handle_command(&"turn", true)
+	m.handle_command(&"big_jump", true)  # ん's command: the sound is the channel here
+	m.handle_command(&"stop", true)
 	m.advance(1.0)
 	m.free()
 	return "" if results.is_empty() else "voice commands affected result: %s" % str(results)
