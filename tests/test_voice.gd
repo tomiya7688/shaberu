@@ -152,7 +152,57 @@ func test_voiced_onset_after_silence_jumps() -> String:
 
 
 func test_u_crouches_until_it_ends() -> String:
-	return _check([&"", &"u", &"u", &"u", &"", &""], "crouch+ crouch-")
+	return _check([&"", &"u", &"u", &"u", &"", &"", &"", &""], "crouch+ crouch-")
+
+
+func test_dropout_inside_sustained_a_jumps_once() -> String:
+	# 60 ms gap (2 frames) inside a sustained a must not end it, so no second jump.
+	return _check([&"a", &"a", &"", &"", &"a", &"a", &"a"], "jump+")
+
+
+func test_dropout_inside_u_does_not_toggle_crouch() -> String:
+	return _check([&"u", &"u", &"", &"", &"u", &"u", &"u"], "crouch+")
+
+
+func test_gap_of_three_frames_ends_u() -> String:
+	return _check([&"u", &"u", &"", &"", &"", &"u", &"u"], "crouch+ crouch- crouch+")
+
+
+func test_ya_after_dropout_inside_i_still_turns() -> String:
+	# i, dropout, i, then a within 150 ms of the last i -> turn, not jump.
+	return _check([&"i", &"i", &"", &"", &"i", &"i", &"a", &"a"], "turn+")
+
+
+func _key_then_frames(steps: Array) -> String:
+	# steps: [kind, value]; kind "f" = push_frame(label), "k" = handle_key(code, pressed).
+	_events = []
+	var vi := VoiceInput.new()
+	vi.command.connect(_on_command)
+	for step in steps:
+		if step[0] == "f":
+			vi.push_frame(step[1])
+		elif step[0] == "k":
+			vi.handle_key(step[1], step[2])
+		elif step[0] == "focus":
+			vi._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	vi.command.disconnect(_on_command)
+	vi.free()
+	return _describe(_events)
+
+
+func test_voice_u_then_keyboard_down_share_crouch() -> String:
+	var got := _key_then_frames([["f", &"u"], ["f", &"u"], ["k", KEY_DOWN, true], ["k", KEY_DOWN, false], ["f", &""], ["f", &""], ["f", &""]])
+	return "" if got == "crouch+ crouch-" else "voice u + key share gave [%s]" % got
+
+
+func test_keyboard_down_then_voice_u_share_crouch() -> String:
+	var got := _key_then_frames([["k", KEY_DOWN, true], ["f", &"u"], ["f", &"u"], ["k", KEY_DOWN, false], ["f", &""], ["f", &""], ["f", &""]])
+	return "" if got == "crouch+ crouch-" else "key down + voice u gave [%s]" % got
+
+
+func test_focus_loss_releases_keyboard_crouch() -> String:
+	var got := _key_then_frames([["k", KEY_DOWN, true], ["focus"]])
+	return "" if got == "crouch+ crouch-" else "focus loss gave [%s]" % got
 
 
 func test_u_then_a_ends_crouch_and_jumps() -> String:

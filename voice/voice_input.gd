@@ -8,16 +8,25 @@ signal command(name: StringName, pressed: bool)
 const FRAME_MS := 30.0
 const BUS_NAME := &"VoiceMic"
 const RECORD_AUDIO_PERMISSION := "android.permission.RECORD_AUDIO"
-## A label must be seen this many frames in a row before it counts (2 x 30 ms).
+## An onset label must be seen this many frames in a row before it counts (2 x 30 ms).
 const DEBOUNCE_FRAMES := 2
+## A held label ends only after this many consecutive non-matching frames (3 x 30 ms = 90 ms),
+## so short dropouts inside a sustained vowel do not re-trigger.
+const DROPOUT_FRAMES := 3
 ## "i" followed by "a" within 150 ms (5 frames) is "ya" -> turn instead of jump.
 const TURN_WINDOW_FRAMES := 5
 
 var _pending: StringName = &""
 var _pending_count := 0
 var _stable: StringName = &""
+var _miss := 0
 var _frame := 0
 var _last_i_frame := -1
+
+## Crouch is held by the keyboard Down key and/or by a voiced "u"; one crouch signal stream for both.
+var _key_crouch := false
+var _voice_crouch := false
+var _crouch_emitted := false
 
 var _classifier := VoiceClassifier.new()
 var _capture: AudioEffectCapture
@@ -38,25 +47,46 @@ func push_frame(label: StringName) -> void:
 	else:
 		_pending = label
 		_pending_count = 1
-	if label == &"i" and _pending_count >= DEBOUNCE_FRAMES:
+
+	# Dropout tracking for the held label.
+	if _stable != &"":
+		if label == _stable:
+			_miss = 0
+		else:
+			_miss += 1
+	if label == &"i" and (_stable == &"i" or _pending_count >= DEBOUNCE_FRAMES):
 		_last_i_frame = idx
-	if _pending_count >= DEBOUNCE_FRAMES and _pending != _stable:
-		var run_start := idx - _pending_count + 1
-		_transition(_stable, _pending, run_start)
+
+	var old := _stable
+	if _pending != &"" and _pending_count >= DEBOUNCE_FRAMES and _pending != _stable:
 		_stable = _pending
+		_miss = 0
+		_transition(old, _stable, idx - _pending_count + 1)
+	elif _stable != &"" and _miss >= DROPOUT_FRAMES:
+		_stable = &""
+		_transition(old, &"", idx)
 
 
 func _transition(from: StringName, to: StringName, run_start: int) -> void:
 	if from == &"u":
-		command.emit(&"crouch", false)
+		_voice_crouch = false
+		_sync_crouch()
 	if to == &"u":
-		command.emit(&"crouch", true)
+		_voice_crouch = true
+		_sync_crouch()
 	elif to == &"a":
 		var ya := _last_i_frame >= 0 and run_start - _last_i_frame <= TURN_WINDOW_FRAMES
 		if ya:
 			command.emit(&"turn", true)
 		else:
 			command.emit(&"jump", true)
+
+
+func _sync_crouch() -> void:
+	var want := _key_crouch or _voice_crouch
+	if want != _crouch_emitted:
+		_crouch_emitted = want
+		command.emit(&"crouch", want)
 
 
 # ---- keyboard fallback ----
@@ -67,7 +97,8 @@ func handle_key(code: Key, pressed: bool) -> void:
 			if pressed:
 				command.emit(&"jump", true)
 		KEY_DOWN:
-			command.emit(&"crouch", pressed)
+			_key_crouch = pressed
+			_sync_crouch()
 		KEY_TAB:
 			if pressed:
 				command.emit(&"turn", true)
@@ -78,6 +109,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == null or key.echo:
 		return
 	handle_key(key.keycode, key.pressed)
+
+
+func _notification(what: int) -> void:
+	# Losing focus while Down is held would otherwise leave the player crouched.
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_key_crouch = false
+		_sync_crouch()
 
 
 # ---- microphone ----
@@ -120,7 +158,8 @@ func _start_mic() -> void:
 		AudioServer.add_bus()
 		bus_idx = AudioServer.bus_count - 1
 		AudioServer.set_bus_name(bus_idx, BUS_NAME)
-		AudioServer.set_bus_mute(bus_idx, true)
+	# Mute every time: the bus may already exist (e.g. created by another node or a reload).
+	AudioServer.set_bus_mute(bus_idx, true)
 	if AudioServer.get_bus_effect_count(bus_idx) == 0:
 		AudioServer.add_bus_effect(bus_idx, AudioEffectCapture.new())
 	_capture = AudioServer.get_bus_effect(bus_idx, 0) as AudioEffectCapture
@@ -128,8 +167,11 @@ func _start_mic() -> void:
 	_rate = AudioServer.get_mix_rate()
 	_frame_samples = int(_rate * FRAME_MS / 1000.0)
 
-	_mic_player = AudioStreamPlayer.new()
-	_mic_player.stream = AudioStreamMicrophone.new()
-	_mic_player.bus = BUS_NAME
-	add_child(_mic_player)
+	# Reuse one player; stop and play again so a player started before permission was granted gets audio.
+	if _mic_player == null:
+		_mic_player = AudioStreamPlayer.new()
+		_mic_player.stream = AudioStreamMicrophone.new()
+		_mic_player.bus = BUS_NAME
+		add_child(_mic_player)
+	_mic_player.stop()
 	_mic_player.play()
