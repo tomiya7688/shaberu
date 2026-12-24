@@ -7,7 +7,7 @@ extends SceneTree
 const MAIN_SCENE := "res://game/main.tscn"
 const FIXTURES := "res://tests/fixtures"
 ## Vowel label the voice classifier reports for the crouch voice (お). Tests push frames with it.
-const CROUCH_LABEL := &"u"
+const CROUCH_LABEL := &"o"
 const STAGE1_PIT_X := 528.0
 const STAGE1_TUNNEL_IN := 895.0
 const STAGE1_TUNNEL_OUT := 1150.0
