@@ -46,12 +46,12 @@ func _ready() -> void:
 	add_child(_editor)
 
 
-## Refreshes the labels from the stage files in `dir`. `message` is shown under the title.
-func show_menu(dir: String, show_editor: bool, message := "") -> void:
+## Refreshes the labels from the stage files (GameMain.stage_file). `message` is shown under the title.
+func show_menu(show_editor: bool, message := "") -> void:
 	_message.text = message
 	for n in _buttons:
 		var b: Button = _buttons[n]
-		var data := StageData.load_file("%s/stage_%02d.json" % [dir, n])
+		var data := StageData.load_file(GameMain.stage_file(n))
 		if data != null and data.validate() == "":
 			b.disabled = false
 			b.text = "%d  %s" % [n, data.name if data.name != "" else "(無題)"]

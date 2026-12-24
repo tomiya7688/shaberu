@@ -10,6 +10,8 @@ extends Node
 static var test_stage: StageData = null
 ## Folder that holds stage_NN.json. Tests point it at res://tests/fixtures.
 static var stage_dir := "res://stages"
+const USER_STAGE_DIR := "user://stages"
+const DEFAULT_STAGE_DIR := "res://stages"
 ## Show the debug touch buttons on any platform (touch-capable platforms show them in debug builds).
 static var force_touch_controls := false
 
@@ -147,12 +149,20 @@ func press_panel_button(text: String) -> bool:
 
 # ---- flow ----
 
-func _stage_path(no: int) -> String:
+## Path of stage `no`. For the default folder, a copy the editor saved to user:// wins over res://.
+static func stage_file(no: int) -> String:
+	var user := "%s/stage_%02d.json" % [USER_STAGE_DIR, no]
+	if stage_dir == DEFAULT_STAGE_DIR and FileAccess.file_exists(user):
+		return user
 	return "%s/stage_%02d.json" % [stage_dir, no]
 
 
+static func stage_exists(no: int) -> bool:
+	return FileAccess.file_exists(stage_file(no))
+
+
 func _start_stage(no: int) -> void:
-	var data := StageData.load_file(_stage_path(no))
+	var data := StageData.load_file(stage_file(no))
 	if data == null:
 		_show_title("ステージ %d はまだ作られていません" % no)
 		return
@@ -248,7 +258,7 @@ func _finish_stage(message: String) -> void:
 func _show_result(message: String) -> void:
 	_set_state(State.RESULT)
 	var buttons: Array = []
-	if _stage_no > 0 and _stage_no < STAGE_COUNT and ResourceLoader.exists(_stage_path(_stage_no + 1)):
+	if _stage_no > 0 and _stage_no < STAGE_COUNT and stage_exists(_stage_no + 1):
 		buttons.append(["次のステージへ", _start_stage.bind(_stage_no + 1)])
 	buttons.append(["リトライ", _retry])
 	buttons.append(["タイトルへ", _show_title])
@@ -284,7 +294,7 @@ func _retry() -> void:
 func _show_title(message := "") -> void:
 	_clear_play()
 	_set_state(State.TITLE)
-	_title.show_menu(stage_dir, ResourceLoader.exists(EDITOR_SCENE), message)
+	_title.show_menu(ResourceLoader.exists(EDITOR_SCENE), message)
 
 
 func _go_editor() -> void:

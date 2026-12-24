@@ -1,15 +1,20 @@
-# Integration tests: runs the real main scene with real physics frames and scripted voice commands
-# (emitted on VoiceInput.command, the same path the microphone uses).
+# Integration tests: runs the real main scene with real physics frames. Voice commands are emitted on
+# VoiceInput.command or pushed as vowel frames (push_frame) so the real state machine runs; touch uses
+# real InputEventScreenTouch events on the on-screen pads.
 # Usage: godot --headless -s tests/run_integration.gd   (exit 0 = pass, 1 = failure)
 extends SceneTree
 
 const MAIN_SCENE := "res://game/main.tscn"
-const MAX_FRAMES := 60 * 40  # 40 s of game time per scenario
-const PIT_JUMP_MIN := 700.0
-const PIT_JUMP_MAX := 760.0
-const CROUCH_START := 955.0
-const CROUCH_END := 1400.0
-const EARLY_RELEASE_X := 962.0
+const FIXTURES := "res://tests/fixtures"
+## Vowel label the voice classifier reports for the crouch voice (お). Tests push frames with it.
+const CROUCH_LABEL := &"u"
+const STAGE1_PIT_X := 528.0
+const STAGE1_TUNNEL_IN := 895.0
+const STAGE1_TUNNEL_OUT := 1150.0
+const STAGE1_TAIL_X := 1300.0
+const STAGE1_KEY_SPAWN_X := 340.0
+const STOP_AT_X := 340.0
+const TOUCH_INDEX := 3
 
 var _failed := 0
 
@@ -20,109 +25,283 @@ func _initialize() -> void:
 	quit(1 if _failed > 0 else 0)
 
 
-func _run_all() -> void:
-	var r: Dictionary
-	r = await _scenario({})
-	_expect("clears: turn for the key, jump the pit, crouch the tunnel", r, true, false, false)
-	r = await _scenario({"jump": false})
-	_expect("no jump: the pit is fatal and the stage is not cleared", r, false, true, false)
-	r = await _scenario({"turn_for_key": false})
-	_expect("no key: reaching the goal without the key does not clear", r, false, false, false)
-	r = await _scenario({"early_release": true})
-	_expect("early crouch release at the ceiling edge is recoverable", r, true, false, true)
-
-
-## need_falls: the run must have fallen at least once. need_stuck: the stuck-at-ceiling state must have occurred.
-func _expect(label: String, r: Dictionary, want_cleared: bool, need_falls: bool, need_stuck: bool) -> void:
-	var ok: bool = r.cleared == want_cleared
-	if need_falls and r.falls == 0:
-		ok = false
-	if need_stuck and not r.get("stuck_seen", false):
-		ok = false
-	print("%s %s  (cleared=%s falls=%d stuck=%s frames=%d)" % ["PASS" if ok else "FAIL", label,
-		r.cleared, r.falls, r.get("stuck_seen", "-"), r.frames])
+func _check(label: String, ok: bool, detail := "") -> void:
+	print("%s %s%s" % ["PASS" if ok else "FAIL", label, ("  (" + detail + ")") if detail != "" else ""])
 	if not ok:
 		_failed += 1
 
 
-func _scenario(opts: Dictionary) -> Dictionary:
-	var jump: bool = opts.get("jump", true)
-	var turn_for_key: bool = opts.get("turn_for_key", true)
-	var early: bool = opts.get("early_release", false)
+func _run_all() -> void:
+	await _scenario_full_flow()
+	await _scenario_held_crouch_at_clear()
+	await _scenario_respawn_releases_held_state()
+	await _scenario_spike_kills_and_respawns()
+	await _scenario_touch_jump_and_touch_minigame()
+	await _scenario_early_release_under_ceiling()
+	await _scenario_mic_panel_returns_to_title()
+	await _scenario_test_play_from_editor()
 
-	var main: Node = (load(MAIN_SCENE) as PackedScene).instantiate()
-	root.add_child(main)
+
+# ---- helpers ----
+
+func _new_main() -> Node:
+	GameMain.stage_dir = FIXTURES
+	GameMain.force_touch_controls = true
+	GameMain.test_stage = null
+	var m: Node = (load(MAIN_SCENE) as PackedScene).instantiate()
+	root.add_child(m)
 	await process_frame
-	var stage = main.get_stage()
-	var voice = main.get_voice()
+	return m
 
-	var res := {"cleared": false, "falls": 0, "frames": 0}
-	if early:
-		res["stuck_seen"] = false
-	stage.fell.connect(func() -> void: res.falls += 1)
-	stage.cleared.connect(func() -> void: res.cleared = true)
 
-	var st := {"turned_left": false, "turned_back": false, "jumped": false,
-		"crouch_on": false, "crouch_off": false, "recrouch": false,
-		"key_frame": -1, "last_x": 1e9, "still": 0}
-	if turn_for_key:
-		voice.command.emit(&"turn", true)  # face left, toward the key
-		st.turned_left = true
+func _end(m: Node) -> void:
+	m.queue_free()
+	await process_frame
 
-	for f in range(MAX_FRAMES):
+
+## Waits up to max_frames physics frames for cond to be true.
+func _wait(cond: Callable, max_frames: int) -> bool:
+	for i in max_frames:
+		if cond.call():
+			return true
 		await physics_frame
-		res.frames = f + 1
-		if stage.is_cleared():
-			break
-		var p = main.get_player()
-		var x: float = p.position.x
-		var on_floor: bool = p.on_floor
+	return cond.call()
 
-		# Turn back to the right once the key is taken and we reach the wall.
-		if turn_for_key and st.turned_left and not st.turned_back and stage.has_key():
-			if st.key_frame < 0:
-				st.key_frame = f
-			if x < -170.0 or f - st.key_frame > 120:
-				voice.command.emit(&"turn", true)
-				st.turned_back = true
 
-		var heading_right: bool = p.direction == 1 and (st.turned_back or not turn_for_key)
-		if jump and heading_right and on_floor and not st.jumped and x >= PIT_JUMP_MIN and x <= PIT_JUMP_MAX:
-			voice.command.emit(&"jump", true)
-			st.jumped = true
+func _counter(sig: Signal) -> Array:
+	var box := [0]
+	sig.connect(func() -> void: box[0] += 1)
+	return box
 
-		if early:
-			# Press crouch under the ceiling entrance, release just before the ceiling (stands up),
-			# walk into the ceiling edge, then press crouch again to get through.
-			if heading_right and not st.crouch_on and x >= CROUCH_START:
-				voice.command.emit(&"crouch", true)
-				st.crouch_on = true
-			elif st.crouch_on and not st.crouch_off and x >= EARLY_RELEASE_X:
-				voice.command.emit(&"crouch", false)
-				st.crouch_off = true
-			if st.crouch_off and not st.recrouch:
-				if absf(x - st.last_x) < 0.5 and x > 970.0 and x < 1000.0:
-					st.still += 1
-				else:
-					st.still = 0
-				st.last_x = x
-				if st.still >= 60:
-					res.stuck_seen = true
-					voice.command.emit(&"crouch", true)
-					st.recrouch = true
-			if st.recrouch and x >= CROUCH_END:
-				voice.command.emit(&"crouch", false)
-				st.recrouch = false
-				st.crouch_on = true  # done; do not repeat
-				st.crouch_off = true
-		else:
-			if heading_right and not st.crouch_on and x >= CROUCH_START:
-				voice.command.emit(&"crouch", true)
-				st.crouch_on = true
-			elif st.crouch_on and not st.crouch_off and x >= CROUCH_END:
-				voice.command.emit(&"crouch", false)
-				st.crouch_off = true
 
-	main.queue_free()
+## Crouch by voice: pushes enough vowel frames for the classifier state machine to change state.
+## The headless mic feeds silence frames that would release a held vowel, so the test stops mic
+## processing and drives the classifier state machine with pushed frames only.
+func _crouch(m: Node, on: bool) -> void:
+	var v = m.get_voice()
+	v.set_process(false)
+	var label: StringName = CROUCH_LABEL if on else &""
+	for i in 4:
+		v.push_frame(label)
+
+
+func _touch(m: Node, id: StringName, pressed: bool) -> void:
+	var pad: TouchPad = m.get_pad(id)
+	var ev := InputEventScreenTouch.new()
+	ev.index = TOUCH_INDEX
+	ev.pressed = pressed
+	ev.position = pad.get_global_rect().get_center()
+	root.push_input(ev, true)
+
+
+func _start(m: Node, no: int) -> void:
+	m.get_title().stage_chosen.emit(no)
+
+
+func _state(m: Node) -> int:
+	return m.get_state()
+
+
+func _is_result(m: Node) -> bool:
+	return m.get_state() == GameMain.State.RESULT
+
+
+## Stage 1: turn left for the key, turn back, big-jump the pit, crouch through the tunnel.
+## Returns true when the stage cleared and the minigame (or result) is showing.
+func _solve_stage1(m: Node, hold_crouch_at_goal: bool) -> bool:
+	_start(m, 1)
+	if _state(m) != GameMain.State.PLAY:
+		return false
+	m.get_voice().command.emit(&"turn", true)
+	if not await _wait(func() -> bool: return m.get_stage().has_key(), 2400):
+		return false
+	m.get_voice().command.emit(&"turn", true)
+	if not await _wait(func() -> bool: return m.get_player().position.x >= STAGE1_PIT_X, 1200):
+		return false
+	m.get_voice().command.emit(&"big_jump", true)
+	if not await _wait(func() -> bool: return m.get_player().position.x >= STAGE1_TUNNEL_IN, 1200):
+		return false
+	_crouch(m, true)
+	if not await _wait(func() -> bool: return m.get_player().position.x >= STAGE1_TUNNEL_OUT, 1200):
+		return false
+	_crouch(m, false)
+	if hold_crouch_at_goal:
+		if not await _wait(func() -> bool: return m.get_player().position.x >= STAGE1_TAIL_X, 1200):
+			return false
+		_crouch(m, true)
+	return await _wait(func() -> bool: return _state(m) != GameMain.State.PLAY, 2400)
+
+
+## Holds the crouch voice for 3 s in the minigame, then releases. True when the result is shown.
+func _play_minigame_by_voice(m: Node) -> bool:
+	var mini = m.get_minigame()
+	if mini == null:
+		return false
+	_crouch(m, true)
+	if not await _wait(func() -> bool: return mini._press_time >= 0.0, 300):
+		return false
+	var t0: float = mini._press_time
+	if not await _wait(func() -> bool: return mini._elapsed - t0 >= 3.0, 2000):
+		return false
+	_crouch(m, false)
+	return await _wait(func() -> bool: return _is_result(m), 2000)
+
+
+# ---- scenarios ----
+
+func _scenario_full_flow() -> void:
+	print("-- full flow: title -> stage 1 -> minigame -> next -> stage 2 -> next -> stage 3 (fire) -> title")
+	var m := await _new_main()
+	_check("title is shown at start", _state(m) == GameMain.State.TITLE)
+	_check("stage 1 is listed as playable", m.get_title().is_playable(1))
+	var ok := await _solve_stage1(m, false)
+	_check("stage 1 clears and starts its minigame", ok and _state(m) == GameMain.State.MINIGAME and m.get_minigame() != null)
+	if ok and m.get_minigame() != null:
+		var won := await _play_minigame_by_voice(m)
+		_check("minigame by voice: 3 s hold succeeds, result shown", won and m.get_status_text().contains("成功"),
+			m.get_status_text())
+		_check("result offers the next stage", m.press_panel_button("次のステージへ"))
+		_check("next stage is playing and the player is not frozen",
+			_state(m) == GameMain.State.PLAY and m.get_stage_no() == 2 and m.get_player().is_physics_processing())
+	# Stage 2: small jump over the spike.
+	if m.get_stage_no() == 2:
+		await _wait(func() -> bool: return m.get_player().position.x >= 340.0, 1200)
+		m.get_voice().command.emit(&"jump", true)
+		var cleared2 := await _wait(func() -> bool: return _is_result(m), 1500)
+		_check("stage 2: small jump clears over the spike", cleared2)
+		_check("result offers stage 3", m.press_panel_button("次のステージへ"))
+	# Stage 3: fire pillar. Stop before it, wait for the off window, then pass.
+	if m.get_stage_no() == 3:
+		var fells := _counter(m.get_stage().fell)
+		await _wait(func() -> bool: return m.get_player().position.x >= STOP_AT_X, 1200)
+		m.get_voice().command.emit(&"stop", true)
+		var waited := await _wait(func() -> bool: return m.get_stage().clock() >= 2.05, 900)
+		m.get_voice().command.emit(&"stop", false)
+		var cleared3 := await _wait(func() -> bool: return _is_result(m), 1500)
+		_check("stage 3: stop, wait for fire off, pass", waited and cleared3 and fells[0] == 0,
+			"clock=%.2f fells=%d" % [m.get_stage().clock(), fells[0]])
+		_check("result returns to title", m.press_panel_button("タイトルへ") and _state(m) == GameMain.State.TITLE)
+	await _end(m)
+
+
+func _scenario_held_crouch_at_clear() -> void:
+	print("-- crouch held when the goal is reached: no stale press in the minigame")
+	var m := await _new_main()
+	var ok := await _solve_stage1(m, true)
+	var mini = m.get_minigame()
+	_check("cleared with crouch still held", ok and mini != null)
+	if mini != null:
+		_check("minigame starts without a stale press", mini._press_time < 0.0)
+		var won := await _play_minigame_by_voice(m)
+		_check("crouch works again inside the minigame", won and m.get_status_text().contains("成功"),
+			m.get_status_text())
+	await _end(m)
+
+
+func _scenario_respawn_releases_held_state() -> void:
+	print("-- respawn: keys reset, held crouch released, voice works afterwards")
+	var m := await _new_main()
+	_start(m, 1)
+	m.get_voice().command.emit(&"turn", true)
+	await _wait(func() -> bool: return m.get_stage().has_key(), 2400)
+	_check("key taken before the fall", m.get_stage().has_key())
+	m.get_voice().command.emit(&"turn", true)
+	await _wait(func() -> bool: return m.get_player().position.x >= 300.0, 900)
+	_crouch(m, true)
+	_check("crouch held before the fall", m.get_player().crouching)
+	var fells := _counter(m.get_stage().fell)
+	await _wait(func() -> bool: return fells[0] >= 1, 1500)
+	_check("falling into the pit respawns", fells[0] >= 1 and m.get_player().position.x < 360.0)
+	_check("respawn resets collected keys", m.get_stage().keys_taken() == 0)
+	_check("respawn releases the held crouch", not m.get_player().crouching)
+	_crouch(m, true)
+	_check("crouch works again after respawn", m.get_player().crouching)
+	_crouch(m, false)
+	await _end(m)
+
+
+func _scenario_spike_kills_and_respawns() -> void:
+	print("-- spike kills; respawn at the spawn point")
+	var m := await _new_main()
+	_start(m, 2)
+	var fells := _counter(m.get_stage().fell)
+	await _wait(func() -> bool: return fells[0] >= 1, 1500)
+	_check("touching the spike without a jump is fatal", fells[0] >= 1)
+	_check("respawned at the spawn point", m.get_player().position.x < 110.0,
+		"x=%s" % m.get_player().position.x)
+	await _end(m)
+
+
+func _scenario_touch_jump_and_touch_minigame() -> void:
+	print("-- touch: jump pad in play, crouch pad inside the minigame")
+	var m := await _new_main()
+	_start(m, 1)
+	var p = m.get_player()
+	await _wait(func() -> bool: return p.on_floor, 120)
+	_touch(m, &"jump", true)
+	var jumped: bool = p.velocity.y < 0.0
+	_touch(m, &"jump", false)
+	_check("touch jump pad jumps", jumped, "vy=%s" % p.velocity.y)
+	await _end(m)
+
+	m = await _new_main()
+	var ok := await _solve_stage1(m, false)
+	var mini = m.get_minigame()
+	_check("reached the minigame", ok and mini != null)
+	if mini != null:
+		_touch(m, &"crouch", true)
+		var pressed := await _wait(func() -> bool: return mini._press_time >= 0.0, 300)
+		_check("touch crouch pad reaches the minigame", pressed)
+		var t0: float = mini._press_time
+		await _wait(func() -> bool: return mini._elapsed - t0 >= 3.0, 2000)
+		_touch(m, &"crouch", false)
+		var result := await _wait(func() -> bool: return _is_result(m), 2000)
+		_check("minigame won by touch", result and m.get_status_text().contains("成功"), m.get_status_text())
+	await _end(m)
+
+
+func _scenario_early_release_under_ceiling() -> void:
+	print("-- early crouch release under the ceiling: stuck, then recover by crouching again")
+	var m := await _new_main()
+	_start(m, 1)
+	m.get_voice().command.emit(&"turn", true)
+	await _wait(func() -> bool: return m.get_stage().has_key(), 2400)
+	m.get_voice().command.emit(&"turn", true)
+	await _wait(func() -> bool: return m.get_player().position.x >= STAGE1_PIT_X, 1200)
+	m.get_voice().command.emit(&"big_jump", true)
+	await _wait(func() -> bool: return m.get_player().position.x >= 900.0, 1200)
+	_crouch(m, true)
+	await _wait(func() -> bool: return m.get_player().position.x >= 936.0, 600)
+	_crouch(m, false)
+	var max_x := 0.0
+	for i in 60:
+		await physics_frame
+		max_x = maxf(max_x, m.get_player().position.x)
+	_check("stuck under the ceiling after standing up early", max_x <= 950.0, "max x=%.1f" % max_x)
+	_crouch(m, true)
+	var cleared := await _wait(func() -> bool: return _state(m) != GameMain.State.PLAY, 2400)
+	_check("crouching again gets through and clears", cleared)
+	await _end(m)
+
+
+func _scenario_mic_panel_returns_to_title() -> void:
+	print("-- mic problem panel offers a way back to the title")
+	var m := await _new_main()
+	_start(m, 1)
+	m.call("_show_mic_panel")
+	_check("mic panel pauses the game", _state(m) == GameMain.State.PAUSED)
+	_check("mic panel has a title button", m.press_panel_button("タイトルへ") and _state(m) == GameMain.State.TITLE)
+	await _end(m)
+
+
+func _scenario_test_play_from_editor() -> void:
+	print("-- test play started by the editor")
+	GameMain.stage_dir = FIXTURES
+	GameMain.force_touch_controls = true
+	GameMain.test_stage = StageData.load_file(FIXTURES + "/stage_02.json")
+	var m: Node = (load(MAIN_SCENE) as PackedScene).instantiate()
+	root.add_child(m)
 	await process_frame
-	return res
+	_check("test play is entered and the hook is consumed",
+		m.is_test_mode() and GameMain.test_stage == null and _state(m) == GameMain.State.PLAY)
+	await _end(m)
