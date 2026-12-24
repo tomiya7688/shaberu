@@ -45,8 +45,8 @@ func test_jump_only_on_floor() -> String:
 		return "jump in air changed vy to %s" % p.velocity.y
 	p.on_floor = true
 	p.jump()
-	if absf(p.velocity.y - (-520.0)) > EPS:
-		return "jump on floor gave vy=%s, expected -520" % p.velocity.y
+	if absf(p.velocity.y - (-420.0)) > EPS:
+		return "small jump gave vy=%s, expected -420" % p.velocity.y
 	p.free()
 	return ""
 
@@ -115,7 +115,7 @@ func test_handle_command_jump_and_turn() -> String:
 	var p = _make()
 	p.on_floor = true
 	p.handle_command(&"jump", true)
-	if absf(p.velocity.y - (-520.0)) > EPS:
+	if absf(p.velocity.y - (-420.0)) > EPS:
 		return "jump command did not jump, vy=%s" % p.velocity.y
 	p.velocity = Vector2.ZERO
 	p.on_floor = true
@@ -207,5 +207,54 @@ func test_set_crouch_false_stands_when_clear() -> String:
 	p.set_crouch(false)  # no tree, so nothing blocks
 	if p.crouching or p.get_shape_rect().size != Vector2(40, 60):
 		return "set_crouch(false) did not stand when clear"
+	p.free()
+	return ""
+
+
+func test_stop_holds_horizontal_speed_zero_but_gravity_applies() -> String:
+	var p = _make()
+	p.handle_command(&"stop", true)
+	var v: Vector2 = p.step_velocity(Vector2.ZERO, false, 0.1)
+	if absf(v.x) > EPS:
+		return "stop held but vx=%s" % v.x
+	if v.y <= 0.0:
+		return "gravity did not apply while stopped (vy=%s)" % v.y
+	p.handle_command(&"stop", false)
+	v = p.step_velocity(Vector2.ZERO, true, 0.016)
+	if absf(v.x - 220.0) > EPS:
+		return "after release expected vx=220, got %s" % v.x
+	p.free()
+	return ""
+
+
+func test_release_held_clears_stop_and_crouch() -> String:
+	var p = _make()
+	p.handle_command(&"stop", true)
+	p.set_crouch(true)
+	p.release_held()
+	if p.stopped or p.crouching:
+		return "release_held left stopped=%s crouching=%s" % [p.stopped, p.crouching]
+	p.free()
+	return ""
+
+
+func test_reset_for_respawn_clears_everything() -> String:
+	var p = _make()
+	p.turn()
+	p.handle_command(&"stop", true)
+	p.set_crouch(true)
+	p.reset_for_respawn(Vector2(100, 500))
+	if p.direction != 1 or p.stopped or p.crouching or p.position != Vector2(100, 500):
+		return "respawn left direction=%s stopped=%s crouching=%s pos=%s" % [p.direction, p.stopped, p.crouching, p.position]
+	p.free()
+	return ""
+
+
+func test_big_jump_command_uses_big_velocity() -> String:
+	var p = _make()
+	p.on_floor = true
+	p.handle_command(&"big_jump", true)
+	if absf(p.velocity.y - (-620.0)) > EPS:
+		return "big jump gave vy=%s, expected -620" % p.velocity.y
 	p.free()
 	return ""
