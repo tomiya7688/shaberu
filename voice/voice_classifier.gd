@@ -2,11 +2,16 @@ class_name VoiceClassifier
 extends RefCounted
 ## Labels one ~30 ms audio frame as &"a", &"i", &"u", &"e", &"o", &"n", &"shi", or &"" (silence/unknown).
 ## Also exposes the last frame's loudness (RMS) and pitch (Hz, 0 when unvoiced).
-## Voiced frames: Hamming window -> LPC (autocorrelation, Levinson-Durbin, order 12) -> LPC envelope on a
-## frequency grid -> first two envelope peaks are F1 and F2. Vowels: nearest log-formant template.
+## Voiced frames: low-pass + decimate to 16 kHz -> Hamming window -> LPC (autocorrelation, Levinson-Durbin,
+## order 12) -> LPC envelope on a frequency grid -> first two envelope peaks are F1 and F2 (a missing F2 is
+## looked up again at the full rate). Vowels: nearest log-formant template.
 ## Nasal "n": low F1 with weak energy above it. Unvoiced "shi": loud, high-band-heavy, low prediction gain.
 
 const MIN_RMS := 0.01
+## Formants are read at this rate (see classify): the frame is low-passed and decimated from the capture rate.
+const ANALYSIS_RATE := 16000.0
+const RESAMPLE_CUTOFF_HZ := 7200.0
+const RESAMPLE_HALF_TAPS := 12
 ## Unvoiced frames only count as "shi" above this RMS, so quiet room noise stays silent.
 const SHI_MIN_RMS := 0.04
 ## E(second difference) / E(signal). White noise ~6, a 4.5 kHz-centred fricative is far above 1, vowels are far below.
@@ -57,29 +62,16 @@ func classify(samples: PackedFloat32Array, rate: float) -> StringName:
 
 	var hf := _hf_ratio(samples, energy)
 
-	# Hamming window.
-	var x := PackedFloat64Array()
-	x.resize(n)
-	for i in n:
-		var s: float = samples[i]
-		var w := 0.54 - 0.46 * cos(TAU * i / (n - 1))
-		x[i] = s * w
-
-	var order := LPC_ORDER
-	var r := PackedFloat64Array()
-	r.resize(order + 1)
-	for k in order + 1:
-		var acc := 0.0
-		for i in n - k:
-			acc += x[i] * x[i + k]
-		r[k] = acc
-	if r[0] <= 0.0:
+	# Formants are read at ANALYSIS_RATE. At 44.1/48 kHz an order-12 LPC spends its poles on the top
+	# octaves and loses F1 (and F2 with it), so the frame is low-passed and decimated first.
+	var an := _to_analysis_rate(samples, rate)
+	var ar := minf(rate, ANALYSIS_RATE)
+	var lpc := _lpc(an)
+	if lpc.is_empty():
 		return &""
-
-	var lpc := _levinson(r, order)
 	var err: float = lpc[0]
 	var a: PackedFloat64Array = lpc[1]
-	if err <= 0.0 or r[0] / err < MIN_PREDICTION_GAIN:
+	if err <= 0.0 or lpc[2] / err < MIN_PREDICTION_GAIN:
 		# Unvoiced: fricatives are loud and high-band heavy; quiet noise is not.
 		if loudness >= SHI_MIN_RMS and hf >= SHI_MIN_HF:
 			return &"shi"
@@ -87,27 +79,91 @@ func classify(samples: PackedFloat32Array, rate: float) -> StringName:
 
 	pitch_hz = _pitch(samples, rate)
 
-	var f1 := 0.0
-	var f1_power := 0.0
-	var f2 := 0.0
-	var f2_power := 0.0
-	var peaks := _envelope_peaks(a, rate, minf(F2_MAX, rate * 0.5 - 100.0))
-	for p: Vector2 in peaks:
-		if f1 == 0.0:
-			if p.x >= F1_MIN and p.x <= F1_MAX:
-				f1 = p.x
-				f1_power = p.y
-		elif p.x >= f1 + F2_MIN_GAP:
-			f2 = p.x
-			f2_power = p.y
-			break
-	if f1 == 0.0:
+	var peaks := _envelope_peaks(a, ar, minf(F2_MAX, ar * 0.5 - 100.0))
+	var f1p := _f1_peak(peaks)
+	var f2p := _f2_peak(peaks, f1p)
+	if f1p.x != 0.0 and f2p.x == 0.0 and rate > ANALYSIS_RATE:
+		# A weak F2 can vanish in the decimated envelope: the full-rate envelope is the fallback.
+		var full := _lpc(samples)
+		if not full.is_empty():
+			f2p = _f2_peak(_envelope_peaks(full[1], rate, minf(F2_MAX, rate * 0.5 - 100.0)), f1p)
+	if f1p.x == 0.0:
 		return &""
-	if f1 <= N_F1_MAX and (f2 == 0.0 or f2_power <= N_F2_REL_MAX * f1_power):
+	var f1 := f1p.x
+	var f2 := f2p.x
+	if f1 <= N_F1_MAX and (f2 == 0.0 or f2p.y <= N_F2_REL_MAX * f1p.y):
 		return &"n"
 	if f2 == 0.0:
 		return &""
 	return _nearest_vowel(f1, f2)
+
+
+## First envelope peak inside [F1_MIN, F1_MAX] as Vector2(Hz, power); Vector2.ZERO if none.
+func _f1_peak(peaks: Array) -> Vector2:
+	for p: Vector2 in peaks:
+		if p.x >= F1_MIN and p.x <= F1_MAX:
+			return p
+	return Vector2.ZERO
+
+
+## First envelope peak at least F2_MIN_GAP above f1 as Vector2(Hz, power); Vector2.ZERO if none.
+func _f2_peak(peaks: Array, f1: Vector2) -> Vector2:
+	if f1.x == 0.0:
+		return Vector2.ZERO
+	for p: Vector2 in peaks:
+		if p.x >= f1.x + F2_MIN_GAP:
+			return p
+	return Vector2.ZERO
+
+
+## Hamming-windowed LPC of one frame: [prediction_error_energy, a, autocorrelation r0], or [] if silent.
+func _lpc(frame: PackedFloat32Array) -> Array:
+	var m := frame.size()
+	var x := PackedFloat64Array()
+	x.resize(m)
+	for i in m:
+		var w := 0.54 - 0.46 * cos(TAU * i / (m - 1))
+		x[i] = frame[i] * w
+	var order := LPC_ORDER
+	var r := PackedFloat64Array()
+	r.resize(order + 1)
+	for k in order + 1:
+		var acc := 0.0
+		for i in m - k:
+			acc += x[i] * x[i + k]
+		r[k] = acc
+	if r[0] <= 0.0:
+		return []
+	var res := _levinson(r, order)
+	return [res[0], res[1], r[0]]
+
+
+## Low-pass (windowed sinc, cutoff RESAMPLE_CUTOFF_HZ) and resample to ANALYSIS_RATE. Input at or below
+## ANALYSIS_RATE is returned unchanged. Each output sample is evaluated at its fractional input position.
+func _to_analysis_rate(samples: PackedFloat32Array, rate: float) -> PackedFloat32Array:
+	if rate <= ANALYSIS_RATE:
+		return samples
+	var n := samples.size()
+	var m := int(floor(n * ANALYSIS_RATE / rate))
+	var out := PackedFloat32Array()
+	out.resize(m)
+	var fc := RESAMPLE_CUTOFF_HZ / rate # cycles per input sample
+	for j in m:
+		var t := j * rate / ANALYSIS_RATE
+		var c := int(floor(t))
+		var acc := 0.0
+		var wsum := 0.0
+		for i in range(maxi(0, c - RESAMPLE_HALF_TAPS + 1), mini(n, c + RESAMPLE_HALF_TAPS + 1)):
+			var tau: float = i - t
+			var h := 2.0 * fc * _sinc(2.0 * fc * tau) * (0.5 + 0.5 * cos(PI * tau / RESAMPLE_HALF_TAPS))
+			acc += samples[i] * h
+			wsum += h
+		out[j] = acc / wsum if wsum != 0.0 else 0.0
+	return out
+
+
+func _sinc(x: float) -> float:
+	return 1.0 if x == 0.0 else sin(PI * x) / (PI * x)
 
 
 ## E(second difference) / E(signal). Large for hiss, small for low-frequency voiced sound.
