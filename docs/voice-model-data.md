@@ -119,3 +119,16 @@ produced by that aligner, so no ReazonSpeech audio is in the weights. Whether th
 purpose limit allow commercial shipping is a legal question that this project cannot answer. Before release, either
 replace the aligner with one trained only on permissively licensed data, or get a legal opinion. The upstream
 licence of `rinna/japanese-hubert-base` could not be checked (the repo lookup returned not found).
+
+## Which shipped weights depend on which unclear-licence source
+
+Coordinator decision: data and tools with unclear licences may be used for alignment, tuning and evaluation. Their
+outputs must still be recorded here when they reach shipped weights.
+
+| Shipped artefact | Depends on | Licence status |
+|---|---|---|
+| `voice/neural/model.json` (v1) | Training labels from the CTC spike frames of `prj-beatrice/japanese-hubert-base-phoneme-ctc-v4` (alignment of Common Voice train clips) | Aligner is Apache-2.0 per card, but was fine-tuned on `reazon-research/reazonspeech` (licence "other"; card limits use to Japanese Copyright Act Art. 30-4). **Unclear.** |
+| same | Frame features from the Common Voice train split (CC0) | CC0; no attribution required. |
+| same | Its base model `rinna/japanese-hubert-base` (used by the aligner) | Not verified; the repo lookup returned not found. |
+
+No shipped file contains ReazonSpeech audio or any other audio. The aligner's outputs are integer frame labels only.
