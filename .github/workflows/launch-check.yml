@@ -1,0 +1,324 @@
+name: launch-check
+
+# Only pushes to the ci/launch-check branch run this workflow.
+on:
+  push:
+    branches:
+      - ci/launch-check
+
+# Everything is read-only except the final `summary` job, which is the only one
+# allowed to write (it publishes results to the ci/results branch).
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (Ubuntu, Godot 4.7.2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Godot 4.7.2 and export templates
+        run: |
+          set -euo pipefail
+          BASE=https://github.com/godotengine/godot/releases/download/4.7.2-stable
+          mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
+          curl -fsSL --retry 3 -o godot.zip "$BASE/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -oq godot.zip
+          sudo install -m 755 Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+          TPL="$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          mkdir -p "$TPL"
+          curl -fsSL --retry 3 -o templates.tpz "$BASE/Godot_v4.7.2-stable_export_templates.tpz"
+          unzip -oqj templates.tpz 'templates/version.txt' 'templates/linux_*x86_64' \
+            'templates/windows_*x86_64*' 'templates/android_*' -d "$TPL"
+          godot --version
+
+      - name: Install Linux libraries needed by Godot
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libasound2t64 libgl1 libegl1 libxkbcommon0 libpulse0
+
+      - name: Android SDK build-tools and Godot editor settings
+        run: |
+          set -euo pipefail
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "build-tools;35.0.1" >/dev/null
+          JAVA17="$JAVA_HOME"
+          KS="$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          # Throwaway debug keystore, generated in the job (never committed).
+          [ -f "$KS" ] || "$JAVA17/bin/keytool" -genkeypair -keystore "$KS" -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat > "$HOME/.config/godot/editor_settings-4.7.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA17"
+          export/android/debug_keystore = "$KS"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Generate throwaway release keystore
+        run: |
+          set -euo pipefail
+          PW="$(openssl rand -hex 16)"
+          echo "::add-mask::$PW"
+          KS="$RUNNER_TEMP/release-throwaway.keystore"
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$KS" -storepass "$PW" -keypass "$PW" \
+            -alias ci-release -keyalg RSA -keysize 2048 -validity 10 -dname "CN=CI Throwaway,O=CI,C=US"
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$KS"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=ci-release"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$PW"
+          } >> "$GITHUB_ENV"
+
+      - name: Debug build
+        run: |
+          set -uo pipefail
+          chmod +x scripts/build.sh
+          scripts/build.sh debug
+
+      - name: Release build
+        run: |
+          set -uo pipefail
+          scripts/build.sh release
+
+      - name: Stage builds for the launch jobs
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p staging/debug staging/release
+          cp build/voice-runner.apk build/voice-runner.exe build/voice-runner.pck staging/debug/ || true
+          cp build/release/voice-runner.apk build/release/voice-runner.exe build/release/voice-runner.pck staging/release/ || true
+          find staging -type f | sort
+
+      - name: Upload builds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builds
+          path: staging
+          if-no-files-found: warn
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build/logs
+          if-no-files-found: warn
+
+  windows:
+    name: Launch Windows exe
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: builds
+          path: builds
+
+      - name: Run exported exe and capture screenshot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $root = $env:GITHUB_WORKSPACE
+          $out = Join-Path $root 'results/windows-launch'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $failed = $false
+          $variants = @(
+            @{ name = 'debug';   exe = Join-Path $root 'builds/debug/voice-runner.exe' },
+            @{ name = 'release'; exe = Join-Path $root 'builds/release/voice-runner.exe' }
+          )
+          foreach ($v in $variants) {
+            $dir = Join-Path $out $v.name
+            New-Item -ItemType Directory -Force -Path $dir | Out-Null
+            $log = Join-Path $dir 'godot.log'
+            $status = Join-Path $dir 'status.txt'
+            if (-not (Test-Path $v.exe)) {
+              "missing exe: $($v.exe)" | Out-File $status
+              $failed = $true
+              continue
+            }
+            $p = Start-Process -FilePath $v.exe -PassThru -ArgumentList @(
+              '--rendering-driver', 'opengl3', '--audio-driver', 'Dummy', '--log-file', $log)
+            Start-Sleep -Seconds 25
+            $alive = -not $p.HasExited
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save((Join-Path $dir 'screenshot.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $bmp.Dispose()
+            if ($alive) {
+              Stop-Process -Id $p.Id -Force
+              "ALIVE after 25 s: $($v.name)" | Out-File $status
+            } else {
+              "EXITED early with code $($p.ExitCode): $($v.name)" | Out-File $status
+              $failed = $true
+            }
+            Get-Content $status
+          }
+          if ($failed) { exit 1 }
+
+      - name: Upload Windows launch results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-launch
+          path: results/windows-launch
+          if-no-files-found: warn
+
+  android:
+    name: Install and launch on Android emulator
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: builds
+          path: builds
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Write emulator launch script
+        run: |
+          cat > "$RUNNER_TEMP/launch-android.sh" <<'SCRIPT'
+          #!/usr/bin/env bash
+          # Runs inside the emulator step. Each APK is installed, launched, checked after 30 s.
+          set -uo pipefail
+          ROOT='${{ github.workspace }}'
+          PKG=com.example.voicerunner
+          OUT="$ROOT/results/android-launch"
+          mkdir -p "$OUT"
+          adb wait-for-device
+          until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do sleep 2; done
+          overall=0
+          launch_variant() {
+            local name="$1" apk="$2" dir="$OUT/$1"
+            mkdir -p "$dir"
+            local status="$dir/status.txt"
+            # Debug and release are signed with different keys, so remove the previous build first.
+            adb uninstall "$PKG" >/dev/null 2>&1 || true
+            if ! adb install -r "$apk" >"$dir/install.txt" 2>&1 || ! grep -q Success "$dir/install.txt"; then
+              echo "INSTALL FAILED: $name" | tee "$status"; overall=1; return
+            fi
+            adb shell pm grant "$PKG" android.permission.RECORD_AUDIO
+            adb logcat -c
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >"$dir/monkey.txt" 2>&1
+            sleep 30
+            local pid
+            pid="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
+            adb exec-out screencap -p >"$dir/screenshot.png" || true
+            adb logcat -d >"$dir/logcat.txt" 2>&1 || true
+            if [ -n "$pid" ]; then
+              echo "ALIVE after 30 s (pid $pid): $name" | tee "$status"
+            else
+              echo "NOT RUNNING after 30 s: $name" | tee "$status"; overall=1
+            fi
+            adb shell am force-stop "$PKG" || true
+          }
+          launch_variant debug "$ROOT/builds/debug/voice-runner.apk"
+          launch_variant release "$ROOT/builds/release/voice-runner.apk"
+          adb uninstall "$PKG" >/dev/null 2>&1 || true
+          exit $overall
+          SCRIPT
+          chmod +x "$RUNNER_TEMP/launch-android.sh"
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ${{ runner.temp }}/launch-android.sh
+
+      - name: Upload Android launch results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-launch
+          path: results/android-launch
+          if-no-files-found: warn
+
+  summary:
+    name: Publish results to ci/results
+    needs: [build, windows, android]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only this job can write to the repository.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: incoming
+
+      - name: Build summary.txt and assemble results
+        env:
+          R_BUILD: ${{ needs.build.result }}
+          R_WINDOWS: ${{ needs.windows.result }}
+          R_ANDROID: ${{ needs.android.result }}
+        run: |
+          set -uo pipefail
+          RES="$RUNNER_TEMP/results"
+          rm -rf "$RES" && mkdir -p "$RES"
+          if [ -d incoming ]; then cp -r incoming/. "$RES"/; fi
+          {
+            echo "launch-check run: ${{ github.run_id }} (attempt ${{ github.run_attempt }})"
+            echo "commit: ${{ github.sha }}"
+            echo "branch: ${{ github.ref_name }}"
+            echo
+            echo "job build:   $R_BUILD"
+            echo "job windows: $R_WINDOWS"
+            echo "job android: $R_ANDROID"
+            echo
+            find "$RES" -name status.txt -print -exec cat {} \; 2>/dev/null
+          } > "$RES/summary.txt"
+          cat "$RES/summary.txt"
+          mkdir -p "$RUNNER_TEMP/publish"
+          echo "$RES" > "$RUNNER_TEMP/res-path"
+
+      - name: Commit results to ci/results
+        run: |
+          set -uo pipefail
+          RES="$(cat "$RUNNER_TEMP/res-path")"
+          git fetch origin 'refs/heads/ci/results:refs/remotes/origin/ci/results' || true
+          rm -rf "$RUNNER_TEMP/pub"
+          git worktree add --detach "$RUNNER_TEMP/pub" HEAD
+          cd "$RUNNER_TEMP/pub"
+          if git rev-parse --verify -q refs/remotes/origin/ci/results >/dev/null; then
+            git checkout -B ci/results refs/remotes/origin/ci/results
+          else
+            git checkout --orphan ci/results
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$RES"/. .
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "launch-check results for run ${{ github.run_id }}"
+          git push origin HEAD:refs/heads/ci/results
