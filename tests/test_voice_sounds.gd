@@ -184,6 +184,7 @@ func _harness() -> VoiceInput:
 	_commands = []
 	_sounds = []
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	vi.command.connect(_on_command)
 	vi.sound.connect(_on_sound)
 	return vi
@@ -403,6 +404,7 @@ func test_focus_loss_releases_shift_stop() -> String:
 func test_mic_unavailable_until_started() -> String:
 	# No microphone has been started (node not in a tree), so the game must see mic_available == false.
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	var ok := not vi.mic_available
 	vi.free()
 	return "" if ok else "mic_available true before any mic start"

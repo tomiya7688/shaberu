@@ -103,9 +103,22 @@ func _build_mel() -> void:
 
 ## 12 cepstral coefficients (c1..c12) of one frame at `rate`. `frame` may be any length >= 32.
 func features(frame: PackedFloat32Array, rate: float) -> PackedFloat32Array:
-	var x := _resample_16k(frame, rate)
+	var logmel := log_mel(frame, rate)
 	var out := PackedFloat32Array()
 	out.resize(N_CEP)
+	for j in N_CEP:
+		var c := 0.0
+		var base := j * N_MEL
+		for m in N_MEL:
+			c += _dct[base + m] * logmel[m]
+		out[j] = c
+	return out
+
+
+## Natural log of the power in each of the N_MEL mel bands of one frame at `rate` (the front end before the DCT).
+## The neural recogniser (NeuralClassifier) builds its features from this, mirrored in tools/train/features.py.
+func log_mel(frame: PackedFloat32Array, rate: float) -> PackedFloat64Array:
+	var x := _resample_16k(frame, rate)
 	var n := mini(x.size(), FRAME)
 	# Pre-emphasis + window into the FFT buffer.
 	for i in NFFT:
@@ -129,13 +142,7 @@ func features(frame: PackedFloat32Array, rate: float) -> PackedFloat32Array:
 		for k in w.size():
 			acc += w[k] * _pow[s0 + k]
 		logmel[m] = log(maxf(acc, 1e-10))
-	for j in N_CEP:
-		var c := 0.0
-		var base := j * N_MEL
-		for m in N_MEL:
-			c += _dct[base + m] * logmel[m]
-		out[j] = c
-	return out
+	return logmel
 
 
 ## In-place iterative radix-2 FFT on _re/_im (length NFFT, forward transform).

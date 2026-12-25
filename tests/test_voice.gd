@@ -120,6 +120,7 @@ func test_noise_is_empty() -> String:
 func _run(labels: Array) -> String:
 	_events = []
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	vi.command.connect(_on_command)
 	for label in labels:
 		vi.push_frame(label)
@@ -177,6 +178,7 @@ func _key_then_frames(steps: Array) -> String:
 	# steps: [kind, value]; kind "f" = push_frame(label), "k" = handle_key(code, pressed).
 	_events = []
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	vi.command.connect(_on_command)
 	for step in steps:
 		if step[0] == "f":
@@ -237,6 +239,7 @@ func test_single_frame_u_is_ignored() -> String:
 func test_keyboard_fallback() -> String:
 	_events = []
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	vi.command.connect(_on_command)
 	vi.handle_key(KEY_SPACE, true)
 	vi.handle_key(KEY_DOWN, true)
@@ -253,6 +256,7 @@ func test_keyboard_fallback() -> String:
 func test_mic_connected_after_launch_is_found_on_recheck() -> String:
 	# Launch with no input device, then a microphone is connected: the retry must see it.
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	var devices := [0]
 	vi.input_device_count = func() -> int: return devices[0]
 	vi.recheck_mic()
@@ -267,6 +271,7 @@ func test_mic_connected_after_launch_is_found_on_recheck() -> String:
 
 func test_mic_unplugged_is_reported_on_recheck() -> String:
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	var devices := [1]
 	vi.input_device_count = func() -> int: return devices[0]
 	vi.recheck_mic()

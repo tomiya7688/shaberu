@@ -1,0 +1,8 @@
+# Python tooling for tools/train (not needed at runtime)
+torch
+torchaudio
+transformers
+pyopenjtalk
+numpy
+soundfile
+scipy

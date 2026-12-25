@@ -247,6 +247,7 @@ func test_invalid_calibration_is_refused() -> String:
 	var short := data.duplicate(true)
 	short["vectors"].pop_back()
 	var voice := VoiceInput.new()
+	voice.use_formant_classifier()
 	var ok := voice.use_calibration(data)
 	var refused := not voice.use_calibration(bad_label) and not voice.use_calibration(short) and not voice.use_calibration({})
 	voice.free()
@@ -257,6 +258,7 @@ func test_invalid_calibration_is_refused() -> String:
 
 func test_voice_input_uses_calibration_when_set() -> String:
 	var voice := VoiceInput.new()
+	voice.use_formant_classifier()
 	voice.keyboard_enabled = false
 	var data := _calibrate(CAL, [&"a", &"i", &"u", &"e", &"o", &"n", &"shi"]).build()
 	var before := voice.calibrated
@@ -274,6 +276,7 @@ func test_voice_input_uses_calibration_when_set() -> String:
 
 func _sounds_for(frames: Array) -> Array:
 	var vi := VoiceInput.new()
+	vi.use_formant_classifier()
 	vi.keyboard_enabled = false
 	var rec := []
 	vi.sound.connect(func(l: StringName, p: bool) -> void: rec.append([l, p]))

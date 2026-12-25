@@ -74,8 +74,9 @@ var _held_keys := {}    # command name -> held by keyboard
 var _emitted := {}      # command name -> last emitted state
 var _held_digits := {}  # keycode -> sound label currently pressed
 
-## The recogniser in use: VoiceClassifier (fallback) or TemplateClassifier (after use_calibration).
-var _classifier = VoiceClassifier.new()
+## The recogniser in use: NeuralClassifier (default, no calibration), VoiceClassifier (fallback if the neural weights
+## are missing) or TemplateClassifier (after use_calibration).
+var _classifier = _default_recogniser()
 ## True while a per-player calibration is in use instead of the fallback classifier.
 var calibrated := false
 var _capture: AudioEffectCapture
@@ -91,7 +92,7 @@ var _rate := 0.0
 ## Classify one 30 ms frame of audio and feed the label into the state machine.
 func process_samples(frame: PackedFloat32Array, rate: float) -> void:
 	frame_received.emit(frame, rate)
-	var label := _classifier.classify(frame, rate)
+	var label: StringName = _classifier.classify(frame, rate)
 	loudness = _classifier.loudness
 	pitch_hz = _classifier.pitch_hz
 	push_frame(label)
@@ -295,10 +296,23 @@ func use_calibration(data: Dictionary) -> bool:
 	return true
 
 
-## Back to the fallback classifier (no calibration).
+## Back to the default recogniser (no calibration).
 func clear_calibration() -> void:
+	_classifier = _default_recogniser()
+	calibrated = false
+
+
+## Uses the formant classifier (VoiceClassifier) instead of the default. Tests of the sound state machine on
+## synthetic formant audio use it; the game itself uses the default.
+func use_formant_classifier() -> void:
 	_classifier = VoiceClassifier.new()
 	calibrated = false
+
+
+## The speaker-independent recogniser; the formant classifier only if its weights cannot be loaded.
+func _default_recogniser() -> Variant:
+	var neural := NeuralClassifier.new()
+	return neural if neural.is_ready() else VoiceClassifier.new()
 
 
 ## Release everything held and clear all state (e.g. when the game pauses or changes scene).
@@ -329,6 +343,8 @@ func reset() -> void:
 	pitch_hz = 0.0
 	if calibrated:
 		_classifier.reset_mean()
+	elif _classifier.has_method("reset_history"):
+		_classifier.reset_history()
 
 
 # ---- microphone ----
