@@ -165,3 +165,19 @@ Notes:
 - Accuracy is far below the 90% target. Singers' steady tones differ from shouted or spoken game sounds, and the classifier
   has only 16 singers. The `ya` composite fails in most cases.
 - Earlier v1 comparison on the same held-out clips: 18.4% (debounce 2) and 11.8% (debounce 4). The v1 numbers are for the previous model.
+
+## Experiment: augmented VocalSet tones (v4a, not shipped)
+
+Built by `tools/train/make_sustained_aug.py`: the 16 training singers' steady tones, each resampled by 0.88, 0.94, 1.06
+and 1.12 (pitch and formants move together), with random gain and noise. Held-out singers f3, f7, m2, m9 excluded.
+Trained with the v3 recipe (`train.py`, 6 epochs) on CV train plus these copies. Evaluated through the game pipeline
+(`offline_check.gd` + `analyze.py`) with the same manifests as the v3 rows above.
+
+| Model, debounce | Held-out singers, sound accuracy (288 clips) | Speech clips with any false press (124 clips, CV test speech and non-speech) | CV dev frame accuracy |
+|---|---|---|---|
+| v3, debounce 2 (shipped) | 43.1% | not run on this manifest | 72.8% |
+| v3, debounce 4 | 38.5% | 107 / 124 | 72.8% |
+| v4a, debounce 4 | 42.4% | 101 / 124 | 73.0% |
+
+Not adopted: the gain is about 4 points, within the sampling noise of 288 clips (about ±3 points), and the speech
+false-press count barely moves. v4a has not been evaluated at debounce 2. Shipped weights are unchanged.
