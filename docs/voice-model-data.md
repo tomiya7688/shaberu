@@ -132,3 +132,36 @@ outputs must still be recorded here when they reach shipped weights.
 | same | Its base model `rinna/japanese-hubert-base` (used by the aligner) | Not verified; the repo lookup returned not found. |
 
 No shipped file contains ReazonSpeech audio or any other audio. The aligner's outputs are integer frame labels only.
+
+## v3: sustained vowels from VocalSet (shipped weights, `voice/neural/model.json`)
+
+Sources of the v3 weights and their licence status:
+
+| Source | Used for | Licence | Attribution |
+|---|---|---|---|
+| VocalSet (Wilkins, Seetharaman, Wahl, Cartwright; ISMIR 2018), Zenodo record 1442513, `VocalSet11.zip` | Training: steady long tones (`straight`, `forte`, `pp`, `messa`) of 16 of 20 singers, vowels a i u e o. Frames labelled by the vowel in the file name; first and last 0.3 s ignored. | CC BY 4.0 (Zenodo record) | "VocalSet: A Singing Voice Dataset" by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo, ISMIR 2018, CC BY 4.0. |
+| Common Voice Japanese train split (CC0) | Training: reject frames and the speech-vowel frames already used by v1 | CC0 | Mozilla Common Voice |
+| ReazonSpeech-derived CTC aligner (see above) | Training labels for the Common Voice frames (not for VocalSet) | **Unclear** (coordinator decision: allowed for adjustment; recorded here) | — |
+
+Held-out singers (never used for training or tuning): f3, f7, m2, m9. Tuning used in-sample singers and CV dev speech only.
+`n` and `shi` have no sustained training data; `n` cannot be measured and is not supported by v3.
+`ya` is composed at runtime from an i event then an a event; it is measured as a whole.
+
+Evaluation through the game's event pipeline (`tools/mic_harness/offline_check.gd` + `analyze.py`), clips of 0.2, 0.3 and 0.5 s
+steady sustained vowels from the held-out singers (16 per vowel and duration, 96 per duration), 4.2 s slots:
+
+| Debounce (frames of 30 ms) | 0.2 s | 0.3 s | 0.5 s | Speech false triggers, CV test speakers (120 × 4 s) | Speech false triggers, CV dev speakers |
+|---|---|---|---|---|---|
+| 2 (shipped) | 41.7% | 35.4% | 52.1% | 2.88 per s | 3.41 per s |
+| 4 | 39.6% | 32.3% | 43.8% | 0.62 per s | 0.70 per s |
+
+Per control, debounce 2: a 69 / 81 / 81% (0.2 / 0.3 / 0.5 s), u 62 / 38 / 69%, i 31 / 19 / 44%, e 38 / 38 / 50%,
+o 38 / 31 / 56%, ya 12 / 6 / 12%. Debounce 4 gives similar per-control values (a 69 / 69 / 69%, ya 6 / 6 / 6%).
+
+Notes:
+- Debounce 4 (about 120 ms of persistence before a sound starts) removes about 80% of speech false triggers at the
+  cost of a few points of held-out sound accuracy. It was chosen on CV dev speech and in-sample singers only.
+  `DEBOUNCE_FRAMES` in `voice/voice_input.gd` is still 2 in the committed code; the coordinator decides whether to change it.
+- Accuracy is far below the 90% target. Singers' steady tones differ from shouted or spoken game sounds, and the classifier
+  has only 16 singers. The `ya` composite fails in most cases.
+- Earlier v1 comparison on the same held-out clips: 18.4% (debounce 2) and 11.8% (debounce 4). The v1 numbers are for the previous model.
