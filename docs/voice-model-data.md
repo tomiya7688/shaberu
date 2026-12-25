@@ -83,3 +83,39 @@ Notes:
   cause of the event-level gap is not yet diagnosed.
 - Speech-trigger rate is too high for a game (about 2.8 presses per second of ordinary speech).
 - Test-set clips were not used for any choice of architecture or threshold.
+
+## Follow-up: diagnosis of the event-level gap (dev-tuned; shipped weights unchanged)
+
+Tuning used Common Voice **dev** speakers only. Test was not used for any choice below.
+
+Dev event replay of the same kind (`eval/dev`, 60 cuts per control from dev speakers, 4.2 s slots):
+sound accuracy 34.1%, command accuracy 54.2%, against test 31.2% / 55.3%. So the gap is not a speaker shift.
+
+What was checked:
+- Feature parity: the GDScript log-mel and the Python mirror agree within 2e-3 (`tests/test_neural.gd`), and the
+  runtime context (last five 30 ms frames) matches training (lags 0,3,6,9,12 in 10 ms hops). These are not the cause.
+- Frame recall inside each cut's energy span (dev-derived cuts, v1): a 43%, i 11%, u 11%, e 31%, o 33%, n 21%, shi 23%.
+  Cuts are only 3 to 4 frames (90 to 120 ms) long, so the 2-frame debounce and the 5-frame context leave little margin.
+  This is the main cause of the event-level gap.
+- Speech false triggers: about 3.5 sound events per second on dev speech windows (1,696 events / 120 x 4 s),
+  and 2.8 per second on test. Speech contains real vowels, so frame-level "reject" errors are partly correct vowels.
+- Confidence threshold (softmax >= tau, dev only): trades recall for false triggers roughly one for one
+  (v1: tau 0.4 gives recall 0.20 and speech FP 0.31, against 0.26 and 0.44 at tau 0). Not adopted.
+- Labelling experiment (v2): consonant and transition frames labelled as reject instead of being dropped. Dev frame
+  accuracy 72.5% (v1 72.9%), dev span recall 0.24 (v1 0.26), speech FP 0.41 (v1 0.44). No gain, so it was reverted
+  and v1 remains the shipped model.
+- Per-class output biases tuned on dev span frames: a constrained search (false-trigger rate not increased) raised
+  dev span recall only from 0.26 to 0.29. An earlier unconstrained search ignored reject frames and was discarded.
+  Not applied.
+
+Calibrated path (human speakers): not measured. The CV test split has at most 4 clips per speaker, and the survey
+set has about 5 utterances per speaker per control, which is too little for per-speaker calibration with separate
+test utterances. A proper measurement needs more recordings per speaker.
+
+Licence check, alignment model: `reazon-research/reazonspeech` is listed as licence "other". Its card says use is
+"solely for the purpose of Japanese Copyright Act Article 30-4". The aligner `prj-beatrice/japanese-hubert-base-phoneme-ctc-v4`
+is Apache-2.0 and was fine-tuned on ReazonSpeech per its card. Our shipped weights are trained on Common Voice labels
+produced by that aligner, so no ReazonSpeech audio is in the weights. Whether the derivative chain and the card's
+purpose limit allow commercial shipping is a legal question that this project cannot answer. Before release, either
+replace the aligner with one trained only on permissively licensed data, or get a legal opinion. The upstream
+licence of `rinna/japanese-hubert-base` could not be checked (the repo lookup returned not found).
