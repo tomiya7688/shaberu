@@ -8,6 +8,8 @@ extends Node
 
 signal command(cmd: StringName, pressed: bool)
 signal sound(label: StringName, pressed: bool)
+## Every frame before it is classified: the calibration screen listens here to record the player's voice.
+signal frame_received(frame: PackedFloat32Array, rate: float)
 
 const FRAME_MS := 30.0
 const BUS_NAME := &"VoiceMic"
@@ -19,6 +21,8 @@ const DEBOUNCE_FRAMES := 2
 const DROPOUT_FRAMES := 3
 ## A vowel after "i" within 150 ms (5 frames) is a "y" composite (ya/yu/yo) instead of a plain sound.
 const TURN_WINDOW_FRAMES := 5
+## A held e waits at most this long (10 x 30 ms = 300 ms) for the vowel of ya; while it lasts the ya window stays open.
+const E_PENDING_MAX_FRAMES := 10
 
 ## The one place that maps sounds to game commands. "hold": true = pressed on onset, released at end.
 const SOUND_COMMANDS := {
@@ -60,13 +64,20 @@ var _last_i_frame := -1
 var _i_deferred := false
 ## The "i" sound has been emitted (press) and its release is still owed.
 var _i_sounding := false
+## An "e" that follows a deferred "i" inside the ya window is held back too: a transition from the glide into the
+## vowel of ya is often e-like. If a/u/o follows in the window it is the composite and the e is dropped.
+var _e_pending := false
+var _e_start := 0
 
 var _held_voice := {}   # command name -> held by voice
 var _held_keys := {}    # command name -> held by keyboard
 var _emitted := {}      # command name -> last emitted state
 var _held_digits := {}  # keycode -> sound label currently pressed
 
-var _classifier := VoiceClassifier.new()
+## The recogniser in use: VoiceClassifier (fallback) or TemplateClassifier (after use_calibration).
+var _classifier = VoiceClassifier.new()
+## True while a per-player calibration is in use instead of the fallback classifier.
+var calibrated := false
 var _capture: AudioEffectCapture
 var _mic_player: AudioStreamPlayer
 var _mic_wait_permission := false
@@ -79,6 +90,7 @@ var _rate := 0.0
 
 ## Classify one 30 ms frame of audio and feed the label into the state machine.
 func process_samples(frame: PackedFloat32Array, rate: float) -> void:
+	frame_received.emit(frame, rate)
 	var label := _classifier.classify(frame, rate)
 	loudness = _classifier.loudness
 	pitch_hz = _classifier.pitch_hz
@@ -100,7 +112,8 @@ func push_frame(label: StringName) -> void:
 			_miss = 0
 		else:
 			_miss += 1
-	if label == &"i" and (_stable == &"i" or _pending_count >= DEBOUNCE_FRAMES):
+	# Any i frame opens the ya window, debounced or not: the glide of ya can be a single frame.
+	if label == &"i":
 		_last_i_frame = idx
 
 	var old := _stable
@@ -120,14 +133,21 @@ func _start_run(label: StringName, run_start: int) -> void:
 	var ya_window := _last_i_frame >= 0 and run_start - _last_i_frame <= TURN_WINDOW_FRAMES
 	if ya_window and Y_COMPOSITES.has(label):
 		_i_deferred = false # the i was part of ya/yu/yo: emit no i at all
+		_e_pending = false # ...and so was any e-like transition before the vowel
 		_run_composite = true
 		_pulse(Y_COMPOSITES[label])
 		return
 	if label == &"i":
 		_i_deferred = true
 		return
+	if label == &"e" and ya_window:
+		_e_pending = true # may be the transition of ya: decided once the window closes
+		_e_start = run_start
+		return
 	if _i_deferred:
 		_emit_deferred_i(true) # a different sound came first: the i was a lone one
+	if _e_pending:
+		_emit_pending_e(true) # the held e ended before the window closed: it was a lone e
 	sound.emit(label, true)
 	if SOUND_COMMANDS.has(label):
 		var spec: Dictionary = SOUND_COMMANDS[label]
@@ -141,6 +161,8 @@ func _end_run(label: StringName) -> void:
 	if label == &"" or _run_composite:
 		_run_composite = false
 		return
+	if label == &"e" and _e_pending:
+		return # still held back: released together with the decision in _emit_pending_e
 	if label == &"i":
 		if _i_sounding:
 			_i_sounding = false
@@ -163,10 +185,32 @@ func _emit_deferred_i(run_ended: bool) -> void:
 		_i_sounding = true
 
 
-## Once the ya window after the last i frame has passed with no a/u/o, the i was a lone い: emit it.
+## Emits a held-back "e" (see _e_pending). ended: its run has already ended, so release at once.
+func _emit_pending_e(ended: bool) -> void:
+	_e_pending = false
+	sound.emit(&"e", true)
+	_set_voice_hold(SOUND_COMMANDS[&"e"]["name"], true)
+	if ended:
+		sound.emit(&"e", false)
+		_set_voice_hold(SOUND_COMMANDS[&"e"]["name"], false)
+
+
+## Once the ya window after the last i frame has passed with no a/u/o, the i was a lone い: emit it (and a held e).
 func _check_deferred_i(idx: int) -> void:
-	if _i_deferred and idx > _last_i_frame + TURN_WINDOW_FRAMES:
-		_emit_deferred_i(_stable != &"i")
+	if _e_pending:
+		if idx - _e_start >= E_PENDING_MAX_FRAMES:
+			# Too long to be a transition: the i and the e were both lone sounds after all.
+			_last_i_frame = -1
+			_emit_deferred_i(true)
+			_emit_pending_e(false)
+			return
+		if _stable == &"e":
+			_last_i_frame = idx # the transition is still going: the ya window stays open
+	if (_i_deferred or _e_pending) and idx > _last_i_frame + TURN_WINDOW_FRAMES:
+		if _i_deferred:
+			_emit_deferred_i(_stable != &"i")
+		if _e_pending:
+			_emit_pending_e(_stable != &"e")
 
 
 ## A composite sound: press and release at once; its command (if any) fires once.
@@ -235,6 +279,28 @@ func _notification(what: int) -> void:
 		_held_digits.clear()
 
 
+## Uses a saved calibration (the file written by the calibration screen). Returns false, and keeps the
+## fallback classifier, if the file is missing or not a valid calibration.
+func use_calibration_file(path: String) -> bool:
+	return use_calibration(TemplateClassifier.read_file(path))
+
+
+## Uses calibration data (TemplateClassifier.to_data form). Returns false and keeps the current classifier if invalid.
+func use_calibration(data: Dictionary) -> bool:
+	var tc := TemplateClassifier.from_data(data)
+	if tc == null:
+		return false
+	_classifier = tc
+	calibrated = true
+	return true
+
+
+## Back to the fallback classifier (no calibration).
+func clear_calibration() -> void:
+	_classifier = VoiceClassifier.new()
+	calibrated = false
+
+
 ## Release everything held and clear all state (e.g. when the game pauses or changes scene).
 func reset() -> void:
 	if _stable != &"":
@@ -250,6 +316,7 @@ func reset() -> void:
 	_held_digits.clear()
 	_i_deferred = false
 	_i_sounding = false
+	_e_pending = false
 	_stable = &""
 	_pending = &""
 	_pending_count = 0
@@ -260,6 +327,8 @@ func reset() -> void:
 	_accum = PackedFloat32Array()
 	loudness = 0.0
 	pitch_hz = 0.0
+	if calibrated:
+		_classifier.reset_mean()
 
 
 # ---- microphone ----

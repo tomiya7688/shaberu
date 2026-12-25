@@ -5,6 +5,7 @@ extends Control
 
 signal stage_chosen(number: int)
 signal editor_chosen
+signal calibration_chosen
 
 const COLUMNS := 5
 const BUTTON_SIZE := Vector2(220, 80)
@@ -15,6 +16,7 @@ const SCREEN := Vector2(1280, 720)
 var _message: Label
 var _buttons: Dictionary = {}  # int -> Button
 var _editor: Button
+var _calibrate: Button
 
 
 func _ready() -> void:
@@ -44,6 +46,13 @@ func _ready() -> void:
 	_editor.pressed.connect(func() -> void: editor_chosen.emit())
 	_editor.visible = false
 	add_child(_editor)
+	_calibrate = Button.new()
+	_calibrate.text = "声の登録"
+	_calibrate.position = Vector2(20, 620)
+	_calibrate.size = Vector2(320, 64)
+	_calibrate.add_theme_font_size_override("font_size", 24)
+	_calibrate.pressed.connect(func() -> void: calibration_chosen.emit())
+	add_child(_calibrate)
 
 
 ## Refreshes the labels from the stage files (GameMain.load_stage). `message` is shown under the title.

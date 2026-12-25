@@ -2,7 +2,7 @@
 # Isolates the classifier and state machine from the capture path: compare with mic_harness.gd output.
 #
 # Usage: godot --headless --path <repo> -s tools/mic_harness/offline_check.gd -- \
-#          --manifest=<dir>/manifest.tsv --events=<file.tsv>
+#          --manifest=<dir>/manifest.tsv --events=<file.tsv> [--templates=<voice_calibration.json>]
 # Writes the same TSV as mic_harness.gd (clip/sound/command rows), so analyze.py scores it.
 # Clip i is placed at 1500 + 4200 * i ms, the same spacing as the live run, with frames at 30 ms steps.
 extends SceneTree
@@ -17,6 +17,7 @@ func _initialize() -> void:
 	var manifest := ""
 	var events_path := ""
 	var trace := ""
+	var templates := "" # calibration file (calibrate_offline.gd); empty = the fallback classifier
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--manifest="):
 			manifest = a.substr("--manifest=".length())
@@ -24,6 +25,8 @@ func _initialize() -> void:
 			events_path = a.substr("--events=".length())
 		elif a.begins_with("--trace="):
 			trace = a.substr("--trace=".length())
+		elif a.begins_with("--templates="):
+			templates = a.substr("--templates=".length())
 	if manifest == "" or events_path == "":
 		push_error("offline_check: need --manifest and --events")
 		quit(2)
@@ -36,6 +39,10 @@ func _initialize() -> void:
 		rows.append(["clip", clip[0].get_file(), clip[1], start_ms])
 		var samples := _read_wav(clip[0])
 		var voice = (load(VOICE_PATH) as GDScript).new()
+		if templates != "" and not voice.use_calibration_file(templates):
+			push_error("offline_check: cannot read calibration " + templates)
+			quit(2)
+			return
 		var sink := func(kind: String, name: StringName, pressed: bool, t: float) -> void:
 			rows.append([kind, str(name), 1 if pressed else 0, start_ms + t])
 		voice.sound.connect(func(l: StringName, p: bool) -> void: sink.call("sound", l, p, _t(voice)))

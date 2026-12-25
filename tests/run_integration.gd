@@ -49,6 +49,9 @@ func _new_main() -> Node:
 	GameMain.stage_dir = FIXTURES
 	GameMain.force_touch_controls = true
 	GameMain.test_stage = null
+	# The integration tests have no player voice: skip the first-play calibration and the saved file.
+	GameMain.require_calibration = false
+	GameMain.use_saved_calibration = false
 	var m: Node = (load(MAIN_SCENE) as PackedScene).instantiate()
 	root.add_child(m)
 	await process_frame
