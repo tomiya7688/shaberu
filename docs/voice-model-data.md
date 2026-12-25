@@ -92,8 +92,9 @@ Dev event replay of the same kind (`eval/dev`, 60 cuts per control from dev spea
 sound accuracy 34.1%, command accuracy 54.2%, against test 31.2% / 55.3%. So the gap is not a speaker shift.
 
 What was checked:
-- Feature parity: the GDScript log-mel and the Python mirror agree within 2e-3 (`tests/test_neural.gd`), and the
-  runtime context (last five 30 ms frames) matches training (lags 0,3,6,9,12 in 10 ms hops). These are not the cause.
+- Feature parity: the GDScript log-mel and the Python mirror agree within 2e-3 (`tests/test_neural.gd`). The context
+  claim here was wrong: training uses lags 0,3,6,9,12 in 30 ms frames (0 to 360 ms), while the game uses 0 to 120 ms.
+  See "Train/runtime context mismatch" below. The feature path is not the cause.
 - Frame recall inside each cut's energy span (dev-derived cuts, v1): a 43%, i 11%, u 11%, e 31%, o 33%, n 21%, shi 23%.
   Cuts are only 3 to 4 frames (90 to 120 ms) long, so the 2-frame debounce and the 5-frame context leave little margin.
   This is the main cause of the event-level gap.
@@ -187,7 +188,7 @@ false-press count barely moves. v4a has not been evaluated at debounce 2. Shippe
 Scope: two items only. Shipped weights are unchanged, so the weights dependency list is unchanged. Scripts are in
 `/home/user/voice-data/exp/scripts/`.
 
-### Finding 1: train/runtime context mismatch (not fixed)
+### Finding 1: train/runtime context mismatch (investigated; not fixed, see below)
 
 `tools/train/train.py` builds the context from frames at lags 0, 9, 18, 27, 36 hops of 10 ms (0 to 360 ms, sparse).
 The game (`voice/neural_classifier.gd`) feeds the newest consecutive 30 ms frames (0, 30, 60, 90, 120 ms). A Python proxy
@@ -261,3 +262,52 @@ the proxy calibration does not match, so the proxy is not used for n.
 - `godot --headless -s tests/run_tests.gd`: 286 tests, failed=0 (283 before, plus 3 new in
   `tests/test_voice_onset_gate.gd`).
 - `godot --headless -s tests/run_integration.gd`: failed=0.
+
+## Train/runtime context mismatch (task/model)
+
+Verified on one identical clip (a Common Voice test clip decoded at 48 kHz, 289 consecutive 30 ms frames):
+
+| Check | Result |
+|---|---|
+| GDScript features (`VoiceFeatures.log_mel` + the classifier's 25-value transform) vs `tools/train/features.py` | max abs difference 1.0e-5 over all 289 x 25 values (float32 precision) |
+| GDScript `NeuralClassifier` logits vs the Python runtime path (consecutive frames, shipped v3) | max abs difference 1.7e-6 |
+| Training path (`train.context_index` on the 10 ms grid, lags 0,3,6,9,12 = 0 to 360 ms) vs the runtime path (0 to 120 ms) | logits differ by up to 2.9 (mean 0.49); argmax agrees on 69% of the 202 classified frames |
+
+Cause: `tools/train/features.py` `CONTEXT = [0, 3, 6, 9, 12]` is in 30 ms frames, and `train.py` converts each lag to
+3 grid rows of 10 ms. The shipped weights therefore use 0 to 360 ms. The game uses the newest five consecutive 30 ms
+frames (0 to 120 ms), and it ignored the `context_steps` field in the weights file, so it could not follow it.
+
+Two ways to make them match were evaluated through the game pipeline (`tools/mic_harness/offline_check.gd` +
+`analyze.py`), with the same manifests and debounce (2 frames, shipped) as the baseline:
+
+- **B: keep the shipped v3 weights and make the game use their lags (0 to 360 ms).** The runtime was changed to read
+  `context_steps`. Not adopted.
+- **A: retrain the v3 recipe with consecutive lags 0,1,2,3,4 (0 to 120 ms).** Same data (`dataset_v3`: CV train, augmented,
+  plus VocalSet, singers f3 f7 m2 m9 excluded), 6 epochs, `--context 0,1,2,3,4`. Not adopted.
+
+| Metric (manifest) | Before: shipped v3, game 0 to 120 ms (`gate2_v3`) | B: v3 weights, game 0 to 360 ms | A: retrained, consecutive 0 to 120 ms |
+|---|---|---|---|
+| Held-out singers, sustained sound accuracy (288 clips, `m_final`) | 43.1% | 38.2% | 43.1% |
+| Sustained per sound a / i / u / e / o / ya | 77 / 31 / 56 / 42 / 42 / 10 | 46 / 27 / 50 / 67 / 33 / 6 | 58 / 42 / 62 / 48 / 42 / 6 |
+| CV test, single-sound accuracy (1380 clips, `test`) | 34.3% | 22.2% | 21.7% |
+| CV test per sound a / i / u / e / o / ya / n / shi | 58 / 14 / 9 / 37 / 34 / 28 / 31 / 61 | 57 / 14 / 11 / 33 / 24 / 28 / 8 / 3 | 18 / 18 / 2 / 9 / 39 / 37 / 4 / 49 |
+| CV test, command accuracy | 54.1% | 50.0% | 48.9% |
+| Speech false presses (124 speech-window clips, 4.2 s, `m_testspeech`) | 0.684 /s (356) | 0.726 /s (378) | 0.659 /s (343) |
+| Training-set dev frame accuracy (frame classifier, not the game) | 72.8% | (same weights) | 77.2% |
+
+Reading: A has the same held-out sustained accuracy and slightly fewer speech false presses, but CV speech accuracy
+falls by 13 points: it presses far less on real speech (many more clips with no press). Its higher dev frame accuracy
+does not carry into the event pipeline. B is worse on all three measures. The differences on the sustained set are
+within the roughly +-3 point sampling noise of 288 clips; the CV drop is well outside it.
+
+**Decision: no new weights shipped.** The shipped v3 weights are unchanged. Neither option is clearly better. The game
+still runs on 0 to 120 ms while the weights were trained on 0 to 360 ms; that mismatch is real, but matching it does
+not help these event metrics. Open question for the coordinator: a retrain that matches the runtime needs another
+change (for example the press/threshold stage or the training label rule) before it can be evaluated. Debounce 4 was
+not re-tested with either option here.
+
+Tests for the contract (`tests/test_neural.gd::test_context_matches_training` and `::test_logits_match_python`, plus
+`tools/train/test_context_parity.py`) compare the runtime with the training code's context. On this branch
+`test_logits_match_python` fails because the shipped v3 weights (0 to 360 ms) and the runtime (0 to 120 ms) do not
+agree. That failure is the known mismatch above; it is kept on purpose until the coordinator decides how to resolve it.
+

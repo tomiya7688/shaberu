@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Frame features for the neural recogniser. This is the Python mirror of voice/neural_features.gd (and of
-VoiceFeatures.log_mel); every change here must be made there too, and tests/test_neural_parity.gd checks it.
+"""Frame features for the neural recogniser. This is the Python mirror of voice/neural_classifier.gd and of
+VoiceFeatures.log_mel; every change here must be made there too. tests/test_neural.gd checks the feature path and the
+context contract (tools/train/test_context_parity.py checks the training side).
 
 One frame = 30 ms of mono audio at the capture rate (any rate >= 8 kHz). Steps, in the game's order:
   1. Low-pass (windowed sinc, cutoff 7.2 kHz) and decimate to 16 kHz, per frame, edge-truncated, taps normalised.
@@ -24,7 +25,10 @@ PREEMPH = 0.97
 RESAMPLE_CUTOFF_HZ = 7200.0
 RESAMPLE_HALF_TAPS = 12
 FEAT_DIM = N_MEL + 1
-CONTEXT = [0, 3, 6, 9, 12]  # frames back, in 30 ms steps (the game's frame spacing)
+# Lags of the stacked frames, in 30 ms frames back (train.py converts each to 3 grid rows of 10 ms). The shipped
+# v3 weights were trained with 0..12 (0 to 360 ms). The game runs on consecutive frames (0 to 120 ms): see
+# docs/voice-model-data.md, "Train/runtime context mismatch".
+CONTEXT = [0, 3, 6, 9, 12]
 
 
 def _hz_to_mel(f):

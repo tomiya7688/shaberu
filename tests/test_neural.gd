@@ -5,6 +5,7 @@
 extends RefCounted
 
 const FIXTURE := "res://tests/fixtures/neural_parity.json"
+const MODEL := "res://voice/neural/model.json"
 const RATE_48K := 48000.0
 const RATE_16K := 16000.0
 const RATE_441 := 44100.0
@@ -89,12 +90,29 @@ func test_features_match_python() -> String:
 	return _check_features(data["features_44k1"], RATE_441, 1323, 0, 1323 * 3, "44.1 kHz frame")
 
 
+## The training/runtime context contract: the fixture's logits come from the training code's context
+## (train.context_index on the 10 ms grid, see export_parity.py). The runtime, fed consecutive 30 ms frames, must
+## reproduce them, so any change to which frames form the context fails here.
+func test_context_matches_training() -> String:
+	var data := _fixture()
+	if data.is_empty():
+		return "fixture missing: " + FIXTURE
+	var model = JSON.parse_string(FileAccess.get_file_as_string(MODEL))
+	if typeof(model) != TYPE_DICTIONARY:
+		return "model.json did not parse"
+	var want_steps: Array = data.get("context_steps", [])
+	var got_steps: Array = model.get("context_steps", [])
+	if want_steps != got_steps:
+		return "fixture context_steps %s != model.json %s: re-run tools/train/export_parity.py" % [want_steps, got_steps]
+	return ""
+
+
 func test_logits_match_python() -> String:
 	var data := _fixture()
 	if data.is_empty():
 		return "fixture missing: " + FIXTURE
 	var nc := NeuralClassifier.new()
-	var logits_want: Array = data["logits_16k"]
+	var logits_want: Array = data["logits_train_ctx_16k"]
 	for t in logits_want.size():
 		nc.classify(_frame(RATE_16K, 480, t), RATE_16K)
 		var got := nc.last_logits
