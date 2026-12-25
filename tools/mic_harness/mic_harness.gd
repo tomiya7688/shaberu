@@ -9,6 +9,7 @@
 #   xvfb-run -a godot --path <repo> --audio-driver PulseAudio -s tools/mic_harness/mic_harness.gd -- \
 #     --manifest=<dir>/manifest.tsv --events=<file.tsv> [--mic-dump=<file.wav>] [--stall-ms=<ms>]
 # --mic-dump also records the virtual source as raw s16le 48 kHz stereo with parecord (diagnostic).
+# --templates=<file> uses a per-player calibration (calibrate_offline.gd) instead of the fallback classifier.
 # --stall-ms blocks the frame loop for that long at each clip start (diagnostic: slow frames).
 #
 # Output TSV columns: type, a, b, t_ms
@@ -46,6 +47,7 @@ var _mic_dump := ""
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var manifest := ""
+	var templates := "" # calibration file (calibrate_offline.gd); empty = the fallback classifier
 	for a in args:
 		if a.begins_with("--manifest="):
 			manifest = a.substr("--manifest=".length())
@@ -55,6 +57,8 @@ func _initialize() -> void:
 			_stall_ms = float(a.substr("--stall-ms=".length()))
 		elif a.begins_with("--mic-dump="):
 			_mic_dump = a.substr("--mic-dump=".length())
+		elif a.begins_with("--templates="):
+			templates = a.substr("--templates=".length())
 	if manifest == "" or _events_path == "":
 		push_error("mic_harness: need --manifest=<file> and --events=<file>")
 		quit(2)
@@ -66,6 +70,10 @@ func _initialize() -> void:
 		return
 	var script := load(VOICE_PATH) as GDScript
 	_voice = script.new()
+	if templates != "" and not _voice.use_calibration_file(templates):
+		push_error("mic_harness: cannot read calibration " + templates)
+		quit(2)
+		return
 	_voice.sound.connect(_on_sound)
 	_voice.command.connect(_on_command)
 	root.add_child(_voice)

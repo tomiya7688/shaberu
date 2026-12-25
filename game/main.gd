@@ -25,7 +25,13 @@ const MINIGAME_LINGER := 3.0  ## seconds the minigame stays up after its verdict
 const RECORD_AUDIO := "android.permission.RECORD_AUDIO"
 const COMMAND_NAMES := {&"jump": "小ジャンプ", &"big_jump": "大ジャンプ", &"turn": "向きを変える", &"crouch": "しゃがむ", &"stop": "とまる"}
 
-enum State { TITLE, PLAY, MINIGAME, RESULT, PAUSED }
+enum State { TITLE, PLAY, MINIGAME, RESULT, PAUSED, CALIBRATION }
+
+## Before the first stage with no saved voice calibration, the calibration screen comes first (see _start_stage).
+## Tests set this to false: they have no microphone and no player voice.
+static var require_calibration := true
+## Load the player's saved calibration at start. Tests set this to false to keep the fallback recogniser.
+static var use_saved_calibration := true
 
 var _state := State.TITLE
 var _test_mode := false
@@ -48,6 +54,9 @@ var _status_label: Label
 var _hint_label: Label
 var _menu_button: Button
 var _touch_on := false
+var _calib: CalibrationScreen = null
+var _pending_stage := 0  ## stage to start once the calibration is done (0 = back to the title)
+var _calibration_declined := false  ## the player skipped the calibration this run: do not ask again
 var _fixed_pads: Dictionary = {}  # StringName -> TouchPad
 var _sound_pads: Array = []
 
@@ -68,6 +77,7 @@ func _ready() -> void:
 	_ui_layer.add_child(_title)
 	_title.stage_chosen.connect(_start_stage)
 	_title.editor_chosen.connect(_go_editor)
+	_title.calibration_chosen.connect(_show_calibration)
 	_setup_voice()
 	if test_stage != null:
 		_test_mode = true
@@ -195,8 +205,47 @@ func _start_stage(no: int) -> void:
 	if data == null:
 		_show_title(missing_stage_message(no))
 		return
+	if _needs_calibration():
+		_pending_stage = no
+		_show_calibration()
+		return
 	_stage_no = no
 	_start_data(data)
+
+
+## The first play asks for the voice calibration: no saved calibration, a microphone to listen to, and the player
+## has not skipped it in this run.
+func _needs_calibration() -> bool:
+	return require_calibration and not _calibration_declined and _voice != null \
+		and not bool(_voice.get("calibrated")) and bool(_voice.get("mic_available"))
+
+
+## The calibration screen: the player says each sound, then the stage (or the title) continues.
+func _show_calibration() -> void:
+	_close_calibration()
+	_set_state(State.CALIBRATION)
+	_calib = CalibrationScreen.new()
+	_ui_layer.add_child(_calib)
+	_calib.finished.connect(_on_calibration_finished)
+	_calib.start(_voice)
+
+
+func _on_calibration_finished(saved: bool) -> void:
+	if not saved:
+		_calibration_declined = true
+	var next := _pending_stage
+	_pending_stage = 0
+	_close_calibration()
+	if next > 0:
+		_start_stage(next)
+	else:
+		_show_title()
+
+
+func _close_calibration() -> void:
+	if _calib != null:
+		_calib.queue_free()
+		_calib = null
 
 
 func _start_data(data: StageData) -> bool:
@@ -383,6 +432,8 @@ static func mic_problem_text(voice_ok: bool, android: bool, granted: bool, is_de
 
 func _set_state(s: State) -> void:
 	_state = s
+	if s != State.CALIBRATION:
+		_close_calibration()
 	var playing := s == State.PLAY
 	_hud.visible = playing or s == State.MINIGAME
 	_hint_label.visible = playing
@@ -471,6 +522,8 @@ func _setup_voice() -> void:
 		return
 	_voice = script.new()
 	add_child(_voice)
+	if use_saved_calibration:
+		_voice.use_calibration_file(CalibrationScreen.path)
 	_voice.command.connect(_on_command)
 	if _voice.has_signal("sound"):
 		_voice.sound.connect(_on_sound)

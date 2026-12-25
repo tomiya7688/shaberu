@@ -2,7 +2,7 @@
 # End-to-end microphone test: TTS clips -> private PulseAudio virtual mic -> the game's real VoiceInput
 # (under Xvfb, --audio-driver PulseAudio) -> scored report. TTS is not a human voice; see analyze.py.
 #
-# Usage: tools/mic_harness/run_mic_harness.sh [--voices=ojt_m,espeak] [--regen] [--report=FILE]
+# Usage: tools/mic_harness/run_mic_harness.sh [--voices=ojt_m,espeak] [--regen] [--report=FILE] [--templates=FILE]
 #   CLIPS_DIR     where clips and manifest live (default: build/mic_clips, git-ignored)
 #   MIC_PULSE_DIR runtime dir of the private PulseAudio (default: /var/run/vmic-pa)
 #   GODOT         godot binary (default: godot)
@@ -21,12 +21,14 @@ PA_DIR="${MIC_PULSE_DIR:-/var/run/vmic-pa}"
 GODOT="${GODOT:-godot}"
 TIMEOUT="${MIC_TIMEOUT:-1800}"
 VOICES=""
+TEMPLATES=""
 REGEN=0
 REPORT=""
 for arg in "$@"; do
 	case "$arg" in
 		--voices=*) VOICES="${arg#--voices=}" ;;
 		--regen) REGEN=1 ;;
+		--templates=*) TEMPLATES="${arg#--templates=}" ;;
 		--report=*) REPORT="${arg#--report=}" ;;
 		*) echo "unknown argument: $arg" >&2; exit 2 ;;
 	esac
@@ -94,13 +96,15 @@ echo "PulseAudio pid $PA_PID, default source: $(pactl get-default-source)"
 EVENTS="$CLIPS_DIR/events.tsv"
 DUMP_ARG=()
 [ -n "${MIC_DUMP:-}" ] && DUMP_ARG=("--mic-dump=$MIC_DUMP")
+TEMPLATE_ARG=()
+[ -n "$TEMPLATES" ] && TEMPLATE_ARG=("--templates=$(cd "$(dirname "$TEMPLATES")" && pwd)/$(basename "$TEMPLATES")")
 STALL_ARG=()
 [ -n "${MIC_STALL_MS:-}" ] && STALL_ARG=("--stall-ms=$MIC_STALL_MS")
 (
 	cd "$ROOT" || exit 1
 	timeout "$TIMEOUT" xvfb-run -a "$GODOT" --path "$ROOT" --audio-driver PulseAudio \
 		-s tools/mic_harness/mic_harness.gd -- \
-		--manifest="$MANIFEST" --events="$EVENTS" "${DUMP_ARG[@]}" "${STALL_ARG[@]}"
+		--manifest="$MANIFEST" --events="$EVENTS" "${DUMP_ARG[@]}" "${STALL_ARG[@]}" "${TEMPLATE_ARG[@]}"
 )
 GODOT_CODE=$?
 echo "godot exit code: $GODOT_CODE"
