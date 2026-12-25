@@ -181,3 +181,83 @@ Trained with the v3 recipe (`train.py`, 6 epochs) on CV train plus these copies.
 
 Not adopted: the gain is about 4 points, within the sampling noise of 288 clips (about ±3 points), and the speech
 false-press count barely moves. v4a has not been evaluated at debounce 2. Shipped weights are unchanged.
+
+## Experiment: speaker normalisation (VTLN) and onset gate (task/model)
+
+Scope: two items only. Shipped weights are unchanged, so the weights dependency list is unchanged. Scripts are in
+`/home/user/voice-data/exp/scripts/`.
+
+### Finding 1: train/runtime context mismatch (not fixed)
+
+`tools/train/train.py` builds the context from frames at lags 0, 9, 18, 27, 36 hops of 10 ms (0 to 360 ms, sparse).
+The game (`voice/neural_classifier.gd`) feeds the newest consecutive 30 ms frames (0, 30, 60, 90, 120 ms). A Python proxy
+calibrated on the consecutive context matches Godot's per-vowel sustained results (proxy 50.8% excluding ya, Godot
+49.6%). The sparse context gives 38%. The shipped model was trained on the sparse context, so it is mismatched with the
+game. Recommended: retrain with consecutive lags. That is outside the two items here.
+
+### Finding 2: VTLN per-token normalisation (null result, not ported)
+
+Nine warp factors (0.88 to 1.12, log-spaced) applied to the mel edges. The choice minimises distance to a speech-average
+reference over a causal 300 ms window (or cumulatively). Proxy results, game context, 10 dB gate:
+
+| Variant | Sustained acc | CV single-sound acc (proxy) | Speech FP/s |
+|---|---|---|---|
+| base (clean CV, sparse, gate 0) | 14.2 | 14.0 | 2.96 |
+| base + VTLN (clean CV, sparse, gate 0) | 10.8 | 17.1 | 2.88 |
+| base (CV + VocalSet, game ctx, gate 0) | 45.8 | 17.6 | 2.57 |
+| VTLN replace (CV + VocalSet, game ctx, gate 0) | 42.9 | 17.4 | 2.69 |
+| base + VTLN (CV + VocalSet, game ctx, gate 0) | 43.3 | 16.9 | 2.54 |
+| base + VTLN, cumulative estimate (CV + VocalSet, game ctx) | 45.4 | 16.3 | 2.49 |
+
+VTLN does not help sustained or CV accuracy in any variant. Not ported.
+
+### Finding 3: onset gate (ported to `voice/voice_input.gd`)
+
+Rule: a debounced sound onset is kept only if its peak level over hops t-2..t+2 exceeds the peak level 150 to 300 ms
+before the onset by at least `ONSET_GATE_DB` (10 dB). A gated run makes no sound and no command, now or on release.
+The gate is weights-independent. Reject runs are not gated. The vowel of a `ya`/`yu`/`yo` composite follows a loud `i`
+with no silence, so it is exempt from the gate. Without that exemption, `ya` lost 10 points of CV accuracy.
+
+Proxy confidence threshold alone (tau 0.4): speech FP 2.05/s, CV falls to 14.6%. It is worse than the gate, so the gate
+was chosen. Proxy speech FP, shipped v3, game context: 2.57/s without the gate, 0.53/s with it.
+
+### Godot before and after (shipped v3, `offline_check.gd` + `analyze.py`)
+
+Speech false presses use the 124-clip speech manifest. The clips are scheduled on a 4.2 s grid, so events/s =
+presses / (124 × 4.2 s). The CV rows contain non-speech and speech clips, so their press rate is a mixed figure.
+
+| Metric | Before (v3, no gate) | After (gate + composite exemption) |
+|---|---|---|
+| Held-out singers, sustained sound accuracy (288 clips) | 43.1% (124/288) | 43.1% (124/288) |
+| Sustained per sound: a / i / u / e / o / ya | 77 / 31 / 56 / 42 / 42 / 10 | 77 / 31 / 56 / 42 / 42 / 10 |
+| CV test, single-sound accuracy (1380 clips) | 34.1% (470/1380) | 34.3% (473/1380) |
+| CV per sound: a / i / u / e / o / ya / n / shi | 58 / 14 / 9 / 37 / 34 / 25 / 31 / 61 | 58 / 14 / 9 / 37 / 34 / 28 / 31 / 61 |
+| CV test, command accuracy | 53.6% (739/1380) | 54.1% (747/1380) |
+| Speech false presses, 124 speech-window clips | 1293 presses = 2.48 /s | 356 presses = 0.68 /s |
+| Speech false presses, CV test (mixed clips) | 1946 presses = 0.31 /s | 984 presses = 0.16 /s |
+
+Caveats:
+- The first gated run (before the composite exemption) gave 41.3% sustained and ya 15% on CV. The loss was from the
+  composite `ya` vowel being gated. The exemption restores ya to 28% and sustained to 43.1%.
+- The gate delays onsets by about 150 to 300 ms of look-back context and drops rapid repeats of a sound that come within
+  about 300 ms of the previous one. This is a limitation, not measured as a separate figure.
+- Differences of 1 to 3 points on 288 or 1380 clips are within sampling noise (about ±3 points on 288 clips).
+- The proxy and Godot disagree in absolute numbers (proxy CV about 24%, Godot 34%). Use the proxy for ranking only.
+
+### Item 2b: n (Common Voice held-out)
+
+The CV test set gives n at 31% (before and after the gate). The proxy n on the gated base model is about 4 to 8%, which
+the proxy calibration does not match, so the proxy is not used for n.
+
+### Licences and dependencies
+
+- No new weights are shipped. The gate is code only.
+- Training data for the proxy experiments: VocalSet (CC BY 4.0), held-out singers f3, f7, m2, m9. Common Voice (CC0)
+  for the clean train, dev and test sets. The ReazonSpeech-derived aligner has an unclear licence (see above in this doc).
+- No user recordings were used.
+
+### Tests
+
+- `godot --headless -s tests/run_tests.gd`: 286 tests, failed=0 (283 before, plus 3 new in
+  `tests/test_voice_onset_gate.gd`).
+- `godot --headless -s tests/run_integration.gd`: failed=0.

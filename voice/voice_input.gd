@@ -23,6 +23,13 @@ const DROPOUT_FRAMES := 3
 const TURN_WINDOW_FRAMES := 5
 ## A held e waits at most this long (10 x 30 ms = 300 ms) for the vowel of ya; while it lasts the ya window stays open.
 const E_PENDING_MAX_FRAMES := 10
+## Onset gate, against speech: a sound counts only when its attack (the 5 frames around the debounced onset) is at
+## least this many dB louder than the loudest of the 5 frames 150-300 ms before the run. A single sound after silence
+## passes; the vowels inside running speech are loud all the way through and are dropped. 0 turns the gate off.
+## Offline (tools/train notes, docs/voice-model-data.md): speech false presses about 2.6 -> 0.5 per second, with no loss
+## on held-out single sounds. Frame levels are kept for the last DB_RING frames.
+const ONSET_GATE_DB := 10.0
+const DB_RING := 16
 
 ## The one place that maps sounds to game commands. "hold": true = pressed on onset, released at end.
 const SOUND_COMMANDS := {
@@ -57,6 +64,10 @@ var _pending: StringName = &""
 var _pending_count := 0
 var _stable: StringName = &""
 var _run_composite := false
+## The current run was rejected by the onset gate: it emits nothing until it ends.
+var _run_gated := false
+## Frame levels (dB) of the last DB_RING frames, by frame index modulo DB_RING; NAN when unknown.
+var _db_ring := _unknown_levels()
 var _miss := 0
 var _frame := 0
 var _last_i_frame := -1
@@ -95,12 +106,14 @@ func process_samples(frame: PackedFloat32Array, rate: float) -> void:
 	var label: StringName = _classifier.classify(frame, rate)
 	loudness = _classifier.loudness
 	pitch_hz = _classifier.pitch_hz
-	push_frame(label)
+	push_frame(label, linear_to_db(maxf(loudness, 1e-6)))
 
 
-func push_frame(label: StringName) -> void:
+## frame_db: level of this frame in dB (20 log10 RMS) for the onset gate. NAN = unknown (no gate for this frame).
+func push_frame(label: StringName, frame_db: float = NAN) -> void:
 	var idx := _frame
 	_frame += 1
+	_db_ring[idx % DB_RING] = frame_db
 	if label == _pending:
 		_pending_count += 1
 	else:
@@ -122,17 +135,48 @@ func push_frame(label: StringName) -> void:
 		_stable = _pending
 		_miss = 0
 		_end_run(old)
-		_start_run(_stable, idx - _pending_count + 1)
+		_start_run(_stable, idx - _pending_count + 1, idx)
 	elif _stable != &"" and _miss >= DROPOUT_FRAMES:
 		_stable = &""
 		_end_run(old)
 	_check_deferred_i(idx)
 
 
-func _start_run(label: StringName, run_start: int) -> void:
+func _unknown_levels() -> PackedFloat32Array:
+	var a := PackedFloat32Array()
+	a.resize(DB_RING)
+	a.fill(NAN)
+	return a
+
+
+## The onset gate (see ONSET_GATE_DB): the attack of the run must stand out from the level just before it.
+## Frames with an unknown level (NAN, from tests that drive push_frame directly) pass.
+func _onset_passes(run_start: int, idx: int) -> bool:
+	if ONSET_GATE_DB <= 0.0 or is_nan(_db_ring[idx % DB_RING]):
+		return true
+	var lo := maxi(0, run_start - 10)
+	var hi := maxi(0, run_start - 5)
+	if hi <= lo:
+		return true
+	var before := -INF
+	for f in range(lo, hi):
+		before = maxf(before, _db_ring[f % DB_RING])
+	var attack := -INF
+	for f in range(maxi(0, run_start - 2), mini(idx, run_start + 2) + 1):
+		attack = maxf(attack, _db_ring[f % DB_RING])
+	return attack - before >= ONSET_GATE_DB
+
+
+func _start_run(label: StringName, run_start: int, idx: int) -> void:
 	_run_composite = false
+	_run_gated = false
 	var ya_window := _last_i_frame >= 0 and run_start - _last_i_frame <= TURN_WINDOW_FRAMES
-	if ya_window and Y_COMPOSITES.has(label):
+	# A vowel right after "i" is the composite ya/yu/yo. Its vowel follows a loud i, so it is not gated.
+	var composite := ya_window and Y_COMPOSITES.has(label)
+	if label != &"" and not composite and not _onset_passes(run_start, idx):
+		_run_gated = true # speech-like onset: this run makes no sound and no command, now or on release
+		return
+	if composite:
 		_i_deferred = false # the i was part of ya/yu/yo: emit no i at all
 		_e_pending = false # ...and so was any e-like transition before the vowel
 		_run_composite = true
@@ -159,8 +203,9 @@ func _start_run(label: StringName, run_start: int) -> void:
 
 
 func _end_run(label: StringName) -> void:
-	if label == &"" or _run_composite:
+	if label == &"" or _run_composite or _run_gated:
 		_run_composite = false
+		_run_gated = false
 		return
 	if label == &"e" and _e_pending:
 		return # still held back: released together with the decision in _emit_pending_e
