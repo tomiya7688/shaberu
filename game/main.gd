@@ -59,6 +59,8 @@ var _pending_stage := 0  ## stage to start once the calibration is done (0 = bac
 var _calibration_declined := false  ## the player skipped the calibration this run: do not ask again
 var _fixed_pads: Dictionary = {}  # StringName -> TouchPad
 var _sound_pads: Array = []
+var _sound_indicator: SoundIndicator = null  ## tester feedback: last sound heard and mic level (on the HUD)
+var _fx: StageFx = null  ## jump / goal / fall / key effects, drawn in the world
 
 
 func _ready() -> void:
@@ -66,6 +68,8 @@ func _ready() -> void:
 		or DisplayServer.is_touchscreen_available())
 	_world = Node2D.new()
 	add_child(_world)
+	_fx = StageFx.new()
+	_world.add_child(_fx)
 	_mini_layer = CanvasLayer.new()
 	_mini_layer.layer = 10
 	add_child(_mini_layer)
@@ -131,6 +135,14 @@ func get_player():
 
 func get_voice():
 	return _voice
+
+
+func get_sound_indicator() -> SoundIndicator:
+	return _sound_indicator
+
+
+func get_fx() -> StageFx:
+	return _fx
 
 
 func get_minigame():
@@ -257,6 +269,7 @@ func _start_data(data: StageData) -> bool:
 	_data = data
 	_stage = Stage.new()
 	_world.add_child(_stage)
+	_world.move_child(_fx, _stage.get_index() + 1) # effects draw over the stage background, under the player
 	_stage.load_data(data)
 	_stage.cleared.connect(_on_cleared)
 	_stage.fell.connect(_on_fell)
@@ -276,6 +289,7 @@ func _start_data(data: StageData) -> bool:
 func _on_cleared() -> void:
 	if _state != State.PLAY:
 		return
+	_fx.celebrate(_player.position)
 	_release_held()
 	_status_label.text = "クリア！"
 	if _data.minigame == "":
@@ -450,6 +464,7 @@ func _clear_play() -> void:
 	_player = null
 	_remove_free(_stage)
 	_stage = null
+	_fx.clear()
 
 
 func _discard_minigame() -> void:
@@ -473,6 +488,7 @@ func _spawn_player() -> bool:
 	_player = p
 	_player.name = "Player"
 	_world.add_child(_player)
+	_player.jumped.connect(_on_player_jumped)
 	var cam := Camera2D.new()
 	cam.position_smoothing_enabled = true
 	cam.position = Vector2(0, -30)  # the origin is at the feet; centre on the body
@@ -496,11 +512,17 @@ func _respawn() -> void:
 func _on_fell() -> void:
 	if _state != State.PLAY or _player == null:
 		return
+	_fx.death(_player.position)
 	_respawn()
 	_status_label.text = "落ちた！ スタートからやり直し"
 
 
+func _on_player_jumped() -> void:
+	_fx.puff(_player.position)
+
+
 func _on_key_taken() -> void:
+	_fx.sparkle(_player.position + Vector2(0, -30))
 	_status_label.text = "鍵を手に入れた！ (%d/%d)" % [_stage.keys_taken(), _stage.key_count()]
 
 
@@ -527,6 +549,8 @@ func _setup_voice() -> void:
 	_voice.command.connect(_on_command)
 	if _voice.has_signal("sound"):
 		_voice.sound.connect(_on_sound)
+	if _sound_indicator != null:
+		_sound_indicator.bind(_voice)
 
 
 ## "お" arrives as both the crouch command and the "o" sound; both are forwarded to the minigame.
@@ -575,6 +599,9 @@ func _build_hud() -> void:
 	_menu_button.add_theme_font_size_override("font_size", 22)
 	_menu_button.pressed.connect(_open_pause)
 	_hud.add_child(_menu_button)
+	_sound_indicator = SoundIndicator.new()
+	_sound_indicator.position = Vector2(1000, 120)
+	_hud.add_child(_sound_indicator)
 	if _touch_on:
 		_add_fixed_pad(&"turn", "や\n向きを変える", Rect2(24, 480, 200, 118))
 		_add_fixed_pad(&"stop", "え\nとまる", Rect2(24, 606, 200, 90))
