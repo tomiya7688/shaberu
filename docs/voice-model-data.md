@@ -435,3 +435,109 @@ python3 tools/train/build_open_dataset.py <out> --splits train,dev --pad 0.03 --
 python3 tools/train/train_v5.py <out> <model.json> --hidden 128,64 --epochs 6 --oversample 1:4
 python3 tools/train/export_parity.py <model.json> tests/fixtures/neural_parity.json   # only when shipping
 ```
+
+
+## v6: larger models, longer context, realistic held sounds (task/model; candidate NOT shipped)
+
+Shipped weights (`voice/neural/model.json`, v3) are unchanged. Weights are kept outside the repository in
+`/home/user/voice-data/runs/v6/`. Selection used the dev sets only; the test sets were run once, for the one finalist and
+the two baselines.
+
+### What was added
+
+- `tools/train/make_realistic_held.py`: a second manifest (`held_real_dev`, `held_real_test`, 300 clips each, a, i, e, o, n,
+  60 clips per sound, one clip per speaker). **Processed and synthetic, not recordings of held sounds.** Each clip is a
+  real Common Voice Japanese segment (CC0-1.0; forced-alignment core labels, as in the other eval sets) whose steady middle
+  is looped with random-offset cross-fades to 0.2 to 0.5 s (overlap-add, not time-stretch), convolved with a synthetic
+  room impulse response (RT60 0.15 to 0.45 s), and placed on a continuous pink-noise floor 20 to 30 dB below the sound
+  (no digital silence), onset 0.4 s, 4.2 s slot, gain -6 to +3 dB. Speakers: `dev` split for selection, `test` split for
+  the held-out report; none is in the training data. The sounds u, shi and ya are not in the open data, so they are not in
+  this manifest. The old manifests (`eval/test`, `eval/m_final`, `eval/m_testspeech`, `eval/dev`, `eval/m_devspeech`) are
+  unchanged.
+- `tools/train/train_v5.py --context` (default unchanged, 0,1,2,3,4): trains longer consecutive-frame contexts. The runtime
+  already takes its history length from `context_steps` in the weights file, so a longer context needs no GDScript change.
+- `tools/mic_harness/bench_neural.gd`: per-frame cost of `NeuralClassifier` in Godot for any weights file (the features and
+  network path, and the network alone).
+
+### Candidates (all trained on `train_v5c_data`, the v5e data, `--oversample 1:4`, 6 epochs, OneCycle Adam, seed 0)
+
+| Tag | Hidden | Context (30 ms frames) | Weights | Params | Dev frame acc (trainer) |
+|---|---|---|---|---|---|
+| v5e (reference, from above) | 128,64 | 0 to 4 | `runs/v5e.json` | ~24k | not re-run here |
+| b | 256,128 | 0 to 4 | `runs/v6/b_256_128_c4.json` | ~66k | 62.7% |
+| c | 512,256,128 | 0 to 4 | `runs/v6/c_512_256_128_c4.json` | ~230k | 63.3% |
+| d | 256,128 | 0 to 7 | `runs/v6/d_256_128_c8.json` | ~85k | 71.9% |
+
+Each was also written with the reject bias +1.0 (the same offset as v5e): `*_rej1.json`. The bias was not tuned per model.
+
+### Godot cost per 30 ms frame (`tools/mic_harness/bench_neural.gd`, 48 kHz, 400 frames, mean)
+
+Measured with one other Godot job running on another core, so treat as approximate. Budget: 5 ms.
+
+| Model | classify (features + network) | network only | Within budget |
+|---|---|---|---|
+| v5e (128,64, 5 frames) | 1.73 ms | 0.70 ms | yes |
+| b (256,128, 5 frames) | 2.73 ms | 1.86 ms | yes |
+| c (512,256,128, 5 frames) | 7.26 ms | 6.40 ms | **no** |
+| d (256,128, 8 frames) | 3.25 ms | 2.67 ms | yes |
+
+### Dev results (game pipeline, `offline_check.gd` + `analyze.py`; selection)
+
+In scope = a, i, e, o, n, ya rows. "held-real" = `held_real_dev`. Speech FP = sound presses per second on the 124 speech and
+non-speech clips (`m_devspeech`, 4.2 s each; counted as in the report files, same counter for every row).
+
+| Model | Dev, in scope (1020) | Dev held-real (300) | Speech FP /s |
+|---|---|---|---|
+| v3 (shipped) | 38.2% | 55.0% | 0.975 |
+| v5e | 46.8% | 53.3% | 0.707 |
+| b (256,128, 0 to 4) | 48.5% | 51.7% | 1.048 |
+| b + rej1 | 47.6% | 52.7% | 0.766 |
+| c (512,256,128, 0 to 4) | 50.1% | 53.0% | 1.071 |
+| c + rej1 | 47.6% | 53.0% | 0.766 |
+| d (256,128, 0 to 7) | 49.8% | 56.7% | 0.791 |
+| **d + rej1** (finalist) | **48.9%** | **56.7%** | **0.565** |
+
+### Test results (run once, for the finalist and the baselines; not used for selection)
+
+| Model | CV test, in scope (1020) | Held-out sustained, VocalSet singers f3 f7 m2 m9, in scope (240) | Held-real test, in scope (300) | Speech FP /s |
+|---|---|---|---|---|
+| v3 (shipped) | 34.0% | **40.4%** | **61.3%** | 0.822 |
+| v5e | **46.9%** | 35.8% | 55.0% | 0.636 |
+| d + rej1 | **47.5%** | 27.9% | 58.7% | **0.574** |
+
+Per-sound and all-sound (u and shi counted as misses) figures are in `/home/user/voice-data/eval/T_*_*/report.md`.
+
+### Decision
+
+**No new weights shipped.** The bar was "clearly better on both CV test and held-out sustained". d + rej1 is +0.6 points on
+CV test (within noise) and **-7.9 points on the held-out sustained set** (27.9% against 35.8% for v5e and 40.4% for v3).
+It is better on the new held-real set and on speech false presses, but that does not meet the bar. The held-out
+sustained result is the reason not to ship: dev has no VocalSet singers, so the dev selection could not see that drop
+(the dev held-real set is CV-derived, not sung). Selecting on the sustained set would mean tuning on the test speakers,
+which is not allowed.
+
+Capacity is not the main limit at this data size: going from 128,64 to 256,128 (b) and to 512,256,128 (c) adds at most
+about 2 points of dev in-scope accuracy. Context is the bigger lever for the frame classifier: 0 to 120 ms (b) to 0 to
+210 ms (d) raises dev frame accuracy from 62.7% to 71.9%, and that carries into the game on the held-real set, but it does
+not carry into the sustained VocalSet set. c is also over the 5 ms budget in GDScript (7.3 ms).
+
+### Not done
+
+- A much larger reference (for example 1024-wide, or a causal CNN/GRU on log-mel): not trained. On the 4-core CPU here
+  one 512-wide run took about 1 hour. c (about 9 times the parameters of v5e) is the largest offline reference run; its
+  dev frame accuracy (63.3%) is close to the 256-wide model's (62.7%), so width is not the limit at this data size.
+- ya, u and shi are not scored on the held-real set (no open data for them); `ya` is in scope on the other sets only.
+- `test_logits_match_python` still fails on this branch (shipped v3 context 0 to 360 ms against the runtime's 0 to 120 ms).
+  Unchanged, because no new weights are shipped. `tests/run_tests.gd` after this work: 287 tests, 1 failure (that test).
+  `tests/run_integration.gd`: failed=0.
+- Licence: the labels of all Common Voice segments come from the aligner whose data licence is unclear (see above). The
+  held-real manifest inherits that. Nothing non-commercial was used.
+
+### Reproduce
+
+```
+python3 tools/train/make_realistic_held.py dev  /home/user/voice-data/eval/held_real_dev  --per-sound 60 --seed 11
+python3 tools/train/make_realistic_held.py test /home/user/voice-data/eval/held_real_test --per-sound 60 --seed 12
+python3 tools/train/train_v5.py /home/user/voice-data/train_v5c_data out.json --hidden 256,128 --epochs 6 --oversample 1:4 --context 0,1,2,3,4,5,6,7
+godot --headless --path . -s tools/mic_harness/bench_neural.gd -- out.json
+```

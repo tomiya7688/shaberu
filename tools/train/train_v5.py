@@ -67,7 +67,10 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--oversample", default="", help="SOURCE:K, e.g. 1:4 repeats the VocalSet frames (source code 1) K times")
+    ap.add_argument("--context", default="0,1,2,3,4", help="lags in 30 ms steps (consecutive frames: 0,1,2,...)")
     args = ap.parse_args()
+    global CONTEXT
+    CONTEXT = [int(v) for v in args.context.split(",")]
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     torch.set_num_threads(args.threads)
