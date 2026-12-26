@@ -41,6 +41,7 @@ func _run_all() -> void:
 	await _scenario_mic_panel_returns_to_title()
 	await _scenario_mic_retry_finds_new_microphone()
 	await _scenario_test_play_from_editor()
+	await _scenario_sound_indicator()
 
 
 # ---- helpers ----
@@ -321,4 +322,30 @@ func _scenario_test_play_from_editor() -> void:
 	await process_frame
 	_check("test play is entered and the hook is consumed",
 		m.is_test_mode() and GameMain.test_stage == null and _state(m) == GameMain.State.PLAY)
+	await _end(m)
+
+
+## The HUD readout follows the real voice state machine: a sound shows its kana in a stage and in a minigame,
+## is hidden on the title, and the jump effect fires when the player jumps.
+func _scenario_sound_indicator() -> void:
+	print("-- sound indicator and effects: stage play")
+	var m := await _new_main()
+	var ind: SoundIndicator = m.get_sound_indicator()
+	_check("indicator is hidden on the title", not ind.is_visible_in_tree())
+	_start(m, 1)
+	await process_frame
+	var v = m.get_voice()
+	v.set_process(false)
+	v.push_frame(&"o")
+	v.push_frame(&"o")
+	_check("indicator shows お while the crouch sound is held", ind.current_label == &"o" and ind.is_sounding
+		and ind.is_visible_in_tree(), "label=%s" % ind.current_label)
+	for i in 4:
+		v.push_frame(&"")
+	_check("indicator keeps the last sound after the release", ind.current_label == &"o" and not ind.is_sounding)
+	var jumps := _counter(m.get_player().jumped)
+	m.get_player().on_floor = true
+	m.get_voice().command.emit(&"jump", true)
+	_check("jump starts a dust effect", jumps[0] == 1 and m.get_fx().effect_count() > 0,
+		"jumps=%d effects=%d" % [jumps[0], m.get_fx().effect_count()])
 	await _end(m)

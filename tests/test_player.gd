@@ -258,3 +258,43 @@ func test_big_jump_command_uses_big_velocity() -> String:
 		return "big jump gave vy=%s, expected -620" % p.velocity.y
 	p.free()
 	return ""
+
+
+func test_pose_rules() -> String:
+	var cases := [
+		[[true, false, false, 220.0], &"run"],
+		[[true, false, false, 0.0], &"idle"],
+		[[true, true, false, 0.0], &"crouch"],
+		[[true, false, true, 0.0], &"stop"],
+		[[true, false, true, 220.0], &"stop"],
+		[[false, false, false, 220.0], &"jump"],
+		[[false, true, false, 0.0], &"jump"],
+	]
+	for c in cases:
+		var a: Array = c[0]
+		var got: StringName = PlayerScript.pose_for(a[0], a[1], a[2], a[3])
+		if got != c[1]:
+			return "pose_for(%s) = %s, expected %s" % [a, got, c[1]]
+	return ""
+
+
+func test_jump_emits_only_when_it_starts() -> String:
+	var p = _make()
+	var box := [0]
+	p.jumped.connect(func() -> void: box[0] += 1)
+	p.on_floor = true
+	p.jump()
+	p.jump() # in the air now: dropped, no second jump
+	p.free()
+	if box[0] != 1:
+		return "jumped should fire once for one jump, fired %d times" % box[0]
+	return ""
+
+
+func test_jump_signal_does_not_change_the_jump() -> String:
+	var p = _make()
+	p.on_floor = true
+	p.jump(PlayerScript.JUMP_BIG)
+	var ok: bool = p.velocity.y == PlayerScript.JUMP_BIG and not p.on_floor
+	p.free()
+	return "" if ok else "the jump velocity must be unchanged by the new signal"
