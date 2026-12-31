@@ -1,0 +1,546 @@
+Input: 300 clips, capture rate ? Hz, mix rate ?, mic_available=?
+
+## Confusion (speech clips; rows = clip sound, columns = first sound pressed in clip)
+| expected | n | a | i | u | e | o | ya | n | shi | (none) | yo | acc |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| a | 60 | 35 | 1 | . | 1 | 10 | 1 | 12 | . | . | . | 58% |
+| i | 60 | 1 | 30 | . | 21 | 2 | . | 5 | . | 1 | . | 50% |
+| e | 60 | 4 | 6 | . | 42 | . | . | 8 | . | . | . | 70% |
+| o | 60 | 12 | . | . | 4 | 34 | 1 | 9 | . | . | . | 57% |
+| n | 60 | 9 | 6 | . | 7 | 19 | . | 18 | . | . | 1 | 30% |
+
+Sound accuracy (first press = expected): 159/300 = 53.0%
+Command accuracy (pressed command names = expected): 54/300 = 18.0%
+
+## Latency from onset to first press (ms; correct detections only)
+| expected | n | p50 | p90 | max |
+|---|---|---|---|---|
+| a | 35 | 50 | 80 | 110 |
+| i | 30 | 410 | 590 | 4580 |
+| e | 42 | 50 | 80 | 4250 |
+| o | 34 | 50 | 4220 | 4250 |
+| n | 18 | 80 | 110 | 4400 |
+
+## Held sounds: press to release (ms, p50)
+- a: n=58 p50=180
+- e: n=55 p50=210
+- i: n=46 p50=360
+- n: n=54 p50=120
+- o: n=59 p50=180
+
+## Accuracy by condition (sound and commands both correct)
+- held: 48/300 = 16.0%
+- level:normal: 48/300 = 16.0%
+- noise:room-pink: 48/300 = 16.0%
+- voice:0018aece: 0/1 = 0.0%
+- voice:008ab1ea: 0/1 = 0.0%
+- voice:036b6434: 0/1 = 0.0%
+- voice:03e41c25: 0/1 = 0.0%
+- voice:044616e6: 0/1 = 0.0%
+- voice:04ac826a: 0/1 = 0.0%
+- voice:050b2b6c: 0/1 = 0.0%
+- voice:061f2191: 0/1 = 0.0%
+- voice:08822868: 0/1 = 0.0%
+- voice:09151592: 1/1 = 100.0%
+- voice:09b58d1a: 0/1 = 0.0%
+- voice:09f9d66c: 0/1 = 0.0%
+- voice:0a0a6366: 0/1 = 0.0%
+- voice:0a14c327: 0/1 = 0.0%
+- voice:0ae90918: 0/1 = 0.0%
+- voice:0b2771cd: 0/1 = 0.0%
+- voice:0b617c5c: 0/1 = 0.0%
+- voice:0b93ef5e: 0/1 = 0.0%
+- voice:0c33aac1: 0/2 = 0.0%
+- voice:0c6ae2e0: 0/1 = 0.0%
+- voice:0d1731d4: 0/1 = 0.0%
+- voice:0df6705a: 0/1 = 0.0%
+- voice:0df99aec: 1/2 = 50.0%
+- voice:0eb3e776: 0/1 = 0.0%
+- voice:0fc9efe7: 0/1 = 0.0%
+- voice:102479e8: 1/1 = 100.0%
+- voice:103a4d71: 1/1 = 100.0%
+- voice:118f5ef1: 0/1 = 0.0%
+- voice:1488dcab: 0/1 = 0.0%
+- voice:15b2e1bc: 0/1 = 0.0%
+- voice:17835df6: 1/1 = 100.0%
+- voice:19926534: 0/1 = 0.0%
+- voice:1b0439e7: 0/1 = 0.0%
+- voice:1c6fecd8: 0/1 = 0.0%
+- voice:1d640adf: 0/1 = 0.0%
+- voice:1e1804a0: 0/1 = 0.0%
+- voice:1e68e06b: 1/1 = 100.0%
+- voice:2082ed60: 0/1 = 0.0%
+- voice:215fb4f2: 0/1 = 0.0%
+- voice:21c602c9: 0/1 = 0.0%
+- voice:21cdd4f5: 0/1 = 0.0%
+- voice:22a20cd0: 0/1 = 0.0%
+- voice:22be42b0: 0/1 = 0.0%
+- voice:23096bea: 0/1 = 0.0%
+- voice:263e2253: 0/1 = 0.0%
+- voice:27ea85d9: 0/1 = 0.0%
+- voice:2809f830: 1/2 = 50.0%
+- voice:2822e181: 0/2 = 0.0%
+- voice:290039e9: 0/2 = 0.0%
+- voice:29c47db7: 1/1 = 100.0%
+- voice:2b4d79ef: 0/1 = 0.0%
+- voice:2b5e1d22: 0/1 = 0.0%
+- voice:2b734f9e: 0/2 = 0.0%
+- voice:2cfd6919: 0/2 = 0.0%
+- voice:2d489f67: 0/1 = 0.0%
+- voice:2dde0de0: 1/2 = 50.0%
+- voice:2e1bcf79: 1/2 = 50.0%
+- voice:2e7a1b3e: 0/1 = 0.0%
+- voice:30aaa79f: 0/1 = 0.0%
+- voice:3453c528: 0/1 = 0.0%
+- voice:3606051d: 0/2 = 0.0%
+- voice:36d8858a: 0/1 = 0.0%
+- voice:377bd190: 1/1 = 100.0%
+- voice:381cd268: 0/1 = 0.0%
+- voice:3858d469: 0/1 = 0.0%
+- voice:38781c1f: 0/1 = 0.0%
+- voice:38a74d2f: 0/1 = 0.0%
+- voice:38ea895e: 1/2 = 50.0%
+- voice:39c3c46c: 0/1 = 0.0%
+- voice:39ed7d95: 0/1 = 0.0%
+- voice:39f69dff: 0/1 = 0.0%
+- voice:3a5f4011: 0/1 = 0.0%
+- voice:3c97326a: 0/1 = 0.0%
+- voice:3e9e5c7d: 0/1 = 0.0%
+- voice:3fff2191: 0/1 = 0.0%
+- voice:409c2c3e: 0/1 = 0.0%
+- voice:41261467: 0/1 = 0.0%
+- voice:4222c49c: 2/2 = 100.0%
+- voice:4231e401: 0/1 = 0.0%
+- voice:42859616: 0/1 = 0.0%
+- voice:431dcd0f: 0/1 = 0.0%
+- voice:4413fe54: 0/1 = 0.0%
+- voice:4c39e8bc: 0/1 = 0.0%
+- voice:4d052d60: 1/1 = 100.0%
+- voice:4daab163: 1/1 = 100.0%
+- voice:4dedb792: 0/1 = 0.0%
+- voice:4f4cce93: 0/1 = 0.0%
+- voice:4f6e7f19: 1/2 = 50.0%
+- voice:50085647: 0/1 = 0.0%
+- voice:5169ec02: 0/1 = 0.0%
+- voice:52c30bb6: 0/1 = 0.0%
+- voice:548396bf: 0/1 = 0.0%
+- voice:55a9a437: 0/2 = 0.0%
+- voice:5a321d5e: 0/1 = 0.0%
+- voice:5ad7ab9a: 0/1 = 0.0%
+- voice:5c7ae8e7: 0/1 = 0.0%
+- voice:5d026075: 0/1 = 0.0%
+- voice:5d5ffa15: 0/2 = 0.0%
+- voice:5f112b6a: 1/1 = 100.0%
+- voice:62b97c98: 1/1 = 100.0%
+- voice:62d7f738: 1/1 = 100.0%
+- voice:62fb1afd: 0/1 = 0.0%
+- voice:6423c0fb: 0/1 = 0.0%
+- voice:651ea8a8: 0/1 = 0.0%
+- voice:653ba545: 0/1 = 0.0%
+- voice:65afbcdd: 0/1 = 0.0%
+- voice:65e0c211: 0/1 = 0.0%
+- voice:671124ac: 0/1 = 0.0%
+- voice:689cb26b: 0/1 = 0.0%
+- voice:68ece268: 0/1 = 0.0%
+- voice:69af3215: 0/1 = 0.0%
+- voice:6a4a8555: 0/1 = 0.0%
+- voice:6eb0f75c: 1/1 = 100.0%
+- voice:6f2ed6f6: 0/1 = 0.0%
+- voice:6f9949aa: 0/1 = 0.0%
+- voice:719f1844: 0/1 = 0.0%
+- voice:731c0b0d: 1/1 = 100.0%
+- voice:7679c68c: 0/1 = 0.0%
+- voice:76b7124f: 0/1 = 0.0%
+- voice:78f5f174: 1/1 = 100.0%
+- voice:7c79b6ad: 0/2 = 0.0%
+- voice:7d92d676: 0/2 = 0.0%
+- voice:7e5cd5b7: 0/1 = 0.0%
+- voice:7f68b93f: 0/1 = 0.0%
+- voice:804c95f4: 0/1 = 0.0%
+- voice:834acdf4: 0/1 = 0.0%
+- voice:834e39e5: 0/1 = 0.0%
+- voice:841de9bd: 0/2 = 0.0%
+- voice:858281bc: 0/1 = 0.0%
+- voice:86abd98b: 0/1 = 0.0%
+- voice:86dabd90: 0/1 = 0.0%
+- voice:86ee94e5: 0/1 = 0.0%
+- voice:876546f8: 0/1 = 0.0%
+- voice:88deca42: 0/1 = 0.0%
+- voice:88e986ab: 1/1 = 100.0%
+- voice:89c17913: 0/1 = 0.0%
+- voice:8c0f017a: 0/1 = 0.0%
+- voice:8cf01996: 0/1 = 0.0%
+- voice:8dcdba72: 0/1 = 0.0%
+- voice:8e352fd4: 0/1 = 0.0%
+- voice:8e4addd6: 0/1 = 0.0%
+- voice:91b88277: 0/1 = 0.0%
+- voice:92294be6: 0/2 = 0.0%
+- voice:926ba70d: 0/1 = 0.0%
+- voice:92e63090: 1/2 = 50.0%
+- voice:935100bc: 0/2 = 0.0%
+- voice:94404380: 0/1 = 0.0%
+- voice:95536c0f: 0/1 = 0.0%
+- voice:9648ca13: 1/1 = 100.0%
+- voice:97e2d917: 0/1 = 0.0%
+- voice:9aa6bc97: 0/1 = 0.0%
+- voice:9dc0303b: 0/1 = 0.0%
+- voice:9edeed74: 0/1 = 0.0%
+- voice:9f9a0bec: 0/1 = 0.0%
+- voice:a0407647: 0/1 = 0.0%
+- voice:a11c6c13: 0/1 = 0.0%
+- voice:a1b66a50: 0/2 = 0.0%
+- voice:a238aa7d: 0/1 = 0.0%
+- voice:a2401ca7: 1/3 = 33.3%
+- voice:a36f5c7a: 0/1 = 0.0%
+- voice:a4767765: 0/2 = 0.0%
+- voice:a64bd58c: 0/1 = 0.0%
+- voice:a742ec32: 1/2 = 50.0%
+- voice:a8935866: 1/1 = 100.0%
+- voice:a8b9be4a: 0/1 = 0.0%
+- voice:aa9e616d: 0/1 = 0.0%
+- voice:aaaaec7e: 1/2 = 50.0%
+- voice:ac396015: 0/2 = 0.0%
+- voice:ac6a07bc: 1/1 = 100.0%
+- voice:acfb056d: 0/1 = 0.0%
+- voice:ae7357c3: 1/1 = 100.0%
+- voice:ae73d04d: 0/1 = 0.0%
+- voice:ae7c2223: 0/1 = 0.0%
+- voice:b0f441d4: 0/1 = 0.0%
+- voice:b11d56bb: 0/1 = 0.0%
+- voice:b16bae20: 0/1 = 0.0%
+- voice:b1ee85a2: 0/1 = 0.0%
+- voice:b2be2371: 0/1 = 0.0%
+- voice:b2d6d4b9: 0/1 = 0.0%
+- voice:b300ce45: 0/2 = 0.0%
+- voice:b437d816: 0/2 = 0.0%
+- voice:b533f0df: 0/1 = 0.0%
+- voice:b5b1befe: 0/1 = 0.0%
+- voice:b63f501f: 0/2 = 0.0%
+- voice:b6ad74d4: 1/1 = 100.0%
+- voice:b6c97230: 0/1 = 0.0%
+- voice:b7204116: 1/1 = 100.0%
+- voice:b92be64d: 0/1 = 0.0%
+- voice:ba5575a4: 0/1 = 0.0%
+- voice:ba5919c5: 0/1 = 0.0%
+- voice:bab1afb6: 1/1 = 100.0%
+- voice:bb21b07a: 0/1 = 0.0%
+- voice:bb577ada: 0/2 = 0.0%
+- voice:bb635727: 0/1 = 0.0%
+- voice:bc29075b: 0/2 = 0.0%
+- voice:be182adb: 1/1 = 100.0%
+- voice:beb16973: 0/1 = 0.0%
+- voice:bf626386: 0/1 = 0.0%
+- voice:c04c4423: 0/2 = 0.0%
+- voice:c0c613eb: 0/1 = 0.0%
+- voice:c0d126c4: 0/1 = 0.0%
+- voice:c0dcad59: 0/1 = 0.0%
+- voice:c13be9b1: 1/1 = 100.0%
+- voice:c19af385: 0/1 = 0.0%
+- voice:c228613e: 0/1 = 0.0%
+- voice:c3045150: 1/1 = 100.0%
+- voice:c52a6fed: 0/2 = 0.0%
+- voice:c63ed86f: 0/1 = 0.0%
+- voice:c6e51809: 0/1 = 0.0%
+- voice:c73ed363: 0/1 = 0.0%
+- voice:c8140f8f: 0/1 = 0.0%
+- voice:c8876393: 1/1 = 100.0%
+- voice:c89ce542: 0/1 = 0.0%
+- voice:c8ba779e: 1/1 = 100.0%
+- voice:ccd2330c: 0/1 = 0.0%
+- voice:cf5d9d0c: 0/1 = 0.0%
+- voice:cf8d7542: 1/1 = 100.0%
+- voice:cffcb14b: 0/1 = 0.0%
+- voice:d200fe39: 0/1 = 0.0%
+- voice:d2130998: 0/1 = 0.0%
+- voice:d2ae60d3: 0/1 = 0.0%
+- voice:d3ffc9cd: 0/1 = 0.0%
+- voice:d4b1450e: 0/3 = 0.0%
+- voice:d610f4a3: 0/1 = 0.0%
+- voice:d66a1718: 0/2 = 0.0%
+- voice:d6b1430b: 1/1 = 100.0%
+- voice:d7a1e62c: 0/1 = 0.0%
+- voice:d7e07fcf: 0/1 = 0.0%
+- voice:d8129f4b: 0/1 = 0.0%
+- voice:d8ae11aa: 0/1 = 0.0%
+- voice:da52e6b4: 0/1 = 0.0%
+- voice:da5ef887: 0/1 = 0.0%
+- voice:da7e1e0c: 0/1 = 0.0%
+- voice:daee1d4e: 0/1 = 0.0%
+- voice:db880678: 0/2 = 0.0%
+- voice:de335f45: 0/1 = 0.0%
+- voice:df05d12f: 0/1 = 0.0%
+- voice:df636ba1: 1/2 = 50.0%
+- voice:dfb77ae6: 0/2 = 0.0%
+- voice:e3c1f4b3: 0/1 = 0.0%
+- voice:e4cbddf9: 1/2 = 50.0%
+- voice:e6a2d930: 0/1 = 0.0%
+- voice:e6d85557: 0/1 = 0.0%
+- voice:e93d717b: 0/1 = 0.0%
+- voice:eb853866: 0/1 = 0.0%
+- voice:ec0b3297: 1/1 = 100.0%
+- voice:efc72b07: 0/1 = 0.0%
+- voice:f1cd02ce: 0/2 = 0.0%
+- voice:f2d34669: 1/1 = 100.0%
+- voice:f4b6f3b6: 1/1 = 100.0%
+- voice:f4c84fb6: 0/2 = 0.0%
+- voice:f696bdcd: 0/1 = 0.0%
+- voice:f783ecf8: 0/1 = 0.0%
+- voice:f8b2650e: 0/1 = 0.0%
+- voice:fab5093a: 1/1 = 100.0%
+- voice:fe23ca5f: 0/1 = 0.0%
+
+## Misses (252 of 300 speech clips)
+- a__held__52b0f441__0000.wav: expected a ['jump'], got o ['crouch', 'turn']
+- a__held__9738ea89__0001.wav: expected a ['jump'], got ya ['big_jump', 'jump', 'turn']
+- a__held__b186abd9__0002.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__1b2b4d79__0003.wav: expected a ['jump'], got n ['big_jump', 'jump']
+- a__held__7630aaa7__0004.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__e7841de9__0007.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__f992294b__0008.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__3039ed7d__0009.wav: expected a ['jump'], got a ['crouch', 'jump']
+- a__held__0ca04076__0010.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__held__6c3a5f40__0012.wav: expected a ['jump'], got a ['crouch', 'jump']
+- a__held__160fc9ef__0013.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__held__b2f8b265__0014.wav: expected a ['jump'], got o ['big_jump', 'crouch', 'jump']
+- a__held__fee6a2d9__0015.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__550c33aa__0019.wav: expected a ['jump'], got a ['jump', 'turn']
+- a__held__ecacfb05__0020.wav: expected a ['jump'], got a ['jump', 'turn']
+- a__held__5b2b5e1d__0021.wav: expected a ['jump'], got n ['big_jump']
+- a__held__27e4cbdd__0022.wav: expected a ['jump'], got n ['big_jump']
+- a__held__1e5d5ffa__0023.wav: expected a ['jump'], got n ['big_jump', 'stop']
+- a__held__fad7e07f__0024.wav: expected a ['jump'], got n ['big_jump', 'crouch', 'stop']
+- a__held__802cfd69__0025.wav: expected a ['jump'], got o ['big_jump', 'crouch', 'jump']
+- a__held__9765afbc__0026.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__a7aa9e61__0028.wav: expected a ['jump'], got a ['jump', 'stop']
+- a__held__0adb8806__0029.wav: expected a ['jump'], got a ['crouch', 'jump', 'stop']
+- a__held__1d6a4a85__0030.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__held__dd22be42__0031.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__c30018ae__0032.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__d6de335f__0034.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__4539c3c4__0035.wav: expected a ['jump'], got a ['big_jump', 'crouch', 'jump']
+- a__held__75a2401c__0036.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__held__ae3453c5__0037.wav: expected a ['jump'], got a ['jump', 'stop']
+- a__held__e8b5b1be__0038.wav: expected a ['jump'], got e ['jump', 'stop']
+- a__held__a63fff21__0039.wav: expected a ['jump'], got a ['jump', 'stop']
+- a__held__ee7e5cd5__0040.wav: expected a ['jump'], got i ['crouch', 'stop']
+- a__held__26eb8538__0041.wav: expected a ['jump'], got o ['crouch']
+- a__held__9a671124__0042.wav: expected a ['jump'], got o ['big_jump', 'crouch', 'jump']
+- a__held__c32d489f__0043.wav: expected a ['jump'], got n ['big_jump', 'jump']
+- a__held__d3bb577a__0045.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__d0dfb77a__0046.wav: expected a ['jump'], got n ['big_jump', 'crouch', 'jump']
+- a__held__9c9edeed__0047.wav: expected a ['jump'], got a ['crouch', 'jump']
+- a__held__fc2dde0d__0048.wav: expected a ['jump'], got o ['big_jump', 'crouch', 'jump']
+- a__held__b3e6d855__0049.wav: expected a ['jump'], got n ['big_jump', 'jump']
+- a__held__c7b63f50__0050.wav: expected a ['jump'], got n ['big_jump', 'jump']
+- a__held__f8d66a17__0051.wav: expected a ['jump'], got a ['jump', 'stop']
+- a__held__cc92e630__0052.wav: expected a ['jump'], got a ['big_jump', 'jump', 'stop']
+- a__held__bfa36f5c__0053.wav: expected a ['jump'], got n ['big_jump', 'jump', 'stop']
+- a__held__ea008ab1__0054.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__d038781c__0055.wav: expected a ['jump'], got a ['big_jump', 'crouch', 'jump']
+- a__held__79f4c84f__0056.wav: expected a ['jump'], got a ['crouch', 'jump']
+- a__held__7a2822e1__0057.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__held__d0da7e1e__0058.wav: expected a ['jump'], got n ['big_jump', 'jump']
+- a__held__d569af32__0059.wav: expected a ['jump'], got n ['big_jump']
+- i__held__f8d66a17__0000.wav: expected i [], got n ['big_jump']
+- i__held__4a500856__0001.wav: expected i [], got n ['big_jump']
+- i__held__b4aaaaec__0002.wav: expected i [], got n ['big_jump']
+- i__held__75a2401c__0004.wav: expected i [], got i ['stop']
+- i__held__86926ba7__0005.wav: expected i [], got e ['stop']
+- i__held__168cf019__0006.wav: expected i [], got e ['stop']
+- i__held__0adb8806__0007.wav: expected i [], got e ['stop']
+- i__held__712e7a1b__0008.wav: expected i [], got i ['stop']
+- i__held__adb92be6__0010.wav: expected i [], got e ['stop']
+- i__held__f6d3ffc9__0011.wav: expected i [], got e ['stop']
+- i__held__b236d885__0014.wav: expected i [], got i ['stop']
+- i__held__a4044616__0015.wav: expected i [], got e ['stop']
+- i__held__0bbb21b0__0016.wav: expected i [], got e ['stop']
+- i__held__046f2ed6__0017.wav: expected i [], got i ['big_jump']
+- i__held__7803e41c__0018.wav: expected i [], got n ['big_jump']
+- i__held__802cfd69__0020.wav: expected i [], got i ['big_jump']
+- i__held__efd4b145__0021.wav: expected i [], got i ['big_jump', 'stop']
+- i__held__84f1cd02__0022.wav: expected i [], got e ['stop']
+- i__held__01036b64__0023.wav: expected i [], got e ['big_jump', 'stop']
+- i__held__63876546__0024.wav: expected i [], got e ['big_jump', 'stop']
+- i__held__e6215fb4__0025.wav: expected i [], got e ['big_jump', 'stop']
+- i__held__73c0d126__0026.wav: expected i [], got i ['big_jump', 'stop']
+- i__held__d004ac82__0027.wav: expected i [], got e ['stop']
+- i__held__afdaee1d__0028.wav: expected i [], got i ['stop']
+- i__held__2abc2907__0029.wav: expected i [], got e ['stop']
+- i__held__9bc04c44__0030.wav: expected i [], got i ['big_jump']
+- i__held__fa89c179__0031.wav: expected i [], got i ['big_jump']
+- i__held__b8804c95__0033.wav: expected i [], got (none) []
+- i__held__f686dabd__0034.wav: expected i [], got e ['stop']
+- i__held__6b061f21__0035.wav: expected i [], got e ['stop']
+- i__held__e7d200fe__0036.wav: expected i [], got i ['stop']
+- i__held__4a290039__0037.wav: expected i [], got e ['stop']
+- i__held__02935100__0038.wav: expected i [], got i ['big_jump', 'stop']
+- i__held__e40df99a__0039.wav: expected i [], got e ['big_jump', 'stop']
+- i__held__d568ece2__0040.wav: expected i [], got i ['jump']
+- i__held__bf3858d4__0041.wav: expected i [], got a ['jump', 'stop']
+- i__held__85088228__0042.wav: expected i [], got e ['stop']
+- i__held__042b734f__0043.wav: expected i [], got i ['stop']
+- i__held__21c19af3__0044.wav: expected i [], got e ['big_jump', 'stop']
+- i__held__e85d0260__0045.wav: expected i [], got n ['big_jump', 'crouch']
+- i__held__f3df05d1__0046.wav: expected i [], got o ['crouch', 'stop']
+- i__held__f0beb169__0047.wav: expected i [], got e ['stop']
+- i__held__85ba5919__0048.wav: expected i [], got i ['stop']
+- i__held__6dda52e6__0049.wav: expected i [], got e ['stop']
+- i__held__f5c52a6f__0052.wav: expected i [], got i ['stop']
+- i__held__23409c2c__0053.wav: expected i [], got i ['stop']
+- i__held__4827ea85__0054.wav: expected i [], got i ['stop']
+- i__held__490ae909__0056.wav: expected i [], got i ['stop']
+- i__held__9ed8ae11__0057.wav: expected i [], got i ['crouch', 'stop']
+- i__held__44050b2b__0058.wav: expected i [], got o ['crouch', 'stop']
+- i__held__f992294b__0059.wav: expected i [], got i ['big_jump']
+- e__held__df1b0439__0000.wav: expected e ['stop'], got n ['big_jump', 'stop']
+- e__held__13e93d71__0002.wav: expected e ['stop'], got i ['stop']
+- e__held__fa1c6fec__0004.wav: expected e ['stop'], got i ['big_jump', 'stop']
+- e__held__21c63ed8__0005.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__9bc04c44__0008.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__930a14c3__0009.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__db263e22__0014.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__757679c6__0015.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__390b617c__0016.wav: expected e ['stop'], got n ['big_jump', 'stop']
+- e__held__6a360605__0017.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__f722a20c__0018.wav: expected e ['stop'], got n ['big_jump', 'stop']
+- e__held__3039f69d__0019.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__447c79b6__0020.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__1e6423c0__0023.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__aeb437d8__0024.wav: expected e ['stop'], got n ['big_jump', 'stop']
+- e__held__a38e4add__0025.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__e665e0c2__0026.wav: expected e ['stop'], got n ['big_jump', 'jump', 'stop']
+- e__held__4e4231e4__0027.wav: expected e ['stop'], got a ['jump', 'stop']
+- e__held__8f428596__0028.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__ff8dcdba__0029.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__bbb300ce__0030.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__4ef783ec__0031.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__a1b11d56__0034.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__c7b63f50__0035.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__83a11c6c__0037.wav: expected e ['stop'], got i ['jump', 'turn']
+- e__held__6a21cdd4__0038.wav: expected e ['stop'], got a ['jump', 'stop', 'turn']
+- e__held__12ae7c22__0039.wav: expected e ['stop'], got e ['big_jump', 'crouch', 'stop']
+- e__held__e5c73ed3__0040.wav: expected e ['stop'], got n ['big_jump', 'crouch', 'jump']
+- e__held__b9ac3960__0041.wav: expected e ['stop'], got a ['big_jump', 'jump']
+- e__held__727f68b9__0042.wav: expected e ['stop'], got i ['big_jump', 'stop']
+- e__held__ef4f6e7f__0043.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__aa8e352f__0044.wav: expected e ['stop'], got i ['stop']
+- e__held__f4df636b__0045.wav: expected e ['stop'], got e ['jump', 'stop']
+- e__held__fb9f9a0b__0046.wav: expected e ['stop'], got e ['jump', 'stop']
+- e__held__5fc0c613__0047.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__747d92d6__0048.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__af1d640a__0049.wav: expected e ['stop'], got i ['stop']
+- e__held__0562fb1a__0055.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__efd4b145__0056.wav: expected e ['stop'], got n ['big_jump', 'jump']
+- e__held__5e199265__0057.wav: expected e ['stop'], got a ['jump', 'stop']
+- e__held__68719f18__0058.wav: expected e ['stop'], got e ['big_jump', 'stop']
+- e__held__a009f9d6__0059.wav: expected e ['stop'], got n ['big_jump']
+- o__held__824c39e8__0002.wav: expected o ['crouch'], got o ['crouch', 'stop']
+- o__held__ccc8140f__0003.wav: expected o ['crouch'], got o ['crouch', 'jump', 'stop']
+- o__held__7a2822e1__0004.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__554dedb7__0005.wav: expected o ['crouch'], got o ['crouch', 'stop']
+- o__held__9815b2e1__0006.wav: expected o ['crouch'], got e ['big_jump', 'stop']
+- o__held__edb2d6d4__0007.wav: expected o ['crouch'], got n ['big_jump', 'crouch', 'jump']
+- o__held__6e52c30b__0008.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__8db2be23__0009.wav: expected o ['crouch'], got o ['big_jump', 'crouch', 'stop']
+- o__held__4a290039__0010.wav: expected o ['crouch'], got e ['big_jump', 'crouch', 'jump', 'stop']
+- o__held__6f0c6ae2__0011.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__f6a47677__0012.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__73d8129f__0013.wav: expected o ['crouch'], got n ['big_jump', 'jump']
+- o__held__65b533f0__0014.wav: expected o ['crouch'], got a ['big_jump', 'jump', 'stop']
+- o__held__e7841de9__0015.wav: expected o ['crouch'], got e ['jump', 'stop']
+- o__held__06381cd2__0016.wav: expected o ['crouch'], got a ['big_jump', 'jump', 'stop']
+- o__held__ba5169ec__0017.wav: expected o ['crouch'], got n ['big_jump', 'crouch']
+- o__held__cf38a74d__0018.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__6a360605__0019.wav: expected o ['crouch'], got a ['jump']
+- o__held__02935100__0020.wav: expected o ['crouch'], got a ['jump']
+- o__held__042b734f__0021.wav: expected o ['crouch'], got a ['big_jump', 'jump']
+- o__held__28944043__0022.wav: expected o ['crouch'], got n ['big_jump', 'crouch']
+- o__held__750d1731__0023.wav: expected o ['crouch'], got o ['crouch', 'stop']
+- o__held__1b91b882__0024.wav: expected o ['crouch'], got e ['jump', 'stop']
+- o__held__9123096b__0025.wav: expected o ['crouch'], got a ['jump']
+- o__held__4e0b2771__0026.wav: expected o ['crouch'], got a ['big_jump', 'jump']
+- o__held__062e1bcf__0027.wav: expected o ['crouch'], got n ['big_jump']
+- o__held__550c33aa__0029.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__d0dfb77a__0030.wav: expected o ['crouch'], got o ['big_jump', 'crouch', 'jump']
+- o__held__d0bf6263__0031.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__27858281__0032.wav: expected o ['crouch'], got a ['big_jump', 'crouch', 'jump']
+- o__held__1e5d5ffa__0033.wav: expected o ['crouch'], got n ['big_jump']
+- o__held__9e9dc030__0034.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__11e3c1f4__0035.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__2ca8b9be__0036.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__b6431dcd__0037.wav: expected o ['crouch'], got n ['big_jump', 'crouch']
+- o__held__c69aa6bc__0038.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__c02809f8__0039.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__59412614__0040.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__d3c0dcad__0041.wav: expected o ['crouch'], got a ['crouch', 'jump']
+- o__held__36834acd__0042.wav: expected o ['crouch'], got o ['big_jump', 'crouch', 'jump']
+- o__held__5388deca__0043.wav: expected o ['crouch'], got a ['big_jump', 'crouch', 'jump']
+- o__held__5e2082ed__0044.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__1fa1b66a__0045.wav: expected o ['crouch'], got a ['crouch', 'jump']
+- o__held__a1cf5d9d__0046.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__e1b6c972__0047.wav: expected o ['crouch'], got o ['crouch', 'jump']
+- o__held__df0df670__0051.wav: expected o ['crouch'], got o ['crouch', 'turn']
+- o__held__7009b58d__0052.wav: expected o ['crouch'], got ya ['jump', 'turn']
+- o__held__e576b712__0053.wav: expected o ['crouch'], got a ['crouch', 'jump']
+- o__held__e055a9a4__0055.wav: expected o ['crouch'], got o ['big_jump', 'crouch', 'jump']
+- o__held__fe97e2d9__0056.wav: expected o ['crouch'], got n ['big_jump', 'crouch', 'jump']
+- o__held__79f4c84f__0057.wav: expected o ['crouch'], got o ['big_jump', 'crouch']
+- o__held__c13e9e5c__0058.wav: expected o ['crouch'], got n ['big_jump', 'crouch', 'jump']
+- o__held__2abc2907__0059.wav: expected o ['crouch'], got o ['crouch', 'jump', 'stop']
+- n__held__150b93ef__0000.wav: expected n ['big_jump'], got o ['crouch', 'jump', 'stop']
+- n__held__0c0eb3e7__0001.wav: expected n ['big_jump'], got a ['big_jump', 'crouch', 'jump']
+- n__held__648c0f01__0002.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__511e1804__0003.wav: expected n ['big_jump'], got i []
+- n__held__9921c602__0004.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__ddb1ee85__0005.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__34d2ae60__0006.wav: expected n ['big_jump'], got o ['crouch']
+- n__held__3af696bd__0007.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__8aa64bd5__0008.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__e055a9a4__0009.wav: expected n ['big_jump'], got o ['crouch', 'jump']
+- n__held__f6a47677__0010.wav: expected n ['big_jump'], got a ['crouch', 'jump']
+- n__held__8fefc72b__0011.wav: expected n ['big_jump'], got o ['crouch', 'stop']
+- n__held__747d92d6__0012.wav: expected n ['big_jump'], got e ['big_jump', 'stop']
+- n__held__78834e39__0013.wav: expected n ['big_jump'], got n ['big_jump', 'crouch']
+- n__held__67da5ef8__0014.wav: expected n ['big_jump'], got o ['big_jump', 'crouch', 'stop']
+- n__held__b9ac3960__0015.wav: expected n ['big_jump'], got e ['big_jump', 'stop']
+- n__held__9e3c9732__0016.wav: expected n ['big_jump'], got i ['stop']
+- n__held__5a651ea8__0017.wav: expected n ['big_jump'], got i ['crouch', 'stop']
+- n__held__6dba5575__0018.wav: expected n ['big_jump'], got o ['crouch']
+- n__held__00a238aa__0019.wav: expected n ['big_jump'], got i ['big_jump', 'jump']
+- n__held__17c22861__0020.wav: expected n ['big_jump'], got a ['big_jump', 'crouch', 'jump']
+- n__held__734413fe__0021.wav: expected n ['big_jump'], got o ['big_jump', 'crouch', 'jump']
+- n__held__f3118f5e__0022.wav: expected n ['big_jump'], got a ['crouch', 'jump']
+- n__held__a7d610f4__0023.wav: expected n ['big_jump'], got o ['crouch']
+- n__held__596f9949__0024.wav: expected n ['big_jump'], got e ['stop']
+- n__held__1fa1b66a__0025.wav: expected n ['big_jump'], got e ['crouch', 'stop']
+- n__held__965c7ae8__0026.wav: expected n ['big_jump'], got o ['crouch', 'jump']
+- n__held__8f95536c__0027.wav: expected n ['big_jump'], got a ['big_jump', 'jump']
+- n__held__510a0a63__0028.wav: expected n ['big_jump'], got n ['big_jump', 'jump']
+- n__held__d3bb577a__0029.wav: expected n ['big_jump'], got a ['crouch', 'jump']
+- n__held__1ba742ec__0030.wav: expected n ['big_jump'], got o ['crouch']
+- n__held__84f1cd02__0031.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__acccd233__0032.wav: expected n ['big_jump'], got n ['big_jump', 'jump']
+- n__held__d286ee94__0033.wav: expected n ['big_jump'], got a ['big_jump', 'jump']
+- n__held__925a321d__0034.wav: expected n ['big_jump'], got n ['big_jump', 'crouch', 'jump']
+- n__held__3b653ba5__0035.wav: expected n ['big_jump'], got o ['crouch', 'stop']
+- n__held__6ac89ce5__0036.wav: expected n ['big_jump'], got e ['big_jump', 'stop']
+- n__held__c0bb6357__0037.wav: expected n ['big_jump'], got n ['big_jump', 'turn']
+- n__held__3d5ad7ab__0038.wav: expected n ['big_jump'], got n ['big_jump', 'crouch', 'turn']
+- n__held__aeb437d8__0039.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__held__a5548396__0040.wav: expected n ['big_jump'], got n ['big_jump', 'crouch']
+- n__held__f5c52a6f__0041.wav: expected n ['big_jump'], got o ['crouch']
+- n__held__d8fe23ca__0044.wav: expected n ['big_jump'], got n ['big_jump', 'stop']
+- n__held__71ae73d0__0045.wav: expected n ['big_jump'], got e ['jump', 'stop']
+- n__held__bbb300ce__0046.wav: expected n ['big_jump'], got a ['big_jump', 'jump']
+- n__held__0bb16bae__0047.wav: expected n ['big_jump'], got i ['big_jump']
+- n__held__1cc6e518__0048.wav: expected n ['big_jump'], got yo ['big_jump']
+- n__held__5fd7a1e6__0049.wav: expected n ['big_jump'], got n ['big_jump', 'stop']
+- n__held__447c79b6__0050.wav: expected n ['big_jump'], got e ['big_jump', 'stop']
+- n__held__19cffcb1__0051.wav: expected n ['big_jump'], got n ['big_jump', 'jump', 'stop']
+- n__held__43d21309__0052.wav: expected n ['big_jump'], got a ['big_jump', 'jump', 'stop']
+- n__held__efd4b145__0053.wav: expected n ['big_jump'], got i ['big_jump', 'stop']
+- n__held__164f4cce__0057.wav: expected n ['big_jump'], got n ['big_jump', 'jump']
+- n__held__d7689cb2__0058.wav: expected n ['big_jump'], got n ['big_jump', 'jump', 'stop']
+- n__held__2b1488dc__0059.wav: expected n ['big_jump'], got n ['big_jump', 'stop']
+
+## False triggers on non-speech clips: 0

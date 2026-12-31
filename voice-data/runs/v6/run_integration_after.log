@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+-- full flow: title -> stage 1 -> minigame -> next -> stage 2 -> next -> stage 3 (fire) -> title
+PASS title is shown at start
+PASS stage 1 is listed as playable
+PASS stage 1 clears and starts its minigame
+PASS minigame by voice: 3 s hold succeeds, result shown  (ミニゲーム成功！)
+PASS result offers the next stage
+PASS next stage is playing and the player is not frozen
+PASS stage 2: small jump clears over the spike
+PASS result offers stage 3
+PASS stage 3: stop, wait for fire off, pass  (clock=4.17 fells=0)
+PASS result returns to title
+-- crouch held when the goal is reached: no stale press in the minigame
+PASS cleared with crouch still held
+PASS minigame starts without a stale press
+PASS crouch works again inside the minigame  (ミニゲーム成功！)
+-- respawn: keys reset, held crouch released, voice works afterwards
+PASS key taken before the fall
+PASS crouch held before the fall
+PASS falling into the pit respawns
+PASS respawn resets collected keys
+PASS respawn releases the held crouch
+PASS crouch works again after respawn
+-- spike kills; respawn at the spawn point
+PASS touching the spike without a jump is fatal
+PASS respawned at the spawn point  (x=103.666664123535)
+-- touch: jump pad in play, crouch pad inside the minigame
+PASS touch jump pad jumps  (vy=-420.0)
+PASS reached the minigame
+PASS touch crouch pad reaches the minigame
+PASS minigame won by touch  (ミニゲーム成功！)
+-- early crouch release under the ceiling: stuck, then recover by crouching again
+PASS stuck under the ceiling after standing up early  (max x=940.0)
+PASS crouching again gets through and clears
+-- mic problem panel offers a way back to the title
+PASS mic panel pauses the game
+PASS mic panel has a title button
+-- mic panel retry looks for a microphone connected after launch
+PASS retry resumes play
+PASS retry re-ran the device check and found the microphone
+-- test play started by the editor
+PASS test play is entered and the hook is consumed
+integration failed=0
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+exit 0

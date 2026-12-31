@@ -1,0 +1,2 @@
+tones 319 factors [0.88, 0.94, 1.06, 1.12] jobs 1276
+wrote /home/user/voice-data/sustained_aug.npz frames 1455303 labelled {'reject': 0, 'a': 194888, 'i': 188533, 'u': 195603, 'e': 194890, 'o': 196362, 'n': 0, 'shi': 0}

@@ -1,0 +1,227 @@
+{
+ "n_clips": 5469,
+ "by_label_split": {
+  "a|train": 858,
+  "a|test": 198,
+  "e|train": 869,
+  "e|test": 187,
+  "i|train": 873,
+  "i|test": 183,
+  "o|train": 856,
+  "o|test": 200,
+  "n|train": 945,
+  "n|test": 300
+ },
+ "by_label": {
+  "a": 1056,
+  "e": 1056,
+  "i": 1056,
+  "o": 1056,
+  "n": 1245
+ },
+ "by_method": {
+  "tts_direct": 281,
+  "world_shift": 2168,
+  "open_n_world": 220,
+  "formant_synth": 2800
+ },
+ "by_engine": {
+  "espeak-ng": 1763,
+  "mbrola": 264,
+  "piper": 482,
+  "pyopenjtalk": 160,
+  "synthetic": 2800
+ },
+ "by_nasal_variant": {
+  "n": 486,
+  "m": 334,
+  "open": 425
+ },
+ "by_style": {
+  "normal": 2858,
+  "loud": 893,
+  "shout": 802,
+  "breathy": 916
+ },
+ "by_vtype": {
+  "": 281,
+  "male": 2142,
+  "female": 1354,
+  "child": 1692
+ },
+ "n_voice_ids": 89,
+ "voice_ids_test": [
+  "espeak-ja-f5",
+  "espeak-ja-klatt6",
+  "espeak-ja-m7",
+  "espeak-ja-whisper",
+  "fs-v00",
+  "fs-v06",
+  "fs-v12",
+  "fs-v18",
+  "fs-v24",
+  "fs-v30",
+  "fs-v36",
+  "fs-v42",
+  "fs-v48",
+  "fs-v54",
+  "mb-jp3",
+  "piper-hifi-spk1"
+ ],
+ "n_voice_ids_test": 16,
+ "voice_group_in_both_splits": [],
+ "duration_s": {
+  "min": 0.2,
+  "max": 1.5,
+  "mean": 0.827,
+  "in_0p2_to_1p5": 5469,
+  "out_of_range": 0
+ },
+ "peak_dbfs_median": -7.52,
+ "rms_dbfs_median": -16.72,
+ "clipped_clips(|x|>=0.999)": 0,
+ "nan_clips": 0,
+ "silent_clips": 0,
+ "duration_by_label_mean": {
+  "a": 0.843,
+  "e": 0.819,
+  "i": 0.81,
+  "o": 0.829,
+  "n": 0.835
+ },
+ "formants_per_label": {
+  "a": {
+   "n": 559,
+   "F1_median": 818,
+   "F1_iqr": [
+    715,
+    941
+   ],
+   "F2_median": 1372,
+   "F2_iqr": [
+    1235,
+    1551
+   ],
+   "F3_median": 3035,
+   "lf150_400_energy_share_median": 0.036
+  },
+  "e": {
+   "n": 660,
+   "F1_median": 472,
+   "F1_iqr": [
+    430,
+    537
+   ],
+   "F2_median": 2135,
+   "F2_iqr": [
+    1902,
+    2347
+   ],
+   "F3_median": 3146,
+   "lf150_400_energy_share_median": 0.134
+  },
+  "i": {
+   "n": 679,
+   "F1_median": 306,
+   "F1_iqr": [
+    264,
+    392
+   ],
+   "F2_median": 2375,
+   "F2_iqr": [
+    2181,
+    2609
+   ],
+   "F3_median": 3300,
+   "lf150_400_energy_share_median": 0.653
+  },
+  "n-m": {
+   "n": 112,
+   "F1_median": 315,
+   "F1_iqr": [
+    233,
+    388
+   ],
+   "F2_median": 1222,
+   "F2_iqr": [
+    1139,
+    1326
+   ],
+   "F3_median": 3292,
+   "lf150_400_energy_share_median": 0.692
+  },
+  "n-n": {
+   "n": 124,
+   "F1_median": 392,
+   "F1_iqr": [
+    355,
+    431
+   ],
+   "F2_median": 2143,
+   "F2_iqr": [
+    1981,
+    2365
+   ],
+   "F3_median": 3143,
+   "lf150_400_energy_share_median": 0.576
+  },
+  "n-open": {
+   "n": 140,
+   "F1_median": 518,
+   "F1_iqr": [
+    433,
+    857
+   ],
+   "F2_median": 1322,
+   "F2_iqr": [
+    857,
+    1682
+   ],
+   "F3_median": 3238,
+   "lf150_400_energy_share_median": 0.1
+  },
+  "o": {
+   "n": 383,
+   "F1_median": 520,
+   "F1_iqr": [
+    480,
+    619
+   ],
+   "F2_median": 911,
+   "F2_iqr": [
+    783,
+    1553
+   ],
+   "F3_median": 3179,
+   "lf150_400_energy_share_median": 0.048
+  }
+ },
+ "vowel_ordering_checks": {
+  "F1_a_highest": true,
+  "F1_i_lowest": true,
+  "F2_i_highest": true,
+  "F2_o_lowest": true
+ },
+ "nasal_lf_energy_share_median": {
+  "vowels": 0.11,
+  "nasal": 0.437
+ },
+ "F1_median_by_label_method": {
+  "a|tts_direct": 887,
+  "a|world_shift": 856,
+  "e|tts_direct": 477,
+  "e|world_shift": 487,
+  "i|tts_direct": 292,
+  "i|world_shift": 296,
+  "o|tts_direct": 500,
+  "o|world_shift": 526,
+  "n|tts_direct": 356,
+  "n|world_shift": 362,
+  "n|open_n_world": 605,
+  "a|formant_synth": 761,
+  "e|formant_synth": 464,
+  "i|formant_synth": 331,
+  "o|formant_synth": 530,
+  "n|formant_synth": 427
+ }
+}

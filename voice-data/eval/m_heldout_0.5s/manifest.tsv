@@ -1,0 +1,97 @@
+file	voice	kana	expected_sound	expected_commands	level	noise	held	dur	onset_s	duration_s
+home_user_voice-data_eval_sustained__a__0.5s__f3__0192.wav	f3	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f3__0193.wav	f3	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f3__0194.wav	f3	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f3__0195.wav	f3	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f3__0196.wav	f3	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f3__0197.wav	f3	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f3__0198.wav	f3	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f3__0199.wav	f3	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f3__0200.wav	f3	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f3__0201.wav	f3	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f3__0202.wav	f3	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f3__0203.wav	f3	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f3__0204.wav	f3	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f3__0205.wav	f3	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f3__0206.wav	f3	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f3__0207.wav	f3	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f3__0208.wav	f3	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f3__0209.wav	f3	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f3__0210.wav	f3	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f3__0211.wav	f3	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f7__0212.wav	f7	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f7__0213.wav	f7	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f7__0214.wav	f7	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__f7__0215.wav	f7	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f7__0216.wav	f7	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f7__0217.wav	f7	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f7__0218.wav	f7	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__f7__0219.wav	f7	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f7__0220.wav	f7	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f7__0221.wav	f7	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f7__0222.wav	f7	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__f7__0223.wav	f7	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f7__0224.wav	f7	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f7__0225.wav	f7	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f7__0226.wav	f7	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__f7__0227.wav	f7	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f7__0228.wav	f7	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f7__0229.wav	f7	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f7__0230.wav	f7	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__f7__0231.wav	f7	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m2__0232.wav	m2	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m2__0233.wav	m2	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m2__0234.wav	m2	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m2__0235.wav	m2	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m2__0236.wav	m2	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m2__0237.wav	m2	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m2__0238.wav	m2	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m2__0239.wav	m2	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m2__0240.wav	m2	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m2__0241.wav	m2	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m2__0242.wav	m2	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m2__0243.wav	m2	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m2__0244.wav	m2	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m2__0245.wav	m2	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m2__0246.wav	m2	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m2__0247.wav	m2	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m2__0248.wav	m2	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m2__0249.wav	m2	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m2__0250.wav	m2	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m2__0251.wav	m2	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m9__0252.wav	m9	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m9__0253.wav	m9	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m9__0254.wav	m9	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__a__0.5s__m9__0255.wav	m9	a	a	jump	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m9__0256.wav	m9	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m9__0257.wav	m9	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m9__0258.wav	m9	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__i__0.5s__m9__0259.wav	m9	i	i		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m9__0260.wav	m9	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m9__0261.wav	m9	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m9__0262.wav	m9	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__u__0.5s__m9__0263.wav	m9	u	u		normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m9__0264.wav	m9	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m9__0265.wav	m9	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m9__0266.wav	m9	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__e__0.5s__m9__0267.wav	m9	e	e	stop:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m9__0268.wav	m9	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m9__0269.wav	m9	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m9__0270.wav	m9	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__o__0.5s__m9__0271.wav	m9	o	o	crouch:held	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f3__0272.wav	f3	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f3__0273.wav	f3	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f3__0274.wav	f3	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f3__0275.wav	f3	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f7__0276.wav	f7	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f7__0277.wav	f7	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f7__0278.wav	f7	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__f7__0279.wav	f7	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m2__0280.wav	m2	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m2__0281.wav	m2	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m2__0282.wav	m2	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m2__0283.wav	m2	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m9__0284.wav	m9	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m9__0285.wav	m9	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m9__0286.wav	m9	ya	ya	turn	normal	none	0	0.5s	0.400	4.200
+home_user_voice-data_eval_sustained__ya__0.5s__m9__0287.wav	m9	ya	ya	turn	normal	none	0	0.5s	0.400	4.200

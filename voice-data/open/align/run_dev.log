@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 4775.38it/s]
+1600/6261 skipped=0 26s
+1800/6261 skipped=0 152s
+2000/6261 skipped=0 291s
+2200/6261 skipped=0 342s
+2400/6261 skipped=0 398s
+2600/6261 skipped=0 455s
+2800/6261 skipped=0 502s
+3000/6261 skipped=0 549s
+3200/6261 skipped=0 607s
+3400/6261 skipped=0 663s
+3600/6261 skipped=0 716s
+3800/6261 skipped=0 778s
+4000/6261 skipped=0 843s
+4200/6261 skipped=0 910s
+4400/6261 skipped=0 974s
+4600/6261 skipped=0 1038s
+4800/6261 skipped=0 1099s
+5000/6261 skipped=0 1159s
+5200/6261 skipped=0 1218s
+5400/6261 skipped=0 1280s
+5600/6261 skipped=0 1331s
+5800/6261 skipped=0 1383s
+6000/6261 skipped=0 1434s
+6200/6261 skipped=0 1479s
+done /home/user/voice-data/open/align/dev.jsonl skipped 0

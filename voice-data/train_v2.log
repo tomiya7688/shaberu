@@ -1,0 +1,18 @@
+train frames 2565312 per class [1986108, 146660, 80008, 54396, 70980, 121084, 75632, 30444]
+epoch 1/6 loss 1.5853 | dev frame acc 0.7004
+epoch 2/6 loss 1.4359 | dev frame acc 0.7209
+epoch 3/6 loss 1.4076 | dev frame acc 0.7158
+epoch 4/6 loss 1.3870 | dev frame acc 0.7177
+epoch 5/6 loss 1.3700 | dev frame acc 0.7270
+epoch 6/6 loss 1.3588 | dev frame acc 0.7254
+confusion on dev (rows = true, cols = predicted)
+         reject       a       i       u       e       o       n     shi
+ reject  328875   17860   10324   10939   11079   16686   18374    6606   recall 0.782
+      a    4058   23421     277     940    1485    4716    1388     243   recall 0.641
+      i    1952     442   10142     622    2828     430    1742    1308   recall 0.521
+      u    2898     707     819    3993     939    1123    1065     713   recall 0.326
+      e    2020     614    2235     985    8507     461     676     382   recall 0.536
+      o    4496    4102     564    1484    1073   15440    2390     497   recall 0.514
+      n    2636    1233    1159     718     621    1523   10544      18   recall 0.571
+    shi     777      96     284     183     194      95      26    6201   recall 0.789
+wrote model_v2.json 514088 bytes

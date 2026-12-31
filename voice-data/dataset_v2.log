@@ -1,0 +1,13 @@
+dev: 0/1500
+dev: 500/1500
+dev: 1000/1500
+wrote dataset_v2/dev.npz frames 800850 labelled per class {'reject': 420743, 'a': 36528, 'i': 19466, 'u': 12257, 'e': 15880, 'o': 30046, 'n': 18452, 'shi': 7856}
+train: 0/4000
+train: 500/4000
+train: 1000/4000
+train: 1500/4000
+train: 2000/4000
+train: 2500/4000
+train: 3000/4000
+train: 3500/4000
+wrote dataset_v2/train.npz frames 3628636 labelled per class {'reject': 1986108, 'a': 146660, 'i': 80008, 'u': 54396, 'e': 70980, 'o': 121084, 'n': 75632, 'shi': 30444}

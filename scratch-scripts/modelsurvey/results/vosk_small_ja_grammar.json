@@ -1,0 +1,10780 @@
+[
+ {
+  "file": "ojt_m__a__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.08,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__a__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0789,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__a__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0807,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__a__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0796,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__n__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0819,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__n__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0784,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__n__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0817,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__n__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__o__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0763,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__o__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "お",
+  "pred": "o",
+  "lat": null,
+  "cpu": 0.0802,
+  "decided_from": "お",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__o__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.7,
+  "cpu": 0.0757,
+  "decided_from": "お",
+  "partials": [
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__o__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0805,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__ya__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0721,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__ya__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0757,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__ya__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.0761,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__ya__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.0774,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__e__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0799,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__e__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.08,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__e__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0809,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__e__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0802,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__i__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.082,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__i__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.079,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__i__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0852,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__i__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0837,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__u__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.087,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__u__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0814,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__u__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0784,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__u__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0784,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__shi__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0756,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__shi__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0767,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__shi__normal__clean__long.wav",
+  "voice": "ojt_m",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0751,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__shi__quiet__room__long.wav",
+  "voice": "ojt_m",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0754,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__o_held__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.074,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ],
+   [
+    1.7,
+    "お"
+   ],
+   [
+    1.8,
+    "お"
+   ],
+   [
+    1.9,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_m__o_held__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0798,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__e_held__normal__clean__native.wav",
+  "voice": "ojt_m",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0792,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_m__e_held__quiet__room__native.wav",
+  "voice": "ojt_m",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0758,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__a__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0774,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__a__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.081,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__a__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__a__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0785,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__n__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.081,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__n__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0781,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__n__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0775,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__n__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0786,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__o__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0771,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__o__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__o__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.075,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__o__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0811,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__ya__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0733,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__ya__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0762,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__ya__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.0733,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__ya__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.9,
+  "cpu": 0.0759,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__e__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__e__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0777,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__e__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0792,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__e__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0792,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__i__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0801,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__i__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0775,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__i__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0782,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__i__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0814,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__u__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0781,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__u__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0767,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__u__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0787,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__u__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.078,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__shi__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0752,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__shi__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0763,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__shi__normal__clean__long.wav",
+  "voice": "ojt_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.075,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__shi__quiet__room__long.wav",
+  "voice": "ojt_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0767,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__o_held__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0763,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ],
+   [
+    1.7,
+    "お"
+   ],
+   [
+    1.8,
+    "お"
+   ],
+   [
+    1.9,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_hi__o_held__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0796,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__e_held__normal__clean__native.wav",
+  "voice": "ojt_hi",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0797,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_hi__e_held__quiet__room__native.wav",
+  "voice": "ojt_hi",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0764,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__a__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0794,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__a__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0785,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__a__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0793,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__a__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.075,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__n__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0792,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__n__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0749,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__n__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0723,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__n__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0746,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__o__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0711,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__o__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0803,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__o__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0768,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__o__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0812,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__ya__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0733,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__ya__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.073,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__ya__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.0722,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__ya__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.0752,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__e__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0805,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__e__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0804,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__e__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__e__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0784,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__i__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0813,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__i__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0803,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__i__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0801,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__i__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0777,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__u__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0807,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__u__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0787,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__u__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0808,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__u__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0823,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__shi__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.076,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__shi__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0755,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__shi__normal__clean__long.wav",
+  "voice": "ojt_lo",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.074,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__shi__quiet__room__long.wav",
+  "voice": "ojt_lo",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0733,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__o_held__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0745,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ],
+   [
+    1.7,
+    "お"
+   ],
+   [
+    1.8,
+    "お"
+   ],
+   [
+    1.9,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_lo__o_held__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0797,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__e_held__normal__clean__native.wav",
+  "voice": "ojt_lo",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.078,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_lo__e_held__quiet__room__native.wav",
+  "voice": "ojt_lo",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0744,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__a__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "",
+  "pred": "a",
+  "lat": 0.4,
+  "cpu": 0.0769,
+  "decided_from": "あ",
+  "partials": [
+   [
+    0.9,
+    "あ"
+   ],
+   [
+    1.0,
+    "あ"
+   ],
+   [
+    1.1,
+    "あ"
+   ],
+   [
+    1.2,
+    "あ"
+   ],
+   [
+    1.3,
+    "あ"
+   ],
+   [
+    1.4,
+    "あ"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__a__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0783,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__a__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0799,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__a__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "あ",
+  "pred": "a",
+  "lat": 0.4,
+  "cpu": 0.0798,
+  "decided_from": "あ",
+  "partials": [
+   [
+    0.9,
+    "あ"
+   ],
+   [
+    1.0,
+    "あ"
+   ],
+   [
+    1.1,
+    "あ"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__n__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0802,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__n__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0816,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__n__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__n__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0814,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__o__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0747,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__o__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__o__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0736,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__o__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0762,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__ya__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0739,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__ya__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0758,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__ya__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.9,
+  "cpu": 0.0754,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__ya__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.9,
+  "cpu": 0.0771,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__e__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0796,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__e__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0808,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__e__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0795,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__e__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.078,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__i__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0797,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__i__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0786,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__i__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0781,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__i__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0792,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__u__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0819,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__u__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0795,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__u__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0781,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__u__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0782,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__shi__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0759,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__shi__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.078,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__shi__normal__clean__long.wav",
+  "voice": "ojt_slow",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0751,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__shi__quiet__room__long.wav",
+  "voice": "ojt_slow",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0762,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__o_held__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.7,
+  "cpu": 0.0756,
+  "decided_from": "お",
+  "partials": [
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ],
+   [
+    1.7,
+    "お"
+   ],
+   [
+    1.8,
+    "お"
+   ],
+   [
+    1.9,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_slow__o_held__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0786,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__e_held__normal__clean__native.wav",
+  "voice": "ojt_slow",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0794,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_slow__e_held__quiet__room__native.wav",
+  "voice": "ojt_slow",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0785,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__a__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "",
+  "pred": "a",
+  "lat": 0.4,
+  "cpu": 0.0763,
+  "decided_from": "あ",
+  "partials": [
+   [
+    0.9,
+    "あ"
+   ],
+   [
+    1.0,
+    "あ"
+   ],
+   [
+    1.1,
+    "あ"
+   ],
+   [
+    1.2,
+    "あ"
+   ],
+   [
+    1.3,
+    "あ"
+   ],
+   [
+    1.4,
+    "あ"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__a__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0794,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__a__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0792,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__a__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.079,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__n__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0798,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__n__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0767,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__n__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0772,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__n__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "n",
+  "lat": 0.4,
+  "cpu": 0.0778,
+  "decided_from": "ん",
+  "partials": [
+   [
+    0.9,
+    "ん"
+   ],
+   [
+    1.0,
+    "ん"
+   ],
+   [
+    1.1,
+    "ん"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__o__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0755,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__o__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.079,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__o__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0746,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__o__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0751,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__ya__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0743,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__ya__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0751,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__ya__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.0758,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__ya__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.7,
+  "cpu": 0.075,
+  "decided_from": "や",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__e__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__e__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__e__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0782,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__e__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.079,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__i__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "i",
+  "lat": 0.4,
+  "cpu": 0.0748,
+  "decided_from": "い",
+  "partials": [
+   [
+    0.9,
+    "い"
+   ],
+   [
+    1.0,
+    "い"
+   ],
+   [
+    1.1,
+    "い"
+   ],
+   [
+    1.2,
+    "い"
+   ],
+   [
+    1.3,
+    "い"
+   ],
+   [
+    1.4,
+    "い"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__i__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0789,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__i__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__i__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0738,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__u__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0754,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__u__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0735,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__u__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0774,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__u__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0777,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__shi__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0745,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__shi__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0742,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__shi__normal__clean__long.wav",
+  "voice": "ojt_fast",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0733,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__shi__quiet__room__long.wav",
+  "voice": "ojt_fast",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0725,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__o_held__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.4,
+  "cpu": 0.0697,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "ojt_fast__o_held__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0766,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__e_held__normal__clean__native.wav",
+  "voice": "ojt_fast",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0768,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "ojt_fast__e_held__quiet__room__native.wav",
+  "voice": "ojt_fast",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0752,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak__a__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0761,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk] [unk]"
+   ],
+   [
+    1.3,
+    "[unk] [unk]"
+   ],
+   [
+    1.4,
+    "[unk] [unk]"
+   ],
+   [
+    1.5,
+    "[unk] [unk]"
+   ],
+   [
+    1.6,
+    "[unk] [unk]"
+   ],
+   [
+    1.7,
+    "[unk] [unk]"
+   ],
+   [
+    1.8,
+    "[unk] [unk]"
+   ],
+   [
+    1.9,
+    "[unk] [unk]"
+   ],
+   [
+    2.0,
+    "[unk] [unk]"
+   ],
+   [
+    2.1,
+    "[unk] [unk]"
+   ],
+   [
+    2.2,
+    "[unk] [unk]"
+   ],
+   [
+    2.3,
+    "[unk] [unk]"
+   ],
+   [
+    2.4,
+    "[unk] [unk]"
+   ],
+   [
+    2.5,
+    "[unk] [unk]"
+   ],
+   [
+    2.6,
+    "[unk] [unk]"
+   ],
+   [
+    2.7,
+    "[unk] [unk]"
+   ],
+   [
+    2.8,
+    "[unk] [unk]"
+   ],
+   [
+    2.9,
+    "[unk] [unk]"
+   ],
+   [
+    3.0,
+    "[unk] [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__a__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "a",
+  "lat": 0.7,
+  "cpu": 0.0719,
+  "decided_from": "あ",
+  "partials": [
+   [
+    1.2,
+    "あ"
+   ],
+   [
+    1.3,
+    "あ"
+   ],
+   [
+    1.4,
+    "あ"
+   ],
+   [
+    1.5,
+    "あ"
+   ],
+   [
+    1.6,
+    "あ"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__a__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.081,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__a__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__n__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0761,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak__n__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0772,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "espeak__n__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0776,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__n__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0784,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak__o__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__o__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.7,
+  "cpu": 0.0753,
+  "decided_from": "お",
+  "partials": [
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__o__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0795,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__o__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0783,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak__ya__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0734,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__ya__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0744,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__ya__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "や [unk]",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ],
+   [
+    2.0,
+    "や"
+   ],
+   [
+    2.1,
+    "や [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__ya__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0782,
+  "decided_from": "え あ",
+  "partials": [
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ],
+   [
+    1.7,
+    "や"
+   ],
+   [
+    1.8,
+    "や"
+   ],
+   [
+    1.9,
+    "や"
+   ],
+   [
+    2.0,
+    "や"
+   ],
+   [
+    2.1,
+    "え あ"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__e__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "e",
+  "lat": 0.7,
+  "cpu": 0.0744,
+  "decided_from": "え",
+  "partials": [
+   [
+    1.2,
+    "え"
+   ],
+   [
+    1.3,
+    "え"
+   ],
+   [
+    1.4,
+    "え"
+   ],
+   [
+    1.5,
+    "え"
+   ],
+   [
+    1.6,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__e__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "e",
+  "lat": 0.7,
+  "cpu": 0.0846,
+  "decided_from": "え",
+  "partials": [
+   [
+    1.2,
+    "え"
+   ],
+   [
+    1.3,
+    "え"
+   ],
+   [
+    1.4,
+    "え"
+   ],
+   [
+    1.5,
+    "え"
+   ],
+   [
+    1.6,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__e__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0842,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak__e__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "e",
+  "lat": 0.9,
+  "cpu": 0.0777,
+  "decided_from": "え",
+  "partials": [
+   [
+    1.4,
+    "え"
+   ],
+   [
+    1.5,
+    "え"
+   ],
+   [
+    1.6,
+    "え"
+   ],
+   [
+    1.7,
+    "え"
+   ],
+   [
+    1.8,
+    "え"
+   ],
+   [
+    1.9,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__i__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.079,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__i__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0769,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__i__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__i__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0837,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__u__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "o",
+  "lat": null,
+  "cpu": 0.0774,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__u__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "o",
+  "lat": null,
+  "cpu": 0.0765,
+  "decided_from": "お",
+  "partials": [
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__u__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0822,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__u__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak__shi__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0782,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__shi__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0776,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__shi__normal__clean__long.wav",
+  "voice": "espeak",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0783,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.6,
+    "[unk] [unk]"
+   ],
+   [
+    1.7,
+    "[unk] [unk]"
+   ],
+   [
+    1.8,
+    "[unk] [unk]"
+   ],
+   [
+    1.9,
+    "[unk] [unk]"
+   ],
+   [
+    2.0,
+    "[unk] [unk]"
+   ],
+   [
+    2.1,
+    "[unk] [unk]"
+   ],
+   [
+    2.2,
+    "[unk] [unk]"
+   ],
+   [
+    2.3,
+    "[unk] [unk]"
+   ],
+   [
+    2.4,
+    "[unk] [unk]"
+   ],
+   [
+    2.5,
+    "[unk] [unk]"
+   ],
+   [
+    2.6,
+    "[unk] [unk]"
+   ],
+   [
+    2.7,
+    "[unk] [unk]"
+   ],
+   [
+    2.8,
+    "[unk] [unk]"
+   ],
+   [
+    2.9,
+    "[unk] [unk]"
+   ],
+   [
+    3.0,
+    "[unk] [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__shi__quiet__room__long.wav",
+  "voice": "espeak",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0773,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ],
+   [
+    2.0,
+    "し"
+   ],
+   [
+    2.1,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__o_held__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "[unk] [unk] [unk] [unk] [unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0945,
+  "decided_from": "[unk] [unk] [unk] [unk] [unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk] [unk]"
+   ],
+   [
+    2.5,
+    "[unk] [unk]"
+   ],
+   [
+    2.6,
+    "[unk] [unk]"
+   ],
+   [
+    2.7,
+    "[unk] [unk]"
+   ],
+   [
+    2.8,
+    "[unk] [unk]"
+   ],
+   [
+    2.9,
+    "[unk] [unk]"
+   ],
+   [
+    3.0,
+    "[unk] [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__o_held__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "[unk] [unk] [unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0815,
+  "decided_from": "[unk] [unk] [unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お [unk]"
+   ],
+   [
+    1.3,
+    "お [unk]"
+   ],
+   [
+    1.4,
+    "お [unk]"
+   ],
+   [
+    1.5,
+    "お [unk]"
+   ],
+   [
+    1.6,
+    "お [unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__e_held__normal__clean__native.wav",
+  "voice": "espeak",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "[unk] [unk] [unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0788,
+  "decided_from": "[unk] [unk] [unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "え"
+   ],
+   [
+    1.0,
+    "え"
+   ],
+   [
+    1.1,
+    "え"
+   ],
+   [
+    1.2,
+    "え [unk]"
+   ],
+   [
+    1.3,
+    "え [unk]"
+   ],
+   [
+    1.4,
+    "え [unk]"
+   ],
+   [
+    1.5,
+    "え [unk]"
+   ],
+   [
+    1.6,
+    "え [unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak__e_held__quiet__room__native.wav",
+  "voice": "espeak",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "[unk] [unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0782,
+  "decided_from": "[unk] [unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "え"
+   ],
+   [
+    1.0,
+    "え"
+   ],
+   [
+    1.1,
+    "え"
+   ],
+   [
+    1.2,
+    "え [unk]"
+   ],
+   [
+    1.3,
+    "え [unk]"
+   ],
+   [
+    1.4,
+    "え [unk]"
+   ],
+   [
+    1.5,
+    "え [unk]"
+   ],
+   [
+    1.6,
+    "え [unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__a__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0738,
+  "decided_from": "あ [unk]",
+  "partials": [
+   [
+    0.9,
+    "あ"
+   ],
+   [
+    1.0,
+    "あ"
+   ],
+   [
+    1.1,
+    "あ"
+   ],
+   [
+    1.2,
+    "あ"
+   ],
+   [
+    1.3,
+    "あ"
+   ],
+   [
+    1.4,
+    "あ"
+   ],
+   [
+    1.5,
+    "あ"
+   ],
+   [
+    1.6,
+    "あ [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__a__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0791,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__a__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "a",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0796,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__a__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "a",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "a",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0764,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__n__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0746,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__n__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.078,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__n__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "n",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0803,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__n__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "n",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "n",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0805,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__o__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0814,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__o__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "o",
+  "lat": 0.7,
+  "cpu": 0.0738,
+  "decided_from": "お",
+  "partials": [
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__o__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0759,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__o__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "o",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.076,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__ya__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0723,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__ya__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "ya",
+  "lat": 0.4,
+  "cpu": 0.0762,
+  "decided_from": "や",
+  "partials": [
+   [
+    0.9,
+    "や"
+   ],
+   [
+    1.0,
+    "や"
+   ],
+   [
+    1.1,
+    "や"
+   ],
+   [
+    1.2,
+    "や"
+   ],
+   [
+    1.3,
+    "や"
+   ],
+   [
+    1.4,
+    "や"
+   ],
+   [
+    1.5,
+    "や"
+   ],
+   [
+    1.6,
+    "や"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__ya__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "ya",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0803,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.9,
+    "[unk] [unk]"
+   ],
+   [
+    2.0,
+    "[unk] [unk]"
+   ],
+   [
+    2.1,
+    "[unk] [unk]"
+   ],
+   [
+    2.2,
+    "[unk] [unk]"
+   ],
+   [
+    2.3,
+    "[unk] [unk]"
+   ],
+   [
+    2.4,
+    "[unk] [unk]"
+   ],
+   [
+    2.5,
+    "[unk] [unk]"
+   ],
+   [
+    2.6,
+    "[unk] [unk]"
+   ],
+   [
+    2.7,
+    "[unk] [unk]"
+   ],
+   [
+    2.8,
+    "[unk] [unk]"
+   ],
+   [
+    2.9,
+    "[unk] [unk]"
+   ],
+   [
+    3.0,
+    "[unk] [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__ya__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "ya",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "ya",
+  "text": "",
+  "pred": "e",
+  "lat": null,
+  "cpu": 0.0804,
+  "decided_from": "え",
+  "partials": [
+   [
+    0.9,
+    "え"
+   ],
+   [
+    1.0,
+    "え"
+   ],
+   [
+    1.1,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__e__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "",
+  "pred": "e",
+  "lat": 0.7,
+  "cpu": 0.0738,
+  "decided_from": "え",
+  "partials": [
+   [
+    1.2,
+    "え"
+   ],
+   [
+    1.3,
+    "え"
+   ],
+   [
+    1.4,
+    "え"
+   ],
+   [
+    1.5,
+    "え"
+   ],
+   [
+    1.6,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__e__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "e",
+  "lat": 0.7,
+  "cpu": 0.0748,
+  "decided_from": "え",
+  "partials": [
+   [
+    1.2,
+    "え"
+   ],
+   [
+    1.3,
+    "え"
+   ],
+   [
+    1.4,
+    "え"
+   ],
+   [
+    1.5,
+    "え"
+   ],
+   [
+    1.6,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__e__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0785,
+  "decided_from": "[unk]",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__e__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "e",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "",
+  "pred": "e",
+  "lat": 0.7,
+  "cpu": 0.0763,
+  "decided_from": "え",
+  "partials": [
+   [
+    1.2,
+    "え"
+   ],
+   [
+    1.3,
+    "え"
+   ],
+   [
+    1.4,
+    "え"
+   ],
+   [
+    1.5,
+    "え"
+   ],
+   [
+    1.6,
+    "え"
+   ],
+   [
+    1.7,
+    "え"
+   ],
+   [
+    1.8,
+    "え"
+   ],
+   [
+    1.9,
+    "え"
+   ],
+   [
+    2.0,
+    "え"
+   ],
+   [
+    2.1,
+    "え"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__i__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0816,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__i__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0778,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__i__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "i",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0807,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    0.9,
+    "[unk]"
+   ],
+   [
+    1.0,
+    "[unk]"
+   ],
+   [
+    1.1,
+    "[unk]"
+   ],
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__i__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "i",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "i",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0789,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__u__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "",
+  "pred": "o",
+  "lat": null,
+  "cpu": 0.073,
+  "decided_from": "お",
+  "partials": [
+   [
+    0.9,
+    "お"
+   ],
+   [
+    1.0,
+    "お"
+   ],
+   [
+    1.1,
+    "お"
+   ],
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "お"
+   ],
+   [
+    1.5,
+    "お"
+   ],
+   [
+    1.6,
+    "お"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__u__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0763,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__u__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "u",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0777,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__u__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "u",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "u",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0779,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "espeak_hi__shi__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0734,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__shi__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 0.4,
+  "cpu": 0.0746,
+  "decided_from": "し",
+  "partials": [
+   [
+    0.9,
+    "し"
+   ],
+   [
+    1.0,
+    "し"
+   ],
+   [
+    1.1,
+    "し"
+   ],
+   [
+    1.2,
+    "し"
+   ],
+   [
+    1.3,
+    "し"
+   ],
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    1.9,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__shi__normal__clean__long.wav",
+  "voice": "espeak_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "shi",
+  "text": "[unk]",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0836,
+  "decided_from": "[unk]",
+  "partials": [
+   [
+    1.4,
+    "し"
+   ],
+   [
+    1.5,
+    "し"
+   ],
+   [
+    1.6,
+    "し"
+   ],
+   [
+    1.7,
+    "し"
+   ],
+   [
+    1.8,
+    "し"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__shi__quiet__room__long.wav",
+  "voice": "espeak_hi",
+  "kana": "shi",
+  "held": "0",
+  "dur": "long",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "shi",
+  "text": "",
+  "pred": "shi",
+  "lat": 1.4,
+  "cpu": 0.078,
+  "decided_from": "し",
+  "partials": [
+   [
+    1.9,
+    "し"
+   ],
+   [
+    2.0,
+    "し"
+   ],
+   [
+    2.1,
+    "し"
+   ],
+   [
+    2.2,
+    "し"
+   ],
+   [
+    2.3,
+    "し"
+   ],
+   [
+    2.4,
+    "し"
+   ],
+   [
+    2.5,
+    "し"
+   ],
+   [
+    2.6,
+    "し"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__o_held__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "o",
+  "text": "[unk] [unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0835,
+  "decided_from": "[unk] [unk] [unk]",
+  "partials": [
+   [
+    1.2,
+    "[unk]"
+   ],
+   [
+    1.3,
+    "[unk]"
+   ],
+   [
+    1.4,
+    "[unk] [unk]"
+   ],
+   [
+    1.5,
+    "[unk] [unk]"
+   ],
+   [
+    1.6,
+    "[unk] [unk]"
+   ],
+   [
+    1.7,
+    "[unk] [unk]"
+   ],
+   [
+    1.8,
+    "[unk] [unk]"
+   ],
+   [
+    1.9,
+    "[unk] [unk]"
+   ],
+   [
+    2.0,
+    "[unk] [unk]"
+   ],
+   [
+    2.1,
+    "[unk] [unk]"
+   ],
+   [
+    2.2,
+    "[unk] [unk]"
+   ],
+   [
+    2.3,
+    "[unk] [unk]"
+   ],
+   [
+    2.4,
+    "[unk] [unk]"
+   ],
+   [
+    2.5,
+    "[unk] [unk]"
+   ],
+   [
+    2.6,
+    "[unk] [unk]"
+   ],
+   [
+    2.7,
+    "[unk] [unk]"
+   ],
+   [
+    2.8,
+    "[unk] [unk]"
+   ],
+   [
+    2.9,
+    "[unk] [unk]"
+   ],
+   [
+    3.0,
+    "[unk] [unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__o_held__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "o_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "o",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0839,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.2,
+    "お"
+   ],
+   [
+    1.3,
+    "お"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__e_held__normal__clean__native.wav",
+  "voice": "espeak_hi",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "normal",
+  "noise": "clean",
+  "expected": "e",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0856,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "espeak_hi__e_held__quiet__room__native.wav",
+  "voice": "espeak_hi",
+  "kana": "e_held",
+  "held": "1",
+  "dur": "native",
+  "level": "quiet",
+  "noise": "room",
+  "expected": "e",
+  "text": "[unk] [unk]",
+  "pred": "?",
+  "lat": null,
+  "cpu": 0.0891,
+  "decided_from": "[unk] [unk]",
+  "partials": [
+   [
+    1.2,
+    "え"
+   ],
+   [
+    1.3,
+    "え"
+   ],
+   [
+    1.4,
+    "[unk]"
+   ],
+   [
+    1.5,
+    "[unk]"
+   ],
+   [
+    1.6,
+    "[unk]"
+   ],
+   [
+    1.7,
+    "[unk]"
+   ],
+   [
+    1.8,
+    "[unk]"
+   ],
+   [
+    1.9,
+    "[unk]"
+   ],
+   [
+    2.0,
+    "[unk]"
+   ],
+   [
+    2.1,
+    "[unk]"
+   ],
+   [
+    2.2,
+    "[unk]"
+   ],
+   [
+    2.3,
+    "[unk]"
+   ],
+   [
+    2.4,
+    "[unk]"
+   ],
+   [
+    2.5,
+    "[unk]"
+   ],
+   [
+    2.6,
+    "[unk]"
+   ],
+   [
+    2.7,
+    "[unk]"
+   ],
+   [
+    2.8,
+    "[unk]"
+   ],
+   [
+    2.9,
+    "[unk]"
+   ],
+   [
+    3.0,
+    "[unk]"
+   ]
+  ]
+ },
+ {
+  "file": "none__silence__none__silence__none.wav",
+  "voice": "none",
+  "kana": "silence",
+  "held": "0",
+  "dur": "none",
+  "level": "none",
+  "noise": "silence",
+  "expected": "",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0812,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "none__room__none__room__none.wav",
+  "voice": "none",
+  "kana": "room",
+  "held": "0",
+  "dur": "none",
+  "level": "none",
+  "noise": "room",
+  "expected": "",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0796,
+  "decided_from": "",
+  "partials": []
+ },
+ {
+  "file": "none__hiss__none__hiss__none.wav",
+  "voice": "none",
+  "kana": "hiss",
+  "held": "0",
+  "dur": "none",
+  "level": "none",
+  "noise": "hiss",
+  "expected": "",
+  "text": "",
+  "pred": "",
+  "lat": null,
+  "cpu": 0.0794,
+  "decided_from": "",
+  "partials": []
+ }
+]

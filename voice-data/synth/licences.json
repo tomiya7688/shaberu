@@ -1,0 +1,113 @@
+{
+ "ESPEAK-NG-GPL3": {
+  "description": "espeak-ng 1.5x (GPL-3.0-or-later) with its bundled Japanese voice data (ja) and voice variants (+f1..+f5, +m1..+m7, +croak, +whisper, +whisperf, +klatt*). Source: Debian package espeak-ng-data.",
+  "clips": 1763,
+  "clips_train": 1438,
+  "clips_test": 325,
+  "methods": {
+   "tts_direct": 196,
+   "world_shift": 1472,
+   "open_n_world": 95
+  },
+  "engines": {
+   "espeak-ng": 1763
+  }
+ },
+ "MBROLA-JP-RESTRICTED": {
+  "description": "MBROLA Japanese diphone voices mb-jp1, mb-jp2, mb-jp3 (Debian mbrola-jp1/2/3). Copyright notice: use only with the MBROLA program, no sale or incorporation into a sold product without owner permission; otherwise freely distributable. Treat as non-commercial research use. Owners named in /usr/share/doc/mbrola-jp*/copyright.",
+  "clips": 264,
+  "clips_train": 128,
+  "clips_test": 136,
+  "methods": {
+   "tts_direct": 28,
+   "world_shift": 216,
+   "open_n_world": 20
+  },
+  "engines": {
+   "mbrola": 264
+  }
+ },
+ "NUMPY-SCIPY-BSD/OWN-CODE": {
+  "description": "Tool licence for numpy/scipy synthesis code paths (BSD-style); the synthesis code is ours.",
+  "clips": 2800,
+  "clips_train": 2355,
+  "clips_test": 445,
+  "methods": {
+   "formant_synth": 2800
+  },
+  "engines": {
+   "synthetic": 2800
+  }
+ },
+ "PIPER-HIFI-CAPTAIN-CC-BY-NC-SA-4.0": {
+  "description": "Piper voice rhasspy/piper-voices ja_JP hi_fi_captain medium (2 speakers). Model card: dataset NICT hi-fi-captain, licence CC BY-NC-SA 4.0. Non-commercial, share-alike; clips derived from it are NC-SA.",
+  "clips": 320,
+  "clips_train": 158,
+  "clips_test": 162,
+  "methods": {
+   "tts_direct": 30,
+   "world_shift": 240,
+   "open_n_world": 50
+  },
+  "engines": {
+   "piper": 320
+  }
+ },
+ "PIPER-KOKORO-CC0": {
+  "description": "Piper voice rhasspy/piper-voices ja_JP kokoro medium (1 speaker). Model card: dataset Kokoro-Speech-Dataset, readings from LibriVox (public domain), licence CC0.",
+  "clips": 162,
+  "clips_train": 162,
+  "clips_test": 0,
+  "methods": {
+   "tts_direct": 15,
+   "world_shift": 120,
+   "open_n_world": 27
+  },
+  "engines": {
+   "piper": 162
+  }
+ },
+ "PYOPENJTALK-HTS-UNVERIFIED": {
+  "description": "pyopenjtalk 0.4.1 (MIT) wrapper; bundled HTS Japanese voice (mei-type) licence NOT verified in this session. Treat as unclear; do not redistribute these clips.",
+  "clips": 160,
+  "clips_train": 160,
+  "clips_test": 0,
+  "methods": {
+   "tts_direct": 12,
+   "world_shift": 120,
+   "open_n_world": 28
+  },
+  "engines": {
+   "pyopenjtalk": 160
+  }
+ },
+ "SYNTH-OWN-CODE": {
+  "description": "Formant / glottal source-filter synthesis written for this dataset (numpy/scipy). No third-party audio. Formant ranges are approximate published Japanese vowel values (facts, not copyrightable), not copied audio.",
+  "clips": 2800,
+  "clips_train": 2355,
+  "clips_test": 445,
+  "methods": {
+   "formant_synth": 2800
+  },
+  "engines": {
+   "synthetic": 2800
+  }
+ },
+ "WORLD-PYWORLD-UNVERIFIED": {
+  "description": "Tool licence for WORLD vocoder analysis/synthesis via pyworld 0.3.5. WORLD upstream is a modified BSD-style licence; pyworld package metadata has an empty License field. Tool only; it does not add audio content. Listed for completeness on every WORLD-derived clip.",
+  "clips": 2669,
+  "clips_train": 2046,
+  "clips_test": 623,
+  "methods": {
+   "tts_direct": 281,
+   "world_shift": 2168,
+   "open_n_world": 220
+  },
+  "engines": {
+   "espeak-ng": 1763,
+   "mbrola": 264,
+   "piper": 482,
+   "pyopenjtalk": 160
+  }
+ }
+}

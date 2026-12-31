@@ -1,0 +1,56 @@
+{
+ "segments": 133378,
+ "speakers_total": 3228,
+ "speakers_by_split": {
+  "train": 588,
+  "dev": 696,
+  "test": 1944
+ },
+ "heldout_speaker_share": 0.602,
+ "clips": {
+  "a|dev|Common Voice Japanese": 11891,
+  "a|test|Common Voice Japanese": 11328,
+  "a|test|VocalSet long_tones": 16,
+  "a|train|Common Voice Japanese": 9193,
+  "a|train|VocalSet long_tones": 64,
+  "e|dev|Common Voice Japanese": 9784,
+  "e|test|Common Voice Japanese": 9080,
+  "e|test|VocalSet long_tones": 16,
+  "e|train|Common Voice Japanese": 7559,
+  "e|train|VocalSet long_tones": 64,
+  "i|dev|Common Voice Japanese": 10674,
+  "i|test|Common Voice Japanese": 9841,
+  "i|test|VocalSet long_tones": 16,
+  "i|train|Common Voice Japanese": 8197,
+  "i|train|VocalSet long_tones": 63,
+  "n|dev|Common Voice Japanese": 5778,
+  "n|test|Common Voice Japanese": 5543,
+  "n|train|Common Voice Japanese": 4522,
+  "o|dev|Common Voice Japanese": 10916,
+  "o|test|Common Voice Japanese": 10357,
+  "o|test|VocalSet long_tones": 16,
+  "o|train|Common Voice Japanese": 8396,
+  "o|train|VocalSet long_tones": 64
+ },
+ "speakers_by_label_source": {
+  "a|Common Voice Japanese": 3157,
+  "a|VocalSet long_tones": 20,
+  "e|Common Voice Japanese": 3067,
+  "e|VocalSet long_tones": 20,
+  "i|Common Voice Japanese": 3084,
+  "i|VocalSet long_tones": 20,
+  "n|Common Voice Japanese": 2821,
+  "o|Common Voice Japanese": 3092,
+  "o|VocalSet long_tones": 20
+ },
+ "sources": {
+  "Common Voice Japanese": {
+   "licence": "CC0-1.0",
+   "domain": "speech"
+  },
+  "VocalSet long_tones": {
+   "licence": "CC-BY-4.0",
+   "domain": "singing (sustained, steady tone)"
+  }
+ }
+}

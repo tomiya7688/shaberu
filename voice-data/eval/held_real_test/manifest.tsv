@@ -1,0 +1,301 @@
+file	voice	kana	expected_sound	expected_commands	level	noise	held	dur	onset_s	duration_s
+a__held__0add1d89__0000.wav	dd1d8940	a	a	jump	normal	room-pink	1	held-0.28s	0.400	4.200
+a__held__3144f8ad__0001.wav	44f8ad00	a	a	jump	normal	room-pink	1	held-0.47s	0.400	4.200
+a__held__e5eb4543__0002.wav	eb4543c6	a	a	jump	normal	room-pink	1	held-0.22s	0.400	4.200
+a__held__505752f1__0003.wav	5752f1ed	a	a	jump	normal	room-pink	1	held-0.40s	0.400	4.200
+a__held__d256c679__0004.wav	56c67956	a	a	jump	normal	room-pink	1	held-0.21s	0.400	4.200
+a__held__1ad7a9c5__0005.wav	d7a9c537	a	a	jump	normal	room-pink	1	held-0.45s	0.400	4.200
+a__held__9ddf27f6__0006.wav	df27f6f3	a	a	jump	normal	room-pink	1	held-0.39s	0.400	4.200
+a__held__2c92ea4b__0007.wav	92ea4b7f	a	a	jump	normal	room-pink	1	held-0.26s	0.400	4.200
+a__held__7897a90a__0008.wav	97a90a33	a	a	jump	normal	room-pink	1	held-0.22s	0.400	4.200
+a__held__f1d67f6e__0009.wav	d67f6e34	a	a	jump	normal	room-pink	1	held-0.24s	0.400	4.200
+a__held__7563c16d__0010.wav	63c16d0a	a	a	jump	normal	room-pink	1	held-0.23s	0.400	4.200
+a__held__e0e63717__0011.wav	e637176c	a	a	jump	normal	room-pink	1	held-0.34s	0.400	4.200
+a__held__16521c07__0012.wav	521c077a	a	a	jump	normal	room-pink	1	held-0.21s	0.400	4.200
+a__held__182c2f47__0013.wav	2c2f478c	a	a	jump	normal	room-pink	1	held-0.23s	0.400	4.200
+a__held__5521b664__0014.wav	21b664b6	a	a	jump	normal	room-pink	1	held-0.40s	0.400	4.200
+a__held__eeae6697__0015.wav	ae6697ac	a	a	jump	normal	room-pink	1	held-0.34s	0.400	4.200
+a__held__a023a5a8__0016.wav	23a5a8ed	a	a	jump	normal	room-pink	1	held-0.37s	0.400	4.200
+a__held__8c6874b7__0017.wav	6874b748	a	a	jump	normal	room-pink	1	held-0.35s	0.400	4.200
+a__held__db5dc7f2__0018.wav	5dc7f294	a	a	jump	normal	room-pink	1	held-0.30s	0.400	4.200
+a__held__651a9690__0019.wav	1a969086	a	a	jump	normal	room-pink	1	held-0.40s	0.400	4.200
+a__held__0cdc951a__0020.wav	dc951ab7	a	a	jump	normal	room-pink	1	held-0.20s	0.400	4.200
+a__held__4da21b16__0021.wav	a21b16be	a	a	jump	normal	room-pink	1	held-0.23s	0.400	4.200
+a__held__0b8e3f9e__0022.wav	8e3f9ed6	a	a	jump	normal	room-pink	1	held-0.28s	0.400	4.200
+a__held__9da8aa8d__0023.wav	a8aa8df9	a	a	jump	normal	room-pink	1	held-0.48s	0.400	4.200
+a__held__98cb1d24__0024.wav	cb1d2416	a	a	jump	normal	room-pink	1	held-0.37s	0.400	4.200
+a__held__919ccc60__0025.wav	9ccc6045	a	a	jump	normal	room-pink	1	held-0.46s	0.400	4.200
+a__held__0dc9832c__0026.wav	c9832c7e	a	a	jump	normal	room-pink	1	held-0.44s	0.400	4.200
+a__held__502347ee__0027.wav	2347ee82	a	a	jump	normal	room-pink	1	held-0.23s	0.400	4.200
+a__held__dfb0e70d__0028.wav	b0e70db0	a	a	jump	normal	room-pink	1	held-0.44s	0.400	4.200
+a__held__3725bcf1__0029.wav	25bcf170	a	a	jump	normal	room-pink	1	held-0.24s	0.400	4.200
+a__held__59dddd82__0030.wav	dddd8216	a	a	jump	normal	room-pink	1	held-0.36s	0.400	4.200
+a__held__9fd13db8__0031.wav	d13db8c5	a	a	jump	normal	room-pink	1	held-0.29s	0.400	4.200
+a__held__036d8659__0032.wav	6d86597d	a	a	jump	normal	room-pink	1	held-0.23s	0.400	4.200
+a__held__d1fb3b55__0033.wav	fb3b5514	a	a	jump	normal	room-pink	1	held-0.46s	0.400	4.200
+a__held__8e17e6a1__0034.wav	17e6a168	a	a	jump	normal	room-pink	1	held-0.48s	0.400	4.200
+a__held__d1c88511__0035.wav	c8851127	a	a	jump	normal	room-pink	1	held-0.29s	0.400	4.200
+a__held__a3f6ef30__0036.wav	f6ef30b3	a	a	jump	normal	room-pink	1	held-0.29s	0.400	4.200
+a__held__bf46f952__0037.wav	46f9520e	a	a	jump	normal	room-pink	1	held-0.46s	0.400	4.200
+a__held__d06be178__0038.wav	6be178ef	a	a	jump	normal	room-pink	1	held-0.24s	0.400	4.200
+a__held__e1525a29__0039.wav	525a29e3	a	a	jump	normal	room-pink	1	held-0.28s	0.400	4.200
+a__held__7c6640f5__0040.wav	6640f5cd	a	a	jump	normal	room-pink	1	held-0.45s	0.400	4.200
+a__held__8341f422__0041.wav	41f4226e	a	a	jump	normal	room-pink	1	held-0.30s	0.400	4.200
+a__held__926d02af__0042.wav	6d02afd9	a	a	jump	normal	room-pink	1	held-0.39s	0.400	4.200
+a__held__cefeb77d__0043.wav	feb77dec	a	a	jump	normal	room-pink	1	held-0.33s	0.400	4.200
+a__held__a6d31aa1__0044.wav	d31aa15a	a	a	jump	normal	room-pink	1	held-0.33s	0.400	4.200
+a__held__940de57d__0045.wav	0de57d1a	a	a	jump	normal	room-pink	1	held-0.46s	0.400	4.200
+a__held__20addd93__0046.wav	addd9350	a	a	jump	normal	room-pink	1	held-0.31s	0.400	4.200
+a__held__de38c413__0047.wav	38c41377	a	a	jump	normal	room-pink	1	held-0.21s	0.400	4.200
+a__held__c0ec223d__0048.wav	ec223d63	a	a	jump	normal	room-pink	1	held-0.34s	0.400	4.200
+a__held__8828e1b7__0049.wav	28e1b7e9	a	a	jump	normal	room-pink	1	held-0.31s	0.400	4.200
+a__held__9b76d1af__0050.wav	76d1af60	a	a	jump	normal	room-pink	1	held-0.22s	0.400	4.200
+a__held__d24c49b6__0051.wav	4c49b6c4	a	a	jump	normal	room-pink	1	held-0.26s	0.400	4.200
+a__held__33017653__0052.wav	01765335	a	a	jump	normal	room-pink	1	held-0.34s	0.400	4.200
+a__held__0c82f9a9__0053.wav	82f9a955	a	a	jump	normal	room-pink	1	held-0.23s	0.400	4.200
+a__held__6a767ac4__0054.wav	767ac43b	a	a	jump	normal	room-pink	1	held-0.34s	0.400	4.200
+a__held__abb5a4f2__0055.wav	b5a4f2eb	a	a	jump	normal	room-pink	1	held-0.38s	0.400	4.200
+a__held__23762802__0056.wav	76280284	a	a	jump	normal	room-pink	1	held-0.36s	0.400	4.200
+a__held__f0797281__0057.wav	79728153	a	a	jump	normal	room-pink	1	held-0.47s	0.400	4.200
+a__held__162cc969__0058.wav	2cc969f0	a	a	jump	normal	room-pink	1	held-0.21s	0.400	4.200
+a__held__5f834392__0059.wav	834392a3	a	a	jump	normal	room-pink	1	held-0.36s	0.400	4.200
+i__held__2e7652c3__0000.wav	7652c3d3	i	i		normal	room-pink	1	held-0.32s	0.400	4.200
+i__held__a9e06358__0001.wav	e063587b	i	i		normal	room-pink	1	held-0.22s	0.400	4.200
+i__held__5fda5a82__0002.wav	da5a826a	i	i		normal	room-pink	1	held-0.25s	0.400	4.200
+i__held__d64f2e64__0003.wav	4f2e6473	i	i		normal	room-pink	1	held-0.42s	0.400	4.200
+i__held__89ba00f4__0004.wav	ba00f44c	i	i		normal	room-pink	1	held-0.41s	0.400	4.200
+i__held__cb798fc4__0005.wav	798fc40c	i	i		normal	room-pink	1	held-0.38s	0.400	4.200
+i__held__3ab0c9eb__0006.wav	b0c9eb48	i	i		normal	room-pink	1	held-0.28s	0.400	4.200
+i__held__44855648__0007.wav	85564865	i	i		normal	room-pink	1	held-0.44s	0.400	4.200
+i__held__caba77cd__0008.wav	ba77cd10	i	i		normal	room-pink	1	held-0.23s	0.400	4.200
+i__held__11a28f2a__0009.wav	a28f2ab3	i	i		normal	room-pink	1	held-0.38s	0.400	4.200
+i__held__b472833f__0010.wav	72833f52	i	i		normal	room-pink	1	held-0.22s	0.400	4.200
+i__held__e86cd931__0011.wav	6cd93121	i	i		normal	room-pink	1	held-0.46s	0.400	4.200
+i__held__b2bc97c2__0012.wav	bc97c214	i	i		normal	room-pink	1	held-0.34s	0.400	4.200
+i__held__cae20d05__0013.wav	e20d053e	i	i		normal	room-pink	1	held-0.32s	0.400	4.200
+i__held__c1cf7b23__0014.wav	cf7b2343	i	i		normal	room-pink	1	held-0.43s	0.400	4.200
+i__held__57b89450__0015.wav	b894508d	i	i		normal	room-pink	1	held-0.43s	0.400	4.200
+i__held__c906ffba__0016.wav	06ffbac8	i	i		normal	room-pink	1	held-0.38s	0.400	4.200
+i__held__417d1a76__0017.wav	7d1a7619	i	i		normal	room-pink	1	held-0.25s	0.400	4.200
+i__held__73ba261f__0018.wav	ba261fa8	i	i		normal	room-pink	1	held-0.42s	0.400	4.200
+i__held__856547f6__0019.wav	6547f6d8	i	i		normal	room-pink	1	held-0.42s	0.400	4.200
+i__held__8a599e71__0020.wav	599e7135	i	i		normal	room-pink	1	held-0.32s	0.400	4.200
+i__held__60959a95__0021.wav	959a9516	i	i		normal	room-pink	1	held-0.42s	0.400	4.200
+i__held__0597511a__0022.wav	97511a86	i	i		normal	room-pink	1	held-0.33s	0.400	4.200
+i__held__84b3b40d__0023.wav	b3b40d4e	i	i		normal	room-pink	1	held-0.46s	0.400	4.200
+i__held__635e8cdd__0024.wav	5e8cddf3	i	i		normal	room-pink	1	held-0.30s	0.400	4.200
+i__held__56bdaca1__0025.wav	bdaca11b	i	i		normal	room-pink	1	held-0.29s	0.400	4.200
+i__held__4607cad1__0026.wav	07cad1e0	i	i		normal	room-pink	1	held-0.49s	0.400	4.200
+i__held__23bdd971__0027.wav	bdd97165	i	i		normal	room-pink	1	held-0.40s	0.400	4.200
+i__held__aa3e4f1a__0028.wav	3e4f1acf	i	i		normal	room-pink	1	held-0.32s	0.400	4.200
+i__held__67ceb3cc__0029.wav	ceb3cc1d	i	i		normal	room-pink	1	held-0.23s	0.400	4.200
+i__held__2875815a__0030.wav	75815ae0	i	i		normal	room-pink	1	held-0.50s	0.400	4.200
+i__held__9d8860b0__0031.wav	8860b077	i	i		normal	room-pink	1	held-0.31s	0.400	4.200
+i__held__839a8d37__0032.wav	9a8d3785	i	i		normal	room-pink	1	held-0.29s	0.400	4.200
+i__held__5bb7ddda__0033.wav	b7dddaaa	i	i		normal	room-pink	1	held-0.45s	0.400	4.200
+i__held__f225c398__0034.wav	25c39852	i	i		normal	room-pink	1	held-0.46s	0.400	4.200
+i__held__e7bd43ee__0035.wav	bd43ee0a	i	i		normal	room-pink	1	held-0.36s	0.400	4.200
+i__held__55a077db__0036.wav	a077dbb7	i	i		normal	room-pink	1	held-0.28s	0.400	4.200
+i__held__9e92496b__0037.wav	92496b6c	i	i		normal	room-pink	1	held-0.30s	0.400	4.200
+i__held__48841309__0038.wav	84130970	i	i		normal	room-pink	1	held-0.21s	0.400	4.200
+i__held__7df088ec__0039.wav	f088ec73	i	i		normal	room-pink	1	held-0.27s	0.400	4.200
+i__held__14a8123a__0040.wav	a8123abf	i	i		normal	room-pink	1	held-0.34s	0.400	4.200
+i__held__0c1db770__0041.wav	1db7703a	i	i		normal	room-pink	1	held-0.30s	0.400	4.200
+i__held__f94e4ef3__0042.wav	4e4ef3f5	i	i		normal	room-pink	1	held-0.23s	0.400	4.200
+i__held__9d0aa253__0043.wav	0aa2533f	i	i		normal	room-pink	1	held-0.23s	0.400	4.200
+i__held__afde5202__0044.wav	de5202eb	i	i		normal	room-pink	1	held-0.44s	0.400	4.200
+i__held__cf81966c__0045.wav	81966cb3	i	i		normal	room-pink	1	held-0.32s	0.400	4.200
+i__held__af71cc53__0046.wav	71cc53d9	i	i		normal	room-pink	1	held-0.29s	0.400	4.200
+i__held__416efe59__0047.wav	6efe5983	i	i		normal	room-pink	1	held-0.44s	0.400	4.200
+i__held__5ccf0dec__0048.wav	cf0dec7e	i	i		normal	room-pink	1	held-0.40s	0.400	4.200
+i__held__38c8b9bd__0049.wav	c8b9bd3d	i	i		normal	room-pink	1	held-0.36s	0.400	4.200
+i__held__cb8f7a44__0050.wav	8f7a448c	i	i		normal	room-pink	1	held-0.27s	0.400	4.200
+i__held__6619c3df__0051.wav	19c3df83	i	i		normal	room-pink	1	held-0.31s	0.400	4.200
+i__held__7688e8af__0052.wav	88e8af90	i	i		normal	room-pink	1	held-0.47s	0.400	4.200
+i__held__d003c580__0053.wav	03c580ab	i	i		normal	room-pink	1	held-0.36s	0.400	4.200
+i__held__a524b651__0054.wav	24b65100	i	i		normal	room-pink	1	held-0.26s	0.400	4.200
+i__held__4b6ac32c__0055.wav	6ac32c45	i	i		normal	room-pink	1	held-0.43s	0.400	4.200
+i__held__ace57901__0056.wav	e5790154	i	i		normal	room-pink	1	held-0.27s	0.400	4.200
+i__held__c2f47309__0057.wav	f47309c7	i	i		normal	room-pink	1	held-0.39s	0.400	4.200
+i__held__57e13201__0058.wav	e132011e	i	i		normal	room-pink	1	held-0.41s	0.400	4.200
+i__held__56bef27f__0059.wav	bef27fea	i	i		normal	room-pink	1	held-0.46s	0.400	4.200
+e__held__baf35a1b__0000.wav	f35a1b17	e	e	stop:held	normal	room-pink	1	held-0.42s	0.400	4.200
+e__held__154a8d31__0001.wav	4a8d316a	e	e	stop:held	normal	room-pink	1	held-0.29s	0.400	4.200
+e__held__5519da2e__0002.wav	19da2ea1	e	e	stop:held	normal	room-pink	1	held-0.46s	0.400	4.200
+e__held__4d9e7f9c__0003.wav	9e7f9cb2	e	e	stop:held	normal	room-pink	1	held-0.28s	0.400	4.200
+e__held__b8d072f0__0004.wav	d072f0a1	e	e	stop:held	normal	room-pink	1	held-0.43s	0.400	4.200
+e__held__816aa5ce__0005.wav	6aa5ce32	e	e	stop:held	normal	room-pink	1	held-0.42s	0.400	4.200
+e__held__2b8c4ea5__0006.wav	8c4ea511	e	e	stop:held	normal	room-pink	1	held-0.27s	0.400	4.200
+e__held__b74f2bdc__0007.wav	4f2bdcfd	e	e	stop:held	normal	room-pink	1	held-0.34s	0.400	4.200
+e__held__1c208e82__0008.wav	208e8231	e	e	stop:held	normal	room-pink	1	held-0.41s	0.400	4.200
+e__held__6619c3df__0009.wav	19c3df83	e	e	stop:held	normal	room-pink	1	held-0.33s	0.400	4.200
+e__held__53dd5b57__0010.wav	dd5b5726	e	e	stop:held	normal	room-pink	1	held-0.46s	0.400	4.200
+e__held__ec1d020f__0011.wav	1d020f08	e	e	stop:held	normal	room-pink	1	held-0.40s	0.400	4.200
+e__held__f4426542__0012.wav	42654257	e	e	stop:held	normal	room-pink	1	held-0.28s	0.400	4.200
+e__held__b40faa6c__0013.wav	0faa6c0e	e	e	stop:held	normal	room-pink	1	held-0.49s	0.400	4.200
+e__held__5ac9d823__0014.wav	c9d823c2	e	e	stop:held	normal	room-pink	1	held-0.37s	0.400	4.200
+e__held__f3b15d7b__0015.wav	b15d7bf0	e	e	stop:held	normal	room-pink	1	held-0.48s	0.400	4.200
+e__held__4abf7ed6__0016.wav	bf7ed619	e	e	stop:held	normal	room-pink	1	held-0.43s	0.400	4.200
+e__held__4b22efd1__0017.wav	22efd1b8	e	e	stop:held	normal	room-pink	1	held-0.34s	0.400	4.200
+e__held__e0c632c7__0018.wav	c632c7db	e	e	stop:held	normal	room-pink	1	held-0.41s	0.400	4.200
+e__held__6c31c45d__0019.wav	31c45d6e	e	e	stop:held	normal	room-pink	1	held-0.21s	0.400	4.200
+e__held__26b98481__0020.wav	b98481b0	e	e	stop:held	normal	room-pink	1	held-0.42s	0.400	4.200
+e__held__2e7652c3__0021.wav	7652c3d3	e	e	stop:held	normal	room-pink	1	held-0.28s	0.400	4.200
+e__held__f1b90a9a__0022.wav	b90a9ab9	e	e	stop:held	normal	room-pink	1	held-0.44s	0.400	4.200
+e__held__5521b664__0023.wav	21b664b6	e	e	stop:held	normal	room-pink	1	held-0.45s	0.400	4.200
+e__held__78e37d88__0024.wav	e37d881e	e	e	stop:held	normal	room-pink	1	held-0.21s	0.400	4.200
+e__held__17613fe0__0025.wav	613fe01c	e	e	stop:held	normal	room-pink	1	held-0.28s	0.400	4.200
+e__held__53ace769__0026.wav	ace76939	e	e	stop:held	normal	room-pink	1	held-0.24s	0.400	4.200
+e__held__db5853bb__0027.wav	5853bb70	e	e	stop:held	normal	room-pink	1	held-0.27s	0.400	4.200
+e__held__c38e1141__0028.wav	8e1141fa	e	e	stop:held	normal	room-pink	1	held-0.22s	0.400	4.200
+e__held__db708c15__0029.wav	708c150d	e	e	stop:held	normal	room-pink	1	held-0.45s	0.400	4.200
+e__held__8045d367__0030.wav	45d36739	e	e	stop:held	normal	room-pink	1	held-0.20s	0.400	4.200
+e__held__59d49772__0031.wav	d4977269	e	e	stop:held	normal	room-pink	1	held-0.35s	0.400	4.200
+e__held__060a7e0a__0032.wav	0a7e0ada	e	e	stop:held	normal	room-pink	1	held-0.20s	0.400	4.200
+e__held__aed96ae4__0033.wav	d96ae4a8	e	e	stop:held	normal	room-pink	1	held-0.31s	0.400	4.200
+e__held__66dd1191__0034.wav	dd119184	e	e	stop:held	normal	room-pink	1	held-0.41s	0.400	4.200
+e__held__ead448ea__0035.wav	d448ea17	e	e	stop:held	normal	room-pink	1	held-0.35s	0.400	4.200
+e__held__1a4eb40f__0036.wav	4eb40f93	e	e	stop:held	normal	room-pink	1	held-0.50s	0.400	4.200
+e__held__99b64413__0037.wav	b64413b9	e	e	stop:held	normal	room-pink	1	held-0.31s	0.400	4.200
+e__held__cca827d2__0038.wav	a827d26c	e	e	stop:held	normal	room-pink	1	held-0.43s	0.400	4.200
+e__held__b8d841e3__0039.wav	d841e360	e	e	stop:held	normal	room-pink	1	held-0.30s	0.400	4.200
+e__held__4bb0b098__0040.wav	b0b0986b	e	e	stop:held	normal	room-pink	1	held-0.36s	0.400	4.200
+e__held__37686316__0041.wav	686316b2	e	e	stop:held	normal	room-pink	1	held-0.22s	0.400	4.200
+e__held__3765a4f1__0042.wav	65a4f1a9	e	e	stop:held	normal	room-pink	1	held-0.22s	0.400	4.200
+e__held__150755a3__0043.wav	0755a32f	e	e	stop:held	normal	room-pink	1	held-0.40s	0.400	4.200
+e__held__490da309__0044.wav	0da30978	e	e	stop:held	normal	room-pink	1	held-0.24s	0.400	4.200
+e__held__b1eec399__0045.wav	eec39956	e	e	stop:held	normal	room-pink	1	held-0.44s	0.400	4.200
+e__held__b4367be3__0046.wav	367be348	e	e	stop:held	normal	room-pink	1	held-0.27s	0.400	4.200
+e__held__8a7f6599__0047.wav	7f659925	e	e	stop:held	normal	room-pink	1	held-0.31s	0.400	4.200
+e__held__475ced61__0048.wav	5ced6192	e	e	stop:held	normal	room-pink	1	held-0.23s	0.400	4.200
+e__held__9dd5bab0__0049.wav	d5bab0a9	e	e	stop:held	normal	room-pink	1	held-0.22s	0.400	4.200
+e__held__46a59ef0__0050.wav	a59ef0c9	e	e	stop:held	normal	room-pink	1	held-0.27s	0.400	4.200
+e__held__37383436__0051.wav	3834365e	e	e	stop:held	normal	room-pink	1	held-0.49s	0.400	4.200
+e__held__9f0ef06d__0052.wav	0ef06d2f	e	e	stop:held	normal	room-pink	1	held-0.23s	0.400	4.200
+e__held__e65a788b__0053.wav	5a788b22	e	e	stop:held	normal	room-pink	1	held-0.49s	0.400	4.200
+e__held__42f7795a__0054.wav	f7795a33	e	e	stop:held	normal	room-pink	1	held-0.22s	0.400	4.200
+e__held__0b8e3f9e__0055.wav	8e3f9ed6	e	e	stop:held	normal	room-pink	1	held-0.39s	0.400	4.200
+e__held__12d80b9f__0056.wav	d80b9fc9	e	e	stop:held	normal	room-pink	1	held-0.34s	0.400	4.200
+e__held__344fae0c__0057.wav	4fae0cc6	e	e	stop:held	normal	room-pink	1	held-0.29s	0.400	4.200
+e__held__ae1b4487__0058.wav	1b448754	e	e	stop:held	normal	room-pink	1	held-0.42s	0.400	4.200
+e__held__a2d59caa__0059.wav	d59caaa7	e	e	stop:held	normal	room-pink	1	held-0.22s	0.400	4.200
+o__held__02dcba99__0000.wav	dcba993b	o	o	crouch:held	normal	room-pink	1	held-0.43s	0.400	4.200
+o__held__22f897ae__0001.wav	f897ae2c	o	o	crouch:held	normal	room-pink	1	held-0.27s	0.400	4.200
+o__held__e63f4823__0002.wav	3f48234f	o	o	crouch:held	normal	room-pink	1	held-0.40s	0.400	4.200
+o__held__d84b049f__0003.wav	4b049f5b	o	o	crouch:held	normal	room-pink	1	held-0.35s	0.400	4.200
+o__held__31c9e81b__0004.wav	c9e81b72	o	o	crouch:held	normal	room-pink	1	held-0.36s	0.400	4.200
+o__held__f5e4c87f__0005.wav	e4c87fc1	o	o	crouch:held	normal	room-pink	1	held-0.44s	0.400	4.200
+o__held__eee6ac38__0006.wav	e6ac3875	o	o	crouch:held	normal	room-pink	1	held-0.31s	0.400	4.200
+o__held__a15fcbda__0007.wav	5fcbdab1	o	o	crouch:held	normal	room-pink	1	held-0.20s	0.400	4.200
+o__held__1a0cc4ef__0008.wav	0cc4efec	o	o	crouch:held	normal	room-pink	1	held-0.49s	0.400	4.200
+o__held__49b09dba__0009.wav	b09dba2a	o	o	crouch:held	normal	room-pink	1	held-0.43s	0.400	4.200
+o__held__11110310__0010.wav	11031013	o	o	crouch:held	normal	room-pink	1	held-0.24s	0.400	4.200
+o__held__4563d1d9__0011.wav	63d1d93b	o	o	crouch:held	normal	room-pink	1	held-0.32s	0.400	4.200
+o__held__eeef4ed5__0012.wav	ef4ed54a	o	o	crouch:held	normal	room-pink	1	held-0.38s	0.400	4.200
+o__held__1b98d6e3__0013.wav	98d6e3cb	o	o	crouch:held	normal	room-pink	1	held-0.39s	0.400	4.200
+o__held__ada316af__0014.wav	a316af15	o	o	crouch:held	normal	room-pink	1	held-0.26s	0.400	4.200
+o__held__eb1afb1f__0015.wav	1afb1f38	o	o	crouch:held	normal	room-pink	1	held-0.31s	0.400	4.200
+o__held__b6866e3d__0016.wav	866e3d5c	o	o	crouch:held	normal	room-pink	1	held-0.33s	0.400	4.200
+o__held__41ef4554__0017.wav	ef45543b	o	o	crouch:held	normal	room-pink	1	held-0.40s	0.400	4.200
+o__held__ddbb8862__0018.wav	bb8862d7	o	o	crouch:held	normal	room-pink	1	held-0.23s	0.400	4.200
+o__held__fa21028b__0019.wav	21028bba	o	o	crouch:held	normal	room-pink	1	held-0.37s	0.400	4.200
+o__held__9e92496b__0020.wav	92496b6c	o	o	crouch:held	normal	room-pink	1	held-0.50s	0.400	4.200
+o__held__ee1e679f__0021.wav	1e679f54	o	o	crouch:held	normal	room-pink	1	held-0.27s	0.400	4.200
+o__held__cd69c6fe__0022.wav	69c6fed6	o	o	crouch:held	normal	room-pink	1	held-0.33s	0.400	4.200
+o__held__c1fd09ef__0023.wav	fd09ef34	o	o	crouch:held	normal	room-pink	1	held-0.22s	0.400	4.200
+o__held__1a09b7b8__0024.wav	09b7b886	o	o	crouch:held	normal	room-pink	1	held-0.21s	0.400	4.200
+o__held__f6cc01d5__0025.wav	cc01d5e7	o	o	crouch:held	normal	room-pink	1	held-0.23s	0.400	4.200
+o__held__986c6791__0026.wav	6c6791bc	o	o	crouch:held	normal	room-pink	1	held-0.30s	0.400	4.200
+o__held__3ccddbcd__0027.wav	cddbcdb8	o	o	crouch:held	normal	room-pink	1	held-0.32s	0.400	4.200
+o__held__263e18c6__0028.wav	3e18c649	o	o	crouch:held	normal	room-pink	1	held-0.32s	0.400	4.200
+o__held__516fe54e__0029.wav	6fe54eb1	o	o	crouch:held	normal	room-pink	1	held-0.24s	0.400	4.200
+o__held__e97e5fab__0030.wav	7e5fabfc	o	o	crouch:held	normal	room-pink	1	held-0.22s	0.400	4.200
+o__held__fd051cce__0031.wav	051cce46	o	o	crouch:held	normal	room-pink	1	held-0.36s	0.400	4.200
+o__held__6fd81760__0032.wav	d81760aa	o	o	crouch:held	normal	room-pink	1	held-0.28s	0.400	4.200
+o__held__9b06ff06__0033.wav	06ff065f	o	o	crouch:held	normal	room-pink	1	held-0.35s	0.400	4.200
+o__held__c9149ebc__0034.wav	149ebc11	o	o	crouch:held	normal	room-pink	1	held-0.21s	0.400	4.200
+o__held__2890d8a3__0035.wav	90d8a3b8	o	o	crouch:held	normal	room-pink	1	held-0.50s	0.400	4.200
+o__held__6a1366e1__0036.wav	1366e1fb	o	o	crouch:held	normal	room-pink	1	held-0.24s	0.400	4.200
+o__held__5e44fe0d__0037.wav	44fe0d8d	o	o	crouch:held	normal	room-pink	1	held-0.50s	0.400	4.200
+o__held__e343330b__0038.wav	43330b95	o	o	crouch:held	normal	room-pink	1	held-0.41s	0.400	4.200
+o__held__bf6f4a0b__0039.wav	6f4a0bd6	o	o	crouch:held	normal	room-pink	1	held-0.47s	0.400	4.200
+o__held__0e44ad1c__0040.wav	44ad1c59	o	o	crouch:held	normal	room-pink	1	held-0.42s	0.400	4.200
+o__held__0fb2bb1b__0041.wav	b2bb1b30	o	o	crouch:held	normal	room-pink	1	held-0.38s	0.400	4.200
+o__held__2875815a__0042.wav	75815ae0	o	o	crouch:held	normal	room-pink	1	held-0.35s	0.400	4.200
+o__held__f87f685d__0043.wav	7f685dcf	o	o	crouch:held	normal	room-pink	1	held-0.35s	0.400	4.200
+o__held__c52322f7__0044.wav	2322f7d9	o	o	crouch:held	normal	room-pink	1	held-0.43s	0.400	4.200
+o__held__7c2d6bcd__0045.wav	2d6bcd61	o	o	crouch:held	normal	room-pink	1	held-0.32s	0.400	4.200
+o__held__0bbde187__0046.wav	bde187f0	o	o	crouch:held	normal	room-pink	1	held-0.44s	0.400	4.200
+o__held__cc23712d__0047.wav	23712df9	o	o	crouch:held	normal	room-pink	1	held-0.42s	0.400	4.200
+o__held__83f08044__0048.wav	f08044b4	o	o	crouch:held	normal	room-pink	1	held-0.30s	0.400	4.200
+o__held__4aae5d4f__0049.wav	ae5d4f24	o	o	crouch:held	normal	room-pink	1	held-0.25s	0.400	4.200
+o__held__8045d367__0050.wav	45d36739	o	o	crouch:held	normal	room-pink	1	held-0.48s	0.400	4.200
+o__held__03d11b40__0051.wav	d11b405d	o	o	crouch:held	normal	room-pink	1	held-0.45s	0.400	4.200
+o__held__63a15698__0052.wav	a15698db	o	o	crouch:held	normal	room-pink	1	held-0.29s	0.400	4.200
+o__held__ec817716__0053.wav	8177164c	o	o	crouch:held	normal	room-pink	1	held-0.38s	0.400	4.200
+o__held__e127c65e__0054.wav	27c65e24	o	o	crouch:held	normal	room-pink	1	held-0.36s	0.400	4.200
+o__held__86b9f5de__0055.wav	b9f5de5a	o	o	crouch:held	normal	room-pink	1	held-0.32s	0.400	4.200
+o__held__0c0b9ff0__0056.wav	0b9ff01d	o	o	crouch:held	normal	room-pink	1	held-0.42s	0.400	4.200
+o__held__709d433e__0057.wav	9d433ece	o	o	crouch:held	normal	room-pink	1	held-0.30s	0.400	4.200
+o__held__42f5979f__0058.wav	f5979f54	o	o	crouch:held	normal	room-pink	1	held-0.45s	0.400	4.200
+o__held__57e13201__0059.wav	e132011e	o	o	crouch:held	normal	room-pink	1	held-0.48s	0.400	4.200
+n__held__2d3ca39a__0000.wav	3ca39a1a	n	n	big_jump	normal	room-pink	1	held-0.24s	0.400	4.200
+n__held__56ec918b__0001.wav	ec918b7c	n	n	big_jump	normal	room-pink	1	held-0.37s	0.400	4.200
+n__held__1063a679__0002.wav	63a679a4	n	n	big_jump	normal	room-pink	1	held-0.42s	0.400	4.200
+n__held__7aa1a849__0003.wav	a1a84943	n	n	big_jump	normal	room-pink	1	held-0.32s	0.400	4.200
+n__held__6fd81760__0004.wav	d81760aa	n	n	big_jump	normal	room-pink	1	held-0.46s	0.400	4.200
+n__held__c5bb5f8a__0005.wav	bb5f8a87	n	n	big_jump	normal	room-pink	1	held-0.31s	0.400	4.200
+n__held__065694b0__0006.wav	5694b097	n	n	big_jump	normal	room-pink	1	held-0.35s	0.400	4.200
+n__held__823016b9__0007.wav	3016b959	n	n	big_jump	normal	room-pink	1	held-0.35s	0.400	4.200
+n__held__152f5566__0008.wav	2f55661a	n	n	big_jump	normal	room-pink	1	held-0.39s	0.400	4.200
+n__held__754932ba__0009.wav	4932ba93	n	n	big_jump	normal	room-pink	1	held-0.44s	0.400	4.200
+n__held__72dd1635__0010.wav	dd163580	n	n	big_jump	normal	room-pink	1	held-0.37s	0.400	4.200
+n__held__f149a2b4__0011.wav	49a2b471	n	n	big_jump	normal	room-pink	1	held-0.37s	0.400	4.200
+n__held__f530fc90__0012.wav	30fc90c1	n	n	big_jump	normal	room-pink	1	held-0.23s	0.400	4.200
+n__held__e7b1d03d__0013.wav	b1d03d92	n	n	big_jump	normal	room-pink	1	held-0.39s	0.400	4.200
+n__held__0d2c837c__0014.wav	2c837cc5	n	n	big_jump	normal	room-pink	1	held-0.31s	0.400	4.200
+n__held__a71cfa1a__0015.wav	1cfa1a8c	n	n	big_jump	normal	room-pink	1	held-0.37s	0.400	4.200
+n__held__1c208e82__0016.wav	208e8231	n	n	big_jump	normal	room-pink	1	held-0.46s	0.400	4.200
+n__held__4aae5d4f__0017.wav	ae5d4f24	n	n	big_jump	normal	room-pink	1	held-0.47s	0.400	4.200
+n__held__5ccf0dec__0018.wav	cf0dec7e	n	n	big_jump	normal	room-pink	1	held-0.25s	0.400	4.200
+n__held__53d706e4__0019.wav	d706e455	n	n	big_jump	normal	room-pink	1	held-0.47s	0.400	4.200
+n__held__9593ef6b__0020.wav	93ef6be9	n	n	big_jump	normal	room-pink	1	held-0.32s	0.400	4.200
+n__held__1d531c8b__0021.wav	531c8b5b	n	n	big_jump	normal	room-pink	1	held-0.47s	0.400	4.200
+n__held__40dca496__0022.wav	dca496ab	n	n	big_jump	normal	room-pink	1	held-0.27s	0.400	4.200
+n__held__f6550f88__0023.wav	550f88bf	n	n	big_jump	normal	room-pink	1	held-0.21s	0.400	4.200
+n__held__8623c01b__0024.wav	23c01b62	n	n	big_jump	normal	room-pink	1	held-0.31s	0.400	4.200
+n__held__c1d1280d__0025.wav	d1280d19	n	n	big_jump	normal	room-pink	1	held-0.49s	0.400	4.200
+n__held__fca49bf5__0026.wav	a49bf5b7	n	n	big_jump	normal	room-pink	1	held-0.22s	0.400	4.200
+n__held__3893f6c7__0027.wav	93f6c746	n	n	big_jump	normal	room-pink	1	held-0.43s	0.400	4.200
+n__held__c9aed199__0028.wav	aed19905	n	n	big_jump	normal	room-pink	1	held-0.39s	0.400	4.200
+n__held__3e5e1447__0029.wav	5e144750	n	n	big_jump	normal	room-pink	1	held-0.38s	0.400	4.200
+n__held__8a599e71__0030.wav	599e7135	n	n	big_jump	normal	room-pink	1	held-0.24s	0.400	4.200
+n__held__7457496b__0031.wav	57496b89	n	n	big_jump	normal	room-pink	1	held-0.40s	0.400	4.200
+n__held__bb27de51__0032.wav	27de51de	n	n	big_jump	normal	room-pink	1	held-0.46s	0.400	4.200
+n__held__07b8da8d__0033.wav	b8da8d2e	n	n	big_jump	normal	room-pink	1	held-0.21s	0.400	4.200
+n__held__37499c80__0034.wav	499c8016	n	n	big_jump	normal	room-pink	1	held-0.43s	0.400	4.200
+n__held__8771a3c7__0035.wav	71a3c7ea	n	n	big_jump	normal	room-pink	1	held-0.45s	0.400	4.200
+n__held__b77a70d7__0036.wav	7a70d752	n	n	big_jump	normal	room-pink	1	held-0.36s	0.400	4.200
+n__held__a09b0c3d__0037.wav	9b0c3d76	n	n	big_jump	normal	room-pink	1	held-0.30s	0.400	4.200
+n__held__03540d03__0038.wav	540d03bd	n	n	big_jump	normal	room-pink	1	held-0.34s	0.400	4.200
+n__held__47a25baf__0039.wav	a25bafb8	n	n	big_jump	normal	room-pink	1	held-0.38s	0.400	4.200
+n__held__1359f6a6__0040.wav	59f6a687	n	n	big_jump	normal	room-pink	1	held-0.37s	0.400	4.200
+n__held__23762802__0041.wav	76280284	n	n	big_jump	normal	room-pink	1	held-0.28s	0.400	4.200
+n__held__b40faa6c__0042.wav	0faa6c0e	n	n	big_jump	normal	room-pink	1	held-0.45s	0.400	4.200
+n__held__b192f7cf__0043.wav	92f7cfcb	n	n	big_jump	normal	room-pink	1	held-0.46s	0.400	4.200
+n__held__dff0e58a__0044.wav	f0e58a7d	n	n	big_jump	normal	room-pink	1	held-0.35s	0.400	4.200
+n__held__2dd4a2a8__0045.wav	d4a2a8d3	n	n	big_jump	normal	room-pink	1	held-0.38s	0.400	4.200
+n__held__69ad7488__0046.wav	ad7488ec	n	n	big_jump	normal	room-pink	1	held-0.45s	0.400	4.200
+n__held__74cb4d51__0047.wav	cb4d516f	n	n	big_jump	normal	room-pink	1	held-0.23s	0.400	4.200
+n__held__6434c087__0048.wav	34c08751	n	n	big_jump	normal	room-pink	1	held-0.25s	0.400	4.200
+n__held__6b05eb9b__0049.wav	05eb9b89	n	n	big_jump	normal	room-pink	1	held-0.36s	0.400	4.200
+n__held__7c5f61b7__0050.wav	5f61b796	n	n	big_jump	normal	room-pink	1	held-0.37s	0.400	4.200
+n__held__f9da3745__0051.wav	da3745e9	n	n	big_jump	normal	room-pink	1	held-0.27s	0.400	4.200
+n__held__831f7b16__0052.wav	1f7b162c	n	n	big_jump	normal	room-pink	1	held-0.31s	0.400	4.200
+n__held__23846128__0053.wav	846128d8	n	n	big_jump	normal	room-pink	1	held-0.23s	0.400	4.200
+n__held__ea43c9e3__0054.wav	43c9e3c0	n	n	big_jump	normal	room-pink	1	held-0.48s	0.400	4.200
+n__held__c0ec223d__0055.wav	ec223d63	n	n	big_jump	normal	room-pink	1	held-0.33s	0.400	4.200
+n__held__856547f6__0056.wav	6547f6d8	n	n	big_jump	normal	room-pink	1	held-0.27s	0.400	4.200
+n__held__15db6a15__0057.wav	db6a15e3	n	n	big_jump	normal	room-pink	1	held-0.26s	0.400	4.200
+n__held__7c31f8e7__0058.wav	31f8e7ea	n	n	big_jump	normal	room-pink	1	held-0.33s	0.400	4.200
+n__held__a0bb87c3__0059.wav	bb87c31b	n	n	big_jump	normal	room-pink	1	held-0.28s	0.400	4.200

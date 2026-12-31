@@ -1,0 +1,1495 @@
+Input: 1504 clips, capture rate ? Hz, mix rate ?, mic_available=?
+
+## Confusion (speech clips; rows = clip sound, columns = first sound pressed in clip)
+| expected | n | a | i | u | e | o | ya | n | shi | (none) | yo | yu | acc |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| a | 180 | 117 | . | 2 | 2 | 10 | . | 2 | . | 47 | . | . | 65% |
+| i | 180 | 7 | 19 | 3 | 15 | . | . | 22 | 5 | 109 | . | . | 11% |
+| u | 180 | 5 | 2 | 16 | 10 | 14 | . | 11 | . | 122 | . | . | 9% |
+| e | 180 | 15 | 2 | 9 | 58 | . | . | . | . | 96 | . | . | 32% |
+| o | 180 | 9 | . | 4 | . | 65 | . | 17 | . | 84 | 1 | . | 36% |
+| ya | 120 | 28 | 10 | 4 | 12 | 9 | 31 | 12 | 1 | 5 | 7 | 1 | 26% |
+| n | 180 | 38 | 4 | 6 | 7 | 12 | . | 55 | 2 | 56 | . | . | 31% |
+| shi | 180 | 1 | 2 | 4 | 8 | . | . | . | 69 | 96 | . | . | 38% |
+
+Sound accuracy (first press = expected): 430/1380 = 31.2%
+Command accuracy (pressed command names = expected): 763/1380 = 55.3%
+
+## Latency from onset to first press (ms; correct detections only)
+| expected | n | p50 | p90 | max |
+|---|---|---|---|---|
+| a | 117 | 80 | 4280 | 4310 |
+| i | 19 | 260 | 4460 | 4490 |
+| u | 16 | 80 | 4280 | 4280 |
+| e | 58 | 80 | 4280 | 4550 |
+| o | 65 | 80 | 4280 | 4310 |
+| ya | 31 | 200 | 230 | 4400 |
+| n | 55 | 50 | 4250 | 4310 |
+| shi | 69 | 80 | 4280 | 4280 |
+
+## Held sounds: press to release (ms, p50)
+- e: n=81 p50=90
+- o: n=95 p50=90
+
+## Accuracy by condition (sound and commands both correct)
+- held: 123/360 = 34.2%
+- level:loud: 146/480 = 30.4%
+- level:normal: 150/480 = 31.2%
+- level:quiet: 117/420 = 27.9%
+- noise:none: 413/1380 = 29.9%
+- tap: 290/1020 = 28.4%
+- voice:0007bf9eff40: 5/9 = 55.6%
+- voice:00d45b9b237b: 0/3 = 0.0%
+- voice:016dac3e8733: 1/3 = 33.3%
+- voice:016ffec2459d: 0/3 = 0.0%
+- voice:02c4160d68cd: 0/3 = 0.0%
+- voice:0380b3847324: 2/3 = 66.7%
+- voice:03bdf295a90c: 3/9 = 33.3%
+- voice:03c173a6aad0: 1/3 = 33.3%
+- voice:0458ddc77305: 0/2 = 0.0%
+- voice:04605d4dc809: 0/2 = 0.0%
+- voice:04851ac841d2: 2/3 = 66.7%
+- voice:04855042983b: 0/6 = 0.0%
+- voice:049b3c6a75c4: 2/2 = 100.0%
+- voice:04e3a547eb49: 2/8 = 25.0%
+- voice:04fd693b9ef2: 2/3 = 66.7%
+- voice:054324303841: 0/11 = 0.0%
+- voice:058242dd3dce: 3/3 = 100.0%
+- voice:05b8dea8973d: 3/3 = 100.0%
+- voice:06fe0935ded7: 2/2 = 100.0%
+- voice:07c722d18939: 3/3 = 100.0%
+- voice:08eef48da229: 0/3 = 0.0%
+- voice:0a28b8ebfd16: 2/5 = 40.0%
+- voice:0a8eb136246b: 1/3 = 33.3%
+- voice:0ab4dd80b050: 6/6 = 100.0%
+- voice:0ad747328a97: 0/3 = 0.0%
+- voice:0b2c8a821907: 5/6 = 83.3%
+- voice:0b82b10ff58f: 0/5 = 0.0%
+- voice:0d4c95d0b9d9: 3/3 = 100.0%
+- voice:0ecdc3ac42cc: 0/3 = 0.0%
+- voice:0ecf4103edeb: 2/3 = 66.7%
+- voice:0f0d471be67d: 2/3 = 66.7%
+- voice:0f8891e2f6f1: 0/3 = 0.0%
+- voice:0fe586a783ac: 0/3 = 0.0%
+- voice:10258047c5e0: 2/6 = 33.3%
+- voice:102c92f15749: 0/3 = 0.0%
+- voice:102dcd4e6f2d: 0/3 = 0.0%
+- voice:1115a32d04b6: 1/3 = 33.3%
+- voice:113f7e8711f6: 0/3 = 0.0%
+- voice:1179feea870c: 4/6 = 66.7%
+- voice:1286f96ef74a: 3/3 = 100.0%
+- voice:12bc5c0c8d3e: 2/3 = 66.7%
+- voice:132bb7110e44: 0/3 = 0.0%
+- voice:146bc50ecad1: 3/9 = 33.3%
+- voice:14c7a388501c: 1/8 = 12.5%
+- voice:150b4605ca2b: 3/3 = 100.0%
+- voice:154e90d574ba: 3/6 = 50.0%
+- voice:155f7f09afdf: 0/3 = 0.0%
+- voice:158d001b6006: 0/3 = 0.0%
+- voice:1641c56d6301: 0/3 = 0.0%
+- voice:1661bc9baaa3: 0/3 = 0.0%
+- voice:17033c922117: 1/3 = 33.3%
+- voice:17fe0f4a7243: 3/3 = 100.0%
+- voice:182db42d7ce8: 2/6 = 33.3%
+- voice:1847b6242531: 2/3 = 66.7%
+- voice:18ae5e210360: 1/3 = 33.3%
+- voice:1a178c86c159: 6/6 = 100.0%
+- voice:1bad9c9147a5: 0/9 = 0.0%
+- voice:1c66ff6413be: 0/3 = 0.0%
+- voice:1d3a1d989d3c: 6/15 = 40.0%
+- voice:1f5448952874: 0/3 = 0.0%
+- voice:1f6dbda162d6: 0/6 = 0.0%
+- voice:1fbc569e3175: 0/3 = 0.0%
+- voice:1fc1654953b6: 2/5 = 40.0%
+- voice:1ff7e7e49205: 3/3 = 100.0%
+- voice:20090e7d0f1a: 0/3 = 0.0%
+- voice:201056499d55: 3/3 = 100.0%
+- voice:2060ce40ac46: 5/6 = 83.3%
+- voice:20c47e4d2a89: 0/3 = 0.0%
+- voice:20f53edd38eb: 2/3 = 66.7%
+- voice:21799b5edee1: 0/3 = 0.0%
+- voice:23155b3c9b54: 0/3 = 0.0%
+- voice:235c3ce8a0bc: 2/3 = 66.7%
+- voice:23df4452f8f6: 0/3 = 0.0%
+- voice:24d1264128fc: 3/3 = 100.0%
+- voice:25395cf292aa: 3/3 = 100.0%
+- voice:25c197df15e6: 0/6 = 0.0%
+- voice:25e67571c6ce: 0/2 = 0.0%
+- voice:2656740f0e9f: 0/3 = 0.0%
+- voice:26d9e4b27e02: 0/3 = 0.0%
+- voice:26fb09aadf02: 0/3 = 0.0%
+- voice:275ec45bc3e9: 3/5 = 60.0%
+- voice:28031ab3c49b: 1/5 = 20.0%
+- voice:28295d214e27: 0/6 = 0.0%
+- voice:282f136bd781: 0/6 = 0.0%
+- voice:2988db16a38c: 0/2 = 0.0%
+- voice:29be34df1eb4: 4/6 = 66.7%
+- voice:2a81daa477db: 0/3 = 0.0%
+- voice:2b04518a088e: 0/3 = 0.0%
+- voice:2bf82b5a36bb: 2/3 = 66.7%
+- voice:2c7277dc1912: 0/6 = 0.0%
+- voice:2cc30d0e418e: 0/3 = 0.0%
+- voice:2d855238147b: 1/3 = 33.3%
+- voice:2decfcd0fe44: 0/3 = 0.0%
+- voice:2e008f469593: 4/9 = 44.4%
+- voice:2e9a820952c4: 2/3 = 66.7%
+- voice:2f3cb3a5ff58: 0/3 = 0.0%
+- voice:2f50b1dddfef: 3/3 = 100.0%
+- voice:2fba1f9ab0f7: 0/3 = 0.0%
+- voice:319d393bb6d8: 3/3 = 100.0%
+- voice:327580feabcc: 3/3 = 100.0%
+- voice:3464bfd37d08: 2/3 = 66.7%
+- voice:35a665da9234: 2/2 = 100.0%
+- voice:368edf7c5af3: 3/6 = 50.0%
+- voice:369922589100: 0/6 = 0.0%
+- voice:37b4f6ecc984: 0/6 = 0.0%
+- voice:3869c259f685: 1/6 = 16.7%
+- voice:39ccf49668e2: 0/3 = 0.0%
+- voice:39e5a01a5cb1: 2/3 = 66.7%
+- voice:3aa699e6e3fc: 3/3 = 100.0%
+- voice:3bbc0953bb4d: 1/3 = 33.3%
+- voice:3bc8163d5ca5: 0/3 = 0.0%
+- voice:3d1fa54049d2: 0/3 = 0.0%
+- voice:3d538c22a1ab: 2/3 = 66.7%
+- voice:3df4f48bfc72: 2/3 = 66.7%
+- voice:3e48b9b4c1a9: 0/2 = 0.0%
+- voice:3e5ee49661b3: 3/5 = 60.0%
+- voice:3f4acad2c6cd: 0/3 = 0.0%
+- voice:3fc6c17971e4: 0/2 = 0.0%
+- voice:41cdd5db5fc1: 2/3 = 66.7%
+- voice:4238ba2808e5: 1/3 = 33.3%
+- voice:42469557dd76: 0/3 = 0.0%
+- voice:4400b19eb846: 0/3 = 0.0%
+- voice:444c130d441f: 0/3 = 0.0%
+- voice:463a90da9db7: 0/3 = 0.0%
+- voice:46fe01e18d2e: 2/3 = 66.7%
+- voice:47575b28e5c0: 2/5 = 40.0%
+- voice:48116e183c01: 0/2 = 0.0%
+- voice:4892d9f8d24d: 2/3 = 66.7%
+- voice:49edd9d94605: 3/8 = 37.5%
+- voice:4a0e1179aa24: 0/3 = 0.0%
+- voice:4ab5a5858393: 0/3 = 0.0%
+- voice:4b1daa12d75a: 3/3 = 100.0%
+- voice:4b4dea9ab96f: 1/6 = 16.7%
+- voice:4bae254e4a80: 0/2 = 0.0%
+- voice:4bc9f148f3a6: 0/3 = 0.0%
+- voice:4e681efd091a: 0/3 = 0.0%
+- voice:4e7252c4c6b6: 4/6 = 66.7%
+- voice:4e87d968d338: 0/3 = 0.0%
+- voice:4e8d0050c3ed: 0/3 = 0.0%
+- voice:4f7a87a2f067: 5/8 = 62.5%
+- voice:4f94e8ad6c90: 2/3 = 66.7%
+- voice:4fedccd43a73: 1/3 = 33.3%
+- voice:515834a02f9f: 0/6 = 0.0%
+- voice:5180513a86b4: 0/3 = 0.0%
+- voice:519e7723d27d: 1/5 = 20.0%
+- voice:51db8841ca87: 0/6 = 0.0%
+- voice:521e473a01d8: 0/3 = 0.0%
+- voice:52c41a6ddb1a: 0/3 = 0.0%
+- voice:5390666f59c1: 0/3 = 0.0%
+- voice:53d192395ef6: 0/3 = 0.0%
+- voice:53e1ed38f689: 2/5 = 40.0%
+- voice:5502312c3241: 0/3 = 0.0%
+- voice:55bb82e7285e: 1/6 = 16.7%
+- voice:5632d127cbe1: 0/3 = 0.0%
+- voice:56ada357f721: 3/3 = 100.0%
+- voice:57ee3a802d1f: 1/2 = 50.0%
+- voice:59bfd90bb25e: 1/3 = 33.3%
+- voice:5b13d1297038: 2/3 = 66.7%
+- voice:5b1c26d15e82: 0/3 = 0.0%
+- voice:5c36d4bb1c05: 2/3 = 66.7%
+- voice:5ced83addb2b: 5/12 = 41.7%
+- voice:5d4904d065e7: 2/5 = 40.0%
+- voice:5dd8ad260789: 1/3 = 33.3%
+- voice:5e9c3c7e430c: 2/6 = 33.3%
+- voice:5f2613d2cace: 1/3 = 33.3%
+- voice:5fb5007f4f4a: 0/3 = 0.0%
+- voice:60d05a023df7: 3/3 = 100.0%
+- voice:61555ade6b4e: 0/3 = 0.0%
+- voice:620a30073100: 0/3 = 0.0%
+- voice:63a33a65bcfc: 0/2 = 0.0%
+- voice:643e259f5616: 0/6 = 0.0%
+- voice:64793c2d55d4: 3/3 = 100.0%
+- voice:64dac904fab3: 0/3 = 0.0%
+- voice:65b4c30b0215: 3/3 = 100.0%
+- voice:66888c27869b: 1/3 = 33.3%
+- voice:68d595f19ab9: 0/6 = 0.0%
+- voice:68f3ff0f9f5f: 2/3 = 66.7%
+- voice:695e447354b0: 1/3 = 33.3%
+- voice:696c7a770b8b: 3/3 = 100.0%
+- voice:6ade55a0711b: 0/3 = 0.0%
+- voice:6d0b2feb930a: 0/3 = 0.0%
+- voice:6e3c15100d9e: 0/2 = 0.0%
+- voice:6e6b4eca48fc: 0/3 = 0.0%
+- voice:70bc737dc58e: 3/9 = 33.3%
+- voice:70da920a225b: 0/3 = 0.0%
+- voice:72f6c63876c1: 3/3 = 100.0%
+- voice:739e1aa54272: 0/3 = 0.0%
+- voice:73ba17ccefed: 0/6 = 0.0%
+- voice:73befd9ce1c4: 0/3 = 0.0%
+- voice:73fdf836bee0: 2/3 = 66.7%
+- voice:750907321510: 0/3 = 0.0%
+- voice:75c861cf3275: 0/3 = 0.0%
+- voice:7666114f48d3: 0/3 = 0.0%
+- voice:7706d70c6499: 0/3 = 0.0%
+- voice:773eda7863bf: 0/3 = 0.0%
+- voice:784b7842b0dd: 0/3 = 0.0%
+- voice:78fbefbde8e4: 0/5 = 0.0%
+- voice:7b5892a3e9b8: 1/6 = 16.7%
+- voice:7c162af55453: 0/3 = 0.0%
+- voice:7cc638c97d26: 2/3 = 66.7%
+- voice:7d2c7e693df0: 3/6 = 50.0%
+- voice:7de5b172fb5c: 0/3 = 0.0%
+- voice:7ded1124f595: 0/3 = 0.0%
+- voice:81532011acf0: 1/6 = 16.7%
+- voice:81f099fe4627: 3/3 = 100.0%
+- voice:8580b92850bb: 0/2 = 0.0%
+- voice:8610602196df: 0/3 = 0.0%
+- voice:868ce17e37ba: 0/3 = 0.0%
+- voice:8790b6acc423: 0/6 = 0.0%
+- voice:87a18ece0772: 1/3 = 33.3%
+- voice:88173485a414: 0/6 = 0.0%
+- voice:899b9ea72dfe: 1/3 = 33.3%
+- voice:8a4efe4ad838: 0/3 = 0.0%
+- voice:8a675eb706ee: 2/3 = 66.7%
+- voice:8bc08dbdd87b: 0/3 = 0.0%
+- voice:8d6cf535b370: 0/3 = 0.0%
+- voice:8e084a88d10d: 2/3 = 66.7%
+- voice:8ec456010606: 0/3 = 0.0%
+- voice:9049729bf48d: 0/5 = 0.0%
+- voice:90e7982dd648: 0/3 = 0.0%
+- voice:91d53647e6e1: 2/3 = 66.7%
+- voice:91f9c9d6b6c8: 0/3 = 0.0%
+- voice:94de6db7cbb9: 1/6 = 16.7%
+- voice:965f0a16e3ec: 0/3 = 0.0%
+- voice:9672d94b6c3e: 0/3 = 0.0%
+- voice:97115754a042: 1/3 = 33.3%
+- voice:9727b250abfb: 1/2 = 50.0%
+- voice:975efd525a49: 0/3 = 0.0%
+- voice:9796c0243345: 2/3 = 66.7%
+- voice:98bca12bd9b8: 0/6 = 0.0%
+- voice:98c7879062cc: 0/3 = 0.0%
+- voice:993da052b78f: 0/3 = 0.0%
+- voice:99451752bcce: 2/6 = 33.3%
+- voice:995b73ee7613: 1/3 = 33.3%
+- voice:99ec13d3e6b8: 1/3 = 33.3%
+- voice:9b8f3b42f331: 0/3 = 0.0%
+- voice:9cd5f9090665: 0/3 = 0.0%
+- voice:9d234cd515a9: 2/11 = 18.2%
+- voice:9e218caaf6a7: 2/5 = 40.0%
+- voice:9eb9e9823726: 0/3 = 0.0%
+- voice:9f791dd3c7f9: 0/3 = 0.0%
+- voice:9fa89545eb39: 3/6 = 50.0%
+- voice:a05868a0c1b0: 3/5 = 60.0%
+- voice:a0ae43623720: 0/3 = 0.0%
+- voice:a1c7fe408ebe: 0/5 = 0.0%
+- voice:a2058f4b8f14: 0/3 = 0.0%
+- voice:a234909f5983: 0/2 = 0.0%
+- voice:a341d647e432: 0/3 = 0.0%
+- voice:a48418367a98: 0/3 = 0.0%
+- voice:a567d2dad310: 3/3 = 100.0%
+- voice:a6a484d97be7: 0/6 = 0.0%
+- voice:a6cbf6fd922a: 3/6 = 50.0%
+- voice:a6d9cd5ded50: 1/3 = 33.3%
+- voice:a774b7f85d10: 1/3 = 33.3%
+- voice:a82975a7fb8e: 0/6 = 0.0%
+- voice:a8d0dfc57027: 0/2 = 0.0%
+- voice:a8e78fca08cc: 0/3 = 0.0%
+- voice:a950520c2b79: 0/3 = 0.0%
+- voice:aa3955ba6047: 0/3 = 0.0%
+- voice:aa3d5e1f43fa: 2/3 = 66.7%
+- voice:aa521d481cdb: 3/3 = 100.0%
+- voice:aa68e3ab24c4: 1/3 = 33.3%
+- voice:aaaa5bea2411: 0/3 = 0.0%
+- voice:aab827e2cd1a: 2/3 = 66.7%
+- voice:ab3256b514bb: 0/3 = 0.0%
+- voice:ad564cf560b8: 2/5 = 40.0%
+- voice:ad9725acf809: 0/3 = 0.0%
+- voice:af08a986f875: 0/5 = 0.0%
+- voice:b0aaec59a6dc: 1/3 = 33.3%
+- voice:b192d36e5ed3: 3/3 = 100.0%
+- voice:b1b064ab2def: 3/3 = 100.0%
+- voice:b233493b869c: 0/3 = 0.0%
+- voice:b25997433734: 0/3 = 0.0%
+- voice:b2b39b7d9c02: 0/2 = 0.0%
+- voice:b35e4da8ddd5: 0/2 = 0.0%
+- voice:b3b6e70f658b: 0/3 = 0.0%
+- voice:b5f326f328e8: 3/5 = 60.0%
+- voice:b5f953dbb58a: 1/3 = 33.3%
+- voice:b61dbd1a3c08: 0/6 = 0.0%
+- voice:b65d4c6c1d81: 3/3 = 100.0%
+- voice:b694b900d3aa: 2/6 = 33.3%
+- voice:b72478991c29: 4/6 = 66.7%
+- voice:b81503b3b743: 2/3 = 66.7%
+- voice:ba82e0fb2c56: 1/3 = 33.3%
+- voice:bae25770e6a6: 0/2 = 0.0%
+- voice:bb3a1f8636e3: 0/2 = 0.0%
+- voice:bbf6bb8e338c: 2/3 = 66.7%
+- voice:bbfb21e6db5d: 3/5 = 60.0%
+- voice:bc7dcc04bbb7: 0/3 = 0.0%
+- voice:bcf82efaaf53: 0/3 = 0.0%
+- voice:bd129c273bc6: 3/3 = 100.0%
+- voice:bdc7fd542709: 0/3 = 0.0%
+- voice:bdcf8e8fa4f1: 1/6 = 16.7%
+- voice:bdd1b57a972e: 1/3 = 33.3%
+- voice:be1804e504cd: 0/3 = 0.0%
+- voice:c011b09d47be: 2/3 = 66.7%
+- voice:c0f1b5bef271: 3/3 = 100.0%
+- voice:c1550c98cd76: 0/3 = 0.0%
+- voice:c42185353f68: 0/3 = 0.0%
+- voice:c4c54d93457e: 1/2 = 50.0%
+- voice:c60365e5bd4b: 0/5 = 0.0%
+- voice:c6290cb25b69: 2/3 = 66.7%
+- voice:c6a14463c389: 2/3 = 66.7%
+- voice:c6db82184d07: 2/3 = 66.7%
+- voice:c703de4aea9b: 0/3 = 0.0%
+- voice:c8a7a2377f4c: 3/3 = 100.0%
+- voice:c94f0ea92cf0: 0/3 = 0.0%
+- voice:cba77fabafca: 2/3 = 66.7%
+- voice:cbd66d42c09a: 1/3 = 33.3%
+- voice:ccee3d491601: 0/3 = 0.0%
+- voice:ce2a6b4b92ea: 2/6 = 33.3%
+- voice:cf429159461e: 3/5 = 60.0%
+- voice:cf4556191097: 1/3 = 33.3%
+- voice:d12f4c07272c: 1/5 = 20.0%
+- voice:d24d42bc9405: 2/6 = 33.3%
+- voice:d2aba21a129c: 0/2 = 0.0%
+- voice:d377ef11b328: 0/3 = 0.0%
+- voice:d38104d8e431: 0/3 = 0.0%
+- voice:d3a328988673: 1/2 = 50.0%
+- voice:d3c98a0b2433: 2/3 = 66.7%
+- voice:d3fffb725f66: 0/3 = 0.0%
+- voice:d42d1f95d763: 3/3 = 100.0%
+- voice:d44613fb21a5: 2/3 = 66.7%
+- voice:d4c6c926bdab: 0/3 = 0.0%
+- voice:d53c45a7ace9: 1/3 = 33.3%
+- voice:d73fb89841c8: 0/2 = 0.0%
+- voice:d77f40fff00c: 2/6 = 33.3%
+- voice:d7d82ad9b6bd: 2/6 = 33.3%
+- voice:d852c35cec3a: 2/3 = 66.7%
+- voice:d8955c8cadb2: 0/3 = 0.0%
+- voice:d95e3d9b19ea: 2/6 = 33.3%
+- voice:da4a9ac4827c: 3/3 = 100.0%
+- voice:dca0cc73863c: 0/3 = 0.0%
+- voice:dda1bf6ae4a9: 0/6 = 0.0%
+- voice:e089dc66f182: 1/3 = 33.3%
+- voice:e162f6c0dc9c: 1/5 = 20.0%
+- voice:e17c99dcfe73: 2/3 = 66.7%
+- voice:e2481ec4aaf4: 0/2 = 0.0%
+- voice:e38b81eb8b7d: 3/3 = 100.0%
+- voice:e4c97f8fab49: 0/2 = 0.0%
+- voice:e5073b65e708: 0/3 = 0.0%
+- voice:e78bfd161e9a: 3/3 = 100.0%
+- voice:e856c31c334a: 3/3 = 100.0%
+- voice:e92c2fa650de: 1/6 = 16.7%
+- voice:e9f95f456b0b: 0/6 = 0.0%
+- voice:eb336d99eee1: 2/3 = 66.7%
+- voice:ec4db47b319b: 1/3 = 33.3%
+- voice:ec85a44ab738: 6/12 = 50.0%
+- voice:ed29f793ce4d: 3/6 = 50.0%
+- voice:eea41fd80c5a: 0/6 = 0.0%
+- voice:eebc39418f0e: 0/5 = 0.0%
+- voice:f3aa5bacf5a0: 1/3 = 33.3%
+- voice:f50ff26bf7ff: 0/3 = 0.0%
+- voice:f86b9f7b6d89: 0/3 = 0.0%
+- voice:fa6f6ab772e4: 3/3 = 100.0%
+- voice:fab8c31def03: 1/3 = 33.3%
+- voice:fb260b47fa4d: 3/6 = 50.0%
+- voice:fc53f5cc8e13: 1/3 = 33.3%
+- voice:fdd7b631d3b7: 2/5 = 40.0%
+- voice:fef9c24e9e07: 0/2 = 0.0%
+- voice:ff51ab6dd736: 0/3 = 0.0%
+- voice:ff649e8f1361: 0/6 = 0.0%
+- voice:ff8ebbb5c587: 0/3 = 0.0%
+
+## Misses (967 of 1380 speech clips)
+- a__normal__none__0003.wav: expected a ['jump'], got (none) []
+- a__loud__none__0004.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0017.wav: expected a ['jump'], got n ['big_jump']
+- a__normal__none__0018.wav: expected a ['jump'], got n ['big_jump', 'jump']
+- a__loud__none__0019.wav: expected a ['jump'], got a ['big_jump', 'jump']
+- a__quiet__none__0023.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0026.wav: expected a ['jump'], got (none) []
+- a__normal__none__0027.wav: expected a ['jump'], got (none) []
+- a__loud__none__0028.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0029.wav: expected a ['jump'], got (none) []
+- a__normal__none__0030.wav: expected a ['jump'], got (none) []
+- a__loud__none__0031.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0032.wav: expected a ['jump'], got (none) []
+- a__normal__none__0033.wav: expected a ['jump'], got (none) []
+- a__loud__none__0034.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0035.wav: expected a ['jump'], got (none) []
+- a__normal__none__0036.wav: expected a ['jump'], got (none) []
+- a__loud__none__0037.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0038.wav: expected a ['jump'], got (none) []
+- a__normal__none__0039.wav: expected a ['jump'], got (none) []
+- a__loud__none__0040.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0041.wav: expected a ['jump'], got o ['crouch']
+- a__normal__none__0042.wav: expected a ['jump'], got o ['crouch']
+- a__loud__none__0043.wav: expected a ['jump'], got o ['crouch']
+- a__quiet__none__0044.wav: expected a ['jump'], got (none) []
+- a__normal__none__0045.wav: expected a ['jump'], got (none) []
+- a__loud__none__0046.wav: expected a ['jump'], got (none) []
+- a__normal__none__0060.wav: expected a ['jump'], got u []
+- a__loud__none__0061.wav: expected a ['jump'], got u []
+- a__quiet__none__0068.wav: expected a ['jump'], got o ['crouch']
+- a__normal__none__0069.wav: expected a ['jump'], got o ['crouch']
+- a__loud__none__0070.wav: expected a ['jump'], got o ['crouch']
+- a__quiet__none__0071.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__normal__none__0081.wav: expected a ['jump'], got e ['stop']
+- a__loud__none__0082.wav: expected a ['jump'], got e ['stop']
+- a__quiet__none__0086.wav: expected a ['jump'], got (none) []
+- a__normal__none__0087.wav: expected a ['jump'], got (none) []
+- a__loud__none__0088.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0089.wav: expected a ['jump'], got (none) []
+- a__normal__none__0096.wav: expected a ['jump'], got (none) []
+- a__loud__none__0097.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0101.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0104.wav: expected a ['jump'], got (none) []
+- a__normal__none__0105.wav: expected a ['jump'], got (none) []
+- a__loud__none__0106.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0119.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__normal__none__0120.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__loud__none__0121.wav: expected a ['jump'], got o ['crouch', 'jump']
+- a__quiet__none__0125.wav: expected a ['jump'], got (none) []
+- a__normal__none__0126.wav: expected a ['jump'], got (none) []
+- a__loud__none__0127.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0128.wav: expected a ['jump'], got (none) []
+- a__normal__none__0129.wav: expected a ['jump'], got (none) []
+- a__loud__none__0130.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0131.wav: expected a ['jump'], got (none) []
+- a__normal__none__0153.wav: expected a ['jump'], got (none) []
+- a__loud__none__0154.wav: expected a ['jump'], got (none) []
+- a__normal__none__0165.wav: expected a ['jump'], got (none) []
+- a__loud__none__0166.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0167.wav: expected a ['jump'], got (none) []
+- a__normal__none__0168.wav: expected a ['jump'], got (none) []
+- a__loud__none__0169.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0176.wav: expected a ['jump'], got (none) []
+- a__quiet__none__0179.wav: expected a ['jump'], got (none) []
+- i__quiet__none__0182.wav: expected i [], got (none) []
+- i__normal__none__0183.wav: expected i [], got (none) []
+- i__loud__none__0184.wav: expected i [], got (none) []
+- i__quiet__none__0185.wav: expected i [], got (none) []
+- i__normal__none__0186.wav: expected i [], got (none) []
+- i__loud__none__0187.wav: expected i [], got (none) []
+- i__quiet__none__0188.wav: expected i [], got (none) []
+- i__normal__none__0189.wav: expected i [], got n ['big_jump']
+- i__loud__none__0190.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0191.wav: expected i [], got (none) []
+- i__normal__none__0192.wav: expected i [], got n ['big_jump']
+- i__loud__none__0193.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0194.wav: expected i [], got (none) []
+- i__normal__none__0195.wav: expected i [], got (none) []
+- i__loud__none__0196.wav: expected i [], got (none) []
+- i__quiet__none__0197.wav: expected i [], got (none) []
+- i__normal__none__0198.wav: expected i [], got (none) []
+- i__loud__none__0199.wav: expected i [], got (none) []
+- i__quiet__none__0200.wav: expected i [], got (none) []
+- i__normal__none__0201.wav: expected i [], got (none) []
+- i__loud__none__0202.wav: expected i [], got (none) []
+- i__quiet__none__0203.wav: expected i [], got (none) []
+- i__normal__none__0207.wav: expected i [], got i ['big_jump']
+- i__loud__none__0208.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0212.wav: expected i [], got (none) []
+- i__quiet__none__0215.wav: expected i [], got (none) []
+- i__normal__none__0216.wav: expected i [], got (none) []
+- i__loud__none__0217.wav: expected i [], got (none) []
+- i__quiet__none__0218.wav: expected i [], got (none) []
+- i__normal__none__0219.wav: expected i [], got (none) []
+- i__loud__none__0220.wav: expected i [], got (none) []
+- i__quiet__none__0221.wav: expected i [], got (none) []
+- i__normal__none__0222.wav: expected i [], got n ['big_jump']
+- i__loud__none__0223.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0224.wav: expected i [], got (none) []
+- i__normal__none__0225.wav: expected i [], got (none) []
+- i__loud__none__0226.wav: expected i [], got (none) []
+- i__quiet__none__0227.wav: expected i [], got (none) []
+- i__normal__none__0228.wav: expected i [], got (none) []
+- i__loud__none__0229.wav: expected i [], got (none) []
+- i__normal__none__0234.wav: expected i [], got (none) []
+- i__loud__none__0235.wav: expected i [], got (none) []
+- i__quiet__none__0236.wav: expected i [], got n ['big_jump']
+- i__normal__none__0237.wav: expected i [], got n ['big_jump']
+- i__loud__none__0238.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0239.wav: expected i [], got n ['big_jump']
+- i__normal__none__0240.wav: expected i [], got (none) []
+- i__loud__none__0241.wav: expected i [], got (none) []
+- i__quiet__none__0242.wav: expected i [], got (none) []
+- i__normal__none__0243.wav: expected i [], got n ['big_jump']
+- i__loud__none__0244.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0245.wav: expected i [], got (none) []
+- i__normal__none__0246.wav: expected i [], got a ['jump']
+- i__loud__none__0247.wav: expected i [], got a ['jump']
+- i__quiet__none__0248.wav: expected i [], got (none) []
+- i__normal__none__0249.wav: expected i [], got shi []
+- i__loud__none__0250.wav: expected i [], got shi []
+- i__quiet__none__0251.wav: expected i [], got (none) []
+- i__normal__none__0252.wav: expected i [], got (none) []
+- i__loud__none__0253.wav: expected i [], got (none) []
+- i__quiet__none__0254.wav: expected i [], got (none) []
+- i__normal__none__0255.wav: expected i [], got (none) []
+- i__loud__none__0256.wav: expected i [], got (none) []
+- i__quiet__none__0257.wav: expected i [], got (none) []
+- i__normal__none__0258.wav: expected i [], got e ['stop']
+- i__loud__none__0259.wav: expected i [], got e ['stop']
+- i__quiet__none__0260.wav: expected i [], got (none) []
+- i__normal__none__0261.wav: expected i [], got (none) []
+- i__loud__none__0262.wav: expected i [], got (none) []
+- i__quiet__none__0263.wav: expected i [], got (none) []
+- i__normal__none__0264.wav: expected i [], got (none) []
+- i__loud__none__0265.wav: expected i [], got (none) []
+- i__quiet__none__0266.wav: expected i [], got (none) []
+- i__normal__none__0267.wav: expected i [], got (none) []
+- i__loud__none__0268.wav: expected i [], got (none) []
+- i__quiet__none__0269.wav: expected i [], got n ['big_jump']
+- i__normal__none__0270.wav: expected i [], got n ['big_jump']
+- i__loud__none__0271.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0272.wav: expected i [], got (none) []
+- i__normal__none__0273.wav: expected i [], got (none) []
+- i__loud__none__0274.wav: expected i [], got (none) []
+- i__quiet__none__0275.wav: expected i [], got (none) []
+- i__normal__none__0276.wav: expected i [], got (none) []
+- i__loud__none__0277.wav: expected i [], got (none) []
+- i__quiet__none__0278.wav: expected i [], got (none) []
+- i__quiet__none__0281.wav: expected i [], got (none) []
+- i__normal__none__0282.wav: expected i [], got (none) []
+- i__loud__none__0283.wav: expected i [], got (none) []
+- i__quiet__none__0284.wav: expected i [], got (none) []
+- i__normal__none__0285.wav: expected i [], got (none) []
+- i__loud__none__0286.wav: expected i [], got (none) []
+- i__quiet__none__0287.wav: expected i [], got (none) []
+- i__normal__none__0288.wav: expected i [], got (none) []
+- i__loud__none__0289.wav: expected i [], got (none) []
+- i__quiet__none__0290.wav: expected i [], got (none) []
+- i__normal__none__0291.wav: expected i [], got (none) []
+- i__loud__none__0292.wav: expected i [], got (none) []
+- i__quiet__none__0293.wav: expected i [], got u []
+- i__normal__none__0294.wav: expected i [], got u []
+- i__loud__none__0295.wav: expected i [], got shi []
+- i__quiet__none__0296.wav: expected i [], got u ['stop']
+- i__normal__none__0297.wav: expected i [], got e ['stop']
+- i__loud__none__0298.wav: expected i [], got e ['stop']
+- i__quiet__none__0299.wav: expected i [], got (none) []
+- i__normal__none__0300.wav: expected i [], got (none) []
+- i__loud__none__0301.wav: expected i [], got (none) []
+- i__quiet__none__0302.wav: expected i [], got (none) []
+- i__normal__none__0303.wav: expected i [], got (none) []
+- i__loud__none__0304.wav: expected i [], got (none) []
+- i__quiet__none__0305.wav: expected i [], got (none) []
+- i__normal__none__0306.wav: expected i [], got e ['stop']
+- i__loud__none__0307.wav: expected i [], got e ['stop']
+- i__quiet__none__0308.wav: expected i [], got (none) []
+- i__normal__none__0309.wav: expected i [], got n ['big_jump']
+- i__loud__none__0310.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0311.wav: expected i [], got (none) []
+- i__quiet__none__0314.wav: expected i [], got (none) []
+- i__normal__none__0315.wav: expected i [], got (none) []
+- i__loud__none__0316.wav: expected i [], got (none) []
+- i__quiet__none__0317.wav: expected i [], got (none) []
+- i__normal__none__0318.wav: expected i [], got (none) []
+- i__loud__none__0319.wav: expected i [], got (none) []
+- i__quiet__none__0320.wav: expected i [], got (none) []
+- i__normal__none__0321.wav: expected i [], got (none) []
+- i__loud__none__0322.wav: expected i [], got (none) []
+- i__quiet__none__0323.wav: expected i [], got (none) []
+- i__normal__none__0324.wav: expected i [], got n ['big_jump']
+- i__loud__none__0325.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0326.wav: expected i [], got (none) []
+- i__normal__none__0327.wav: expected i [], got n ['big_jump']
+- i__loud__none__0328.wav: expected i [], got n ['big_jump']
+- i__quiet__none__0329.wav: expected i [], got a ['jump']
+- i__normal__none__0330.wav: expected i [], got a ['jump']
+- i__loud__none__0331.wav: expected i [], got a ['jump']
+- i__quiet__none__0332.wav: expected i [], got (none) []
+- i__normal__none__0333.wav: expected i [], got shi []
+- i__loud__none__0334.wav: expected i [], got shi []
+- i__quiet__none__0335.wav: expected i [], got (none) []
+- i__normal__none__0336.wav: expected i [], got (none) []
+- i__loud__none__0337.wav: expected i [], got (none) []
+- i__quiet__none__0338.wav: expected i [], got (none) []
+- i__normal__none__0339.wav: expected i [], got (none) []
+- i__loud__none__0340.wav: expected i [], got (none) []
+- i__quiet__none__0341.wav: expected i [], got e ['stop']
+- i__normal__none__0342.wav: expected i [], got e ['stop']
+- i__loud__none__0343.wav: expected i [], got e ['stop']
+- i__quiet__none__0344.wav: expected i [], got e ['stop']
+- i__normal__none__0345.wav: expected i [], got e ['stop']
+- i__loud__none__0346.wav: expected i [], got e ['stop']
+- i__quiet__none__0347.wav: expected i [], got (none) []
+- i__normal__none__0348.wav: expected i [], got (none) []
+- i__loud__none__0349.wav: expected i [], got (none) []
+- i__quiet__none__0350.wav: expected i [], got e ['stop']
+- i__normal__none__0351.wav: expected i [], got e ['stop']
+- i__loud__none__0352.wav: expected i [], got e ['stop']
+- i__quiet__none__0353.wav: expected i [], got (none) []
+- i__normal__none__0354.wav: expected i [], got a ['jump']
+- i__loud__none__0355.wav: expected i [], got a ['jump']
+- i__quiet__none__0356.wav: expected i [], got (none) []
+- i__normal__none__0357.wav: expected i [], got (none) []
+- i__loud__none__0358.wav: expected i [], got (none) []
+- i__quiet__none__0359.wav: expected i [], got (none) []
+- u__normal__none__0360.wav: expected u [], got (none) []
+- u__loud__none__0361.wav: expected u [], got (none) []
+- u__quiet__none__0362.wav: expected u [], got (none) []
+- u__normal__none__0363.wav: expected u [], got (none) []
+- u__loud__none__0364.wav: expected u [], got (none) []
+- u__quiet__none__0365.wav: expected u [], got (none) []
+- u__normal__none__0366.wav: expected u [], got (none) []
+- u__loud__none__0367.wav: expected u [], got (none) []
+- u__quiet__none__0368.wav: expected u [], got (none) []
+- u__normal__none__0369.wav: expected u [], got (none) []
+- u__loud__none__0370.wav: expected u [], got (none) []
+- u__quiet__none__0371.wav: expected u [], got (none) []
+- u__normal__none__0372.wav: expected u [], got (none) []
+- u__loud__none__0373.wav: expected u [], got (none) []
+- u__quiet__none__0374.wav: expected u [], got (none) []
+- u__normal__none__0375.wav: expected u [], got (none) []
+- u__loud__none__0376.wav: expected u [], got (none) []
+- u__quiet__none__0377.wav: expected u [], got n ['big_jump']
+- u__normal__none__0378.wav: expected u [], got n ['big_jump']
+- u__loud__none__0379.wav: expected u [], got n ['big_jump']
+- u__quiet__none__0380.wav: expected u [], got n ['big_jump']
+- u__normal__none__0381.wav: expected u [], got (none) []
+- u__loud__none__0382.wav: expected u [], got (none) []
+- u__quiet__none__0383.wav: expected u [], got n ['big_jump']
+- u__normal__none__0384.wav: expected u [], got n ['big_jump']
+- u__loud__none__0385.wav: expected u [], got n ['big_jump']
+- u__quiet__none__0386.wav: expected u [], got (none) []
+- u__normal__none__0387.wav: expected u [], got (none) []
+- u__loud__none__0388.wav: expected u [], got (none) []
+- u__quiet__none__0389.wav: expected u [], got (none) []
+- u__normal__none__0390.wav: expected u [], got (none) []
+- u__loud__none__0391.wav: expected u [], got (none) []
+- u__quiet__none__0392.wav: expected u [], got (none) []
+- u__normal__none__0393.wav: expected u [], got e ['stop']
+- u__loud__none__0394.wav: expected u [], got e ['stop']
+- u__quiet__none__0395.wav: expected u [], got (none) []
+- u__normal__none__0396.wav: expected u [], got (none) []
+- u__loud__none__0397.wav: expected u [], got (none) []
+- u__quiet__none__0398.wav: expected u [], got (none) []
+- u__normal__none__0399.wav: expected u [], got (none) []
+- u__loud__none__0400.wav: expected u [], got (none) []
+- u__quiet__none__0401.wav: expected u [], got (none) []
+- u__normal__none__0402.wav: expected u [], got (none) []
+- u__loud__none__0403.wav: expected u [], got (none) []
+- u__quiet__none__0404.wav: expected u [], got o ['big_jump', 'crouch']
+- u__normal__none__0405.wav: expected u [], got o ['big_jump', 'crouch']
+- u__loud__none__0406.wav: expected u [], got o ['big_jump', 'crouch']
+- u__quiet__none__0407.wav: expected u [], got (none) []
+- u__normal__none__0408.wav: expected u [], got (none) []
+- u__loud__none__0409.wav: expected u [], got (none) []
+- u__quiet__none__0410.wav: expected u [], got (none) []
+- u__normal__none__0411.wav: expected u [], got (none) []
+- u__loud__none__0412.wav: expected u [], got (none) []
+- u__quiet__none__0413.wav: expected u [], got o ['crouch']
+- u__normal__none__0414.wav: expected u [], got o ['crouch']
+- u__loud__none__0415.wav: expected u [], got o ['crouch']
+- u__quiet__none__0416.wav: expected u [], got o ['crouch']
+- u__normal__none__0417.wav: expected u [], got n ['big_jump']
+- u__loud__none__0418.wav: expected u [], got n ['big_jump']
+- u__quiet__none__0419.wav: expected u [], got (none) []
+- u__normal__none__0420.wav: expected u [], got (none) []
+- u__loud__none__0421.wav: expected u [], got (none) []
+- u__quiet__none__0422.wav: expected u [], got (none) []
+- u__normal__none__0423.wav: expected u [], got (none) []
+- u__loud__none__0424.wav: expected u [], got (none) []
+- u__quiet__none__0425.wav: expected u [], got (none) []
+- u__normal__none__0426.wav: expected u [], got (none) []
+- u__loud__none__0427.wav: expected u [], got (none) []
+- u__quiet__none__0428.wav: expected u [], got (none) []
+- u__normal__none__0429.wav: expected u [], got (none) []
+- u__loud__none__0430.wav: expected u [], got (none) []
+- u__quiet__none__0431.wav: expected u [], got (none) []
+- u__normal__none__0432.wav: expected u [], got (none) []
+- u__loud__none__0433.wav: expected u [], got (none) []
+- u__quiet__none__0434.wav: expected u [], got (none) []
+- u__normal__none__0435.wav: expected u [], got (none) []
+- u__loud__none__0436.wav: expected u [], got (none) []
+- u__quiet__none__0437.wav: expected u [], got (none) []
+- u__normal__none__0438.wav: expected u [], got (none) []
+- u__loud__none__0439.wav: expected u [], got (none) []
+- u__quiet__none__0440.wav: expected u [], got (none) []
+- u__normal__none__0441.wav: expected u [], got (none) []
+- u__loud__none__0442.wav: expected u [], got (none) []
+- u__quiet__none__0443.wav: expected u [], got (none) []
+- u__normal__none__0444.wav: expected u [], got (none) []
+- u__loud__none__0445.wav: expected u [], got (none) []
+- u__quiet__none__0446.wav: expected u [], got (none) []
+- u__normal__none__0447.wav: expected u [], got e ['stop']
+- u__loud__none__0448.wav: expected u [], got e ['stop']
+- u__quiet__none__0449.wav: expected u [], got (none) []
+- u__normal__none__0450.wav: expected u [], got (none) []
+- u__loud__none__0451.wav: expected u [], got (none) []
+- u__quiet__none__0452.wav: expected u [], got (none) []
+- u__normal__none__0453.wav: expected u [], got (none) []
+- u__loud__none__0454.wav: expected u [], got (none) []
+- u__quiet__none__0455.wav: expected u [], got (none) []
+- u__normal__none__0456.wav: expected u [], got (none) []
+- u__loud__none__0457.wav: expected u [], got (none) []
+- u__quiet__none__0458.wav: expected u [], got a ['jump']
+- u__normal__none__0459.wav: expected u [], got a ['jump']
+- u__loud__none__0460.wav: expected u [], got a ['jump']
+- u__quiet__none__0461.wav: expected u [], got (none) []
+- u__normal__none__0462.wav: expected u [], got (none) []
+- u__loud__none__0463.wav: expected u [], got (none) []
+- u__quiet__none__0464.wav: expected u [], got (none) []
+- u__quiet__none__0467.wav: expected u [], got (none) []
+- u__normal__none__0468.wav: expected u [], got (none) []
+- u__loud__none__0469.wav: expected u [], got (none) []
+- u__normal__none__0474.wav: expected u [], got (none) []
+- u__loud__none__0475.wav: expected u [], got (none) []
+- u__quiet__none__0476.wav: expected u [], got (none) []
+- u__normal__none__0477.wav: expected u [], got (none) []
+- u__loud__none__0478.wav: expected u [], got (none) []
+- u__normal__none__0480.wav: expected u [], got u ['stop']
+- u__loud__none__0481.wav: expected u [], got e ['stop']
+- u__quiet__none__0482.wav: expected u [], got u ['stop']
+- u__normal__none__0483.wav: expected u [], got e ['stop']
+- u__loud__none__0484.wav: expected u [], got e ['stop']
+- u__quiet__none__0485.wav: expected u [], got (none) []
+- u__normal__none__0486.wav: expected u [], got o ['crouch']
+- u__loud__none__0487.wav: expected u [], got o ['crouch']
+- u__quiet__none__0488.wav: expected u [], got (none) []
+- u__normal__none__0489.wav: expected u [], got (none) []
+- u__loud__none__0490.wav: expected u [], got (none) []
+- u__quiet__none__0494.wav: expected u [], got (none) []
+- u__normal__none__0495.wav: expected u [], got n ['big_jump']
+- u__loud__none__0496.wav: expected u [], got n ['big_jump']
+- u__quiet__none__0497.wav: expected u [], got (none) []
+- u__quiet__none__0500.wav: expected u [], got (none) []
+- u__normal__none__0501.wav: expected u [], got o ['crouch']
+- u__loud__none__0502.wav: expected u [], got o ['crouch']
+- u__quiet__none__0503.wav: expected u [], got (none) []
+- u__normal__none__0504.wav: expected u [], got (none) []
+- u__loud__none__0505.wav: expected u [], got (none) []
+- u__quiet__none__0506.wav: expected u [], got (none) []
+- u__normal__none__0507.wav: expected u [], got (none) []
+- u__loud__none__0508.wav: expected u [], got (none) []
+- u__quiet__none__0509.wav: expected u [], got (none) []
+- u__normal__none__0510.wav: expected u [], got a ['jump']
+- u__loud__none__0511.wav: expected u [], got a ['jump']
+- u__quiet__none__0512.wav: expected u [], got (none) []
+- u__normal__none__0513.wav: expected u [], got (none) []
+- u__loud__none__0514.wav: expected u [], got (none) []
+- u__quiet__none__0515.wav: expected u [], got (none) []
+- u__normal__none__0516.wav: expected u [], got (none) []
+- u__loud__none__0517.wav: expected u [], got (none) []
+- u__quiet__none__0518.wav: expected u [], got (none) []
+- u__normal__none__0519.wav: expected u [], got i []
+- u__loud__none__0520.wav: expected u [], got i []
+- u__quiet__none__0521.wav: expected u [], got (none) []
+- u__normal__none__0522.wav: expected u [], got (none) []
+- u__loud__none__0523.wav: expected u [], got (none) []
+- u__quiet__none__0524.wav: expected u [], got (none) []
+- u__normal__none__0525.wav: expected u [], got e ['stop']
+- u__loud__none__0526.wav: expected u [], got e ['stop']
+- u__quiet__none__0527.wav: expected u [], got o ['crouch']
+- u__normal__none__0528.wav: expected u [], got o ['crouch']
+- u__loud__none__0529.wav: expected u [], got o ['crouch']
+- u__quiet__none__0530.wav: expected u [], got (none) []
+- u__normal__none__0531.wav: expected u [], got (none) []
+- u__loud__none__0532.wav: expected u [], got (none) []
+- u__quiet__none__0533.wav: expected u [], got (none) []
+- u__normal__none__0534.wav: expected u [], got (none) []
+- u__loud__none__0535.wav: expected u [], got (none) []
+- u__quiet__none__0536.wav: expected u [], got (none) []
+- u__quiet__none__0539.wav: expected u [], got e ['stop']
+- e__quiet__none__0542.wav: expected e ['stop'], got (none) []
+- e__normal__none__0543.wav: expected e ['stop'], got (none) []
+- e__loud__none__0544.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0545.wav: expected e ['stop'], got u []
+- e__normal__none__0546.wav: expected e ['stop'], got u []
+- e__loud__none__0547.wav: expected e ['stop'], got u []
+- e__quiet__none__0548.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0551.wav: expected e ['stop'], got (none) []
+- e__normal__none__0552.wav: expected e ['stop'], got a ['jump']
+- e__loud__none__0553.wav: expected e ['stop'], got a ['jump']
+- e__normal__none__0558.wav: expected e ['stop'], got (none) []
+- e__loud__none__0559.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0560.wav: expected e ['stop'], got a ['jump']
+- e__normal__none__0561.wav: expected e ['stop'], got a ['jump']
+- e__loud__none__0562.wav: expected e ['stop'], got a ['jump']
+- e__quiet__none__0563.wav: expected e ['stop'], got (none) []
+- e__normal__none__0564.wav: expected e ['stop'], got (none) []
+- e__loud__none__0565.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0566.wav: expected e ['stop'], got (none) []
+- e__normal__none__0567.wav: expected e ['stop'], got (none) []
+- e__loud__none__0568.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0569.wav: expected e ['stop'], got (none) []
+- e__normal__none__0570.wav: expected e ['stop'], got (none) []
+- e__loud__none__0571.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0572.wav: expected e ['stop'], got (none) []
+- e__normal__none__0573.wav: expected e ['stop'], got (none) []
+- e__loud__none__0574.wav: expected e ['stop'], got (none) []
+- e__normal__none__0579.wav: expected e ['stop'], got u []
+- e__loud__none__0580.wav: expected e ['stop'], got u []
+- e__quiet__none__0581.wav: expected e ['stop'], got (none) []
+- e__loud__none__0586.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0587.wav: expected e ['stop'], got (none) []
+- e__normal__none__0588.wav: expected e ['stop'], got (none) []
+- e__loud__none__0589.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0590.wav: expected e ['stop'], got (none) []
+- e__normal__none__0591.wav: expected e ['stop'], got (none) []
+- e__loud__none__0592.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0593.wav: expected e ['stop'], got (none) []
+- e__normal__none__0594.wav: expected e ['stop'], got (none) []
+- e__loud__none__0595.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0596.wav: expected e ['stop'], got a ['jump']
+- e__normal__none__0597.wav: expected e ['stop'], got a ['jump']
+- e__loud__none__0598.wav: expected e ['stop'], got a ['jump']
+- e__quiet__none__0599.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0605.wav: expected e ['stop'], got (none) []
+- e__normal__none__0606.wav: expected e ['stop'], got u []
+- e__loud__none__0607.wav: expected e ['stop'], got u []
+- e__quiet__none__0608.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0611.wav: expected e ['stop'], got (none) []
+- e__normal__none__0612.wav: expected e ['stop'], got (none) []
+- e__loud__none__0613.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0614.wav: expected e ['stop'], got (none) []
+- e__normal__none__0615.wav: expected e ['stop'], got (none) []
+- e__loud__none__0616.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0617.wav: expected e ['stop'], got (none) []
+- e__normal__none__0618.wav: expected e ['stop'], got a ['jump']
+- e__loud__none__0619.wav: expected e ['stop'], got a ['jump']
+- e__quiet__none__0620.wav: expected e ['stop'], got (none) []
+- e__normal__none__0621.wav: expected e ['stop'], got (none) []
+- e__loud__none__0622.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0623.wav: expected e ['stop'], got (none) []
+- e__normal__none__0624.wav: expected e ['stop'], got (none) []
+- e__loud__none__0625.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0632.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0635.wav: expected e ['stop'], got (none) []
+- e__normal__none__0636.wav: expected e ['stop'], got (none) []
+- e__loud__none__0637.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0638.wav: expected e ['stop'], got (none) []
+- e__normal__none__0639.wav: expected e ['stop'], got (none) []
+- e__loud__none__0640.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0641.wav: expected e ['stop'], got (none) []
+- e__normal__none__0642.wav: expected e ['stop'], got (none) []
+- e__loud__none__0643.wav: expected e ['stop'], got i []
+- e__quiet__none__0644.wav: expected e ['stop'], got i ['stop']
+- e__quiet__none__0647.wav: expected e ['stop'], got a ['jump']
+- e__normal__none__0648.wav: expected e ['stop'], got a ['jump']
+- e__loud__none__0649.wav: expected e ['stop'], got a ['jump']
+- e__quiet__none__0650.wav: expected e ['stop'], got (none) []
+- e__normal__none__0651.wav: expected e ['stop'], got (none) []
+- e__loud__none__0652.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0653.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0656.wav: expected e ['stop'], got (none) []
+- e__normal__none__0657.wav: expected e ['stop'], got u []
+- e__loud__none__0658.wav: expected e ['stop'], got u []
+- e__quiet__none__0659.wav: expected e ['stop'], got (none) []
+- e__normal__none__0660.wav: expected e ['stop'], got (none) []
+- e__loud__none__0661.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0665.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0674.wav: expected e ['stop'], got (none) []
+- e__normal__none__0675.wav: expected e ['stop'], got (none) []
+- e__loud__none__0676.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0677.wav: expected e ['stop'], got (none) []
+- e__normal__none__0678.wav: expected e ['stop'], got (none) []
+- e__loud__none__0679.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0680.wav: expected e ['stop'], got (none) []
+- e__normal__none__0681.wav: expected e ['stop'], got (none) []
+- e__loud__none__0682.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0683.wav: expected e ['stop'], got (none) []
+- e__normal__none__0684.wav: expected e ['stop'], got (none) []
+- e__loud__none__0685.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0686.wav: expected e ['stop'], got (none) []
+- e__normal__none__0687.wav: expected e ['stop'], got (none) []
+- e__loud__none__0688.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0689.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0692.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0695.wav: expected e ['stop'], got (none) []
+- e__normal__none__0696.wav: expected e ['stop'], got (none) []
+- e__loud__none__0697.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0698.wav: expected e ['stop'], got (none) []
+- e__normal__none__0699.wav: expected e ['stop'], got (none) []
+- e__loud__none__0700.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0701.wav: expected e ['stop'], got (none) []
+- e__normal__none__0702.wav: expected e ['stop'], got (none) []
+- e__loud__none__0703.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0704.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0713.wav: expected e ['stop'], got (none) []
+- e__normal__none__0714.wav: expected e ['stop'], got a ['jump']
+- e__loud__none__0715.wav: expected e ['stop'], got a ['jump']
+- e__quiet__none__0716.wav: expected e ['stop'], got (none) []
+- e__normal__none__0717.wav: expected e ['stop'], got (none) []
+- e__loud__none__0718.wav: expected e ['stop'], got (none) []
+- e__quiet__none__0719.wav: expected e ['stop'], got (none) []
+- o__normal__none__0720.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0721.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0722.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0723.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0724.wav: expected o ['crouch'], got n ['big_jump']
+- o__quiet__none__0725.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0726.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0727.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0728.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0729.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0730.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0731.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0732.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0733.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0734.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0735.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0736.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0737.wav: expected o ['crouch'], got u ['crouch']
+- o__normal__none__0738.wav: expected o ['crouch'], got u ['crouch']
+- o__loud__none__0739.wav: expected o ['crouch'], got u ['crouch']
+- o__quiet__none__0740.wav: expected o ['crouch'], got u ['big_jump']
+- o__normal__none__0741.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0742.wav: expected o ['crouch'], got n ['big_jump']
+- o__quiet__none__0743.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0744.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0745.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0746.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0747.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0748.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0749.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0750.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0751.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0752.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0753.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0754.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0758.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0763.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0764.wav: expected o ['crouch'], got n ['big_jump']
+- o__normal__none__0765.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0766.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0767.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0768.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0769.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0770.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0773.wav: expected o ['crouch'], got a ['jump']
+- o__normal__none__0774.wav: expected o ['crouch'], got a ['jump']
+- o__loud__none__0775.wav: expected o ['crouch'], got a ['jump']
+- o__quiet__none__0776.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0777.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0778.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0785.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0786.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0787.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0792.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0793.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0794.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0795.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0796.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0797.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0800.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0801.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0802.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0807.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0808.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0809.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0810.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0811.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0812.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0813.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0814.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0818.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0819.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0820.wav: expected o ['crouch'], got n ['big_jump']
+- o__quiet__none__0821.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0822.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0823.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0824.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0825.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0826.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0830.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0831.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0832.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0837.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0838.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0842.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0843.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0844.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0854.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0855.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0856.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0857.wav: expected o ['crouch'], got n ['big_jump']
+- o__normal__none__0858.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0859.wav: expected o ['crouch'], got n ['big_jump']
+- o__quiet__none__0860.wav: expected o ['crouch'], got n ['big_jump']
+- o__normal__none__0861.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0862.wav: expected o ['crouch'], got n ['big_jump']
+- o__quiet__none__0869.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0870.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0871.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0874.wav: expected o ['crouch'], got yo []
+- o__quiet__none__0878.wav: expected o ['crouch'], got a ['jump']
+- o__normal__none__0879.wav: expected o ['crouch'], got a ['jump']
+- o__loud__none__0880.wav: expected o ['crouch'], got a ['jump']
+- o__quiet__none__0881.wav: expected o ['crouch'], got a ['jump']
+- o__normal__none__0882.wav: expected o ['crouch'], got a ['jump']
+- o__loud__none__0883.wav: expected o ['crouch'], got a ['jump']
+- o__quiet__none__0884.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0885.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0886.wav: expected o ['crouch'], got (none) []
+- o__quiet__none__0887.wav: expected o ['crouch'], got n ['big_jump']
+- o__normal__none__0888.wav: expected o ['crouch'], got n ['big_jump']
+- o__loud__none__0889.wav: expected o ['crouch'], got n ['big_jump']
+- o__quiet__none__0893.wav: expected o ['crouch'], got (none) []
+- o__normal__none__0894.wav: expected o ['crouch'], got (none) []
+- o__loud__none__0895.wav: expected o ['crouch'], got (none) []
+- n__normal__none__0900.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0901.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0902.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0903.wav: expected n ['big_jump'], got shi []
+- n__loud__none__0904.wav: expected n ['big_jump'], got shi []
+- n__quiet__none__0905.wav: expected n ['big_jump'], got e ['stop']
+- n__normal__none__0906.wav: expected n ['big_jump'], got e ['stop']
+- n__loud__none__0907.wav: expected n ['big_jump'], got e ['stop']
+- n__quiet__none__0908.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0909.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0910.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0911.wav: expected n ['big_jump'], got a ['crouch', 'jump']
+- n__normal__none__0912.wav: expected n ['big_jump'], got o ['crouch', 'jump']
+- n__loud__none__0913.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0914.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0915.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0916.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0917.wav: expected n ['big_jump'], got o ['crouch']
+- n__normal__none__0918.wav: expected n ['big_jump'], got o ['big_jump', 'crouch']
+- n__loud__none__0919.wav: expected n ['big_jump'], got n ['big_jump', 'crouch']
+- n__quiet__none__0920.wav: expected n ['big_jump'], got o ['crouch']
+- n__normal__none__0921.wav: expected n ['big_jump'], got o ['crouch']
+- n__loud__none__0922.wav: expected n ['big_jump'], got o ['crouch']
+- n__quiet__none__0923.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0924.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0925.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0929.wav: expected n ['big_jump'], got u []
+- n__normal__none__0930.wav: expected n ['big_jump'], got u []
+- n__loud__none__0931.wav: expected n ['big_jump'], got u []
+- n__quiet__none__0932.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0933.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0934.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0935.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0936.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0937.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0938.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0939.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0940.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0941.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0942.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0943.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0944.wav: expected n ['big_jump'], got u []
+- n__normal__none__0945.wav: expected n ['big_jump'], got u []
+- n__loud__none__0946.wav: expected n ['big_jump'], got u []
+- n__quiet__none__0947.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0948.wav: expected n ['big_jump'], got o ['crouch']
+- n__loud__none__0949.wav: expected n ['big_jump'], got o ['crouch']
+- n__quiet__none__0950.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0951.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0952.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0953.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0954.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0955.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0956.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0957.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0958.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0959.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0960.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0961.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0962.wav: expected n ['big_jump'], got a ['big_jump', 'jump']
+- n__normal__none__0966.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0967.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0968.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0969.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0970.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0974.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0975.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0976.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0980.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0981.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0982.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__0983.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__0984.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0985.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__0988.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0992.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0993.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0994.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0995.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__0996.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__0997.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__0998.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1001.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1002.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__1003.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1004.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1005.wav: expected n ['big_jump'], got o ['crouch']
+- n__loud__none__1006.wav: expected n ['big_jump'], got o ['crouch']
+- n__quiet__none__1010.wav: expected n ['big_jump'], got i []
+- n__normal__none__1011.wav: expected n ['big_jump'], got i []
+- n__loud__none__1012.wav: expected n ['big_jump'], got i []
+- n__quiet__none__1013.wav: expected n ['big_jump'], got i []
+- n__quiet__none__1016.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1019.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1028.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__1029.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__1030.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__1031.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1032.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__1033.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1034.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1035.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__1036.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1040.wav: expected n ['big_jump'], got a ['jump']
+- n__normal__none__1041.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__1042.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__1052.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1053.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__1054.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1055.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1056.wav: expected n ['big_jump'], got e ['stop']
+- n__loud__none__1057.wav: expected n ['big_jump'], got e ['stop']
+- n__quiet__none__1058.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1061.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1062.wav: expected n ['big_jump'], got (none) []
+- n__loud__none__1063.wav: expected n ['big_jump'], got (none) []
+- n__quiet__none__1064.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1065.wav: expected n ['big_jump'], got e ['stop']
+- n__loud__none__1066.wav: expected n ['big_jump'], got e ['stop']
+- n__quiet__none__1067.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1074.wav: expected n ['big_jump'], got o ['crouch']
+- n__loud__none__1075.wav: expected n ['big_jump'], got o ['crouch']
+- n__quiet__none__1076.wav: expected n ['big_jump'], got (none) []
+- n__normal__none__1077.wav: expected n ['big_jump'], got a ['jump']
+- n__loud__none__1078.wav: expected n ['big_jump'], got a ['jump']
+- n__quiet__none__1079.wav: expected n ['big_jump'], got (none) []
+- shi__quiet__none__1082.wav: expected shi [], got (none) []
+- shi__normal__none__1083.wav: expected shi [], got (none) []
+- shi__loud__none__1084.wav: expected shi [], got (none) []
+- shi__quiet__none__1085.wav: expected shi [], got (none) []
+- shi__normal__none__1086.wav: expected shi [], got (none) []
+- shi__loud__none__1087.wav: expected shi [], got (none) []
+- shi__quiet__none__1088.wav: expected shi [], got (none) []
+- shi__normal__none__1089.wav: expected shi [], got (none) []
+- shi__loud__none__1090.wav: expected shi [], got (none) []
+- shi__quiet__none__1091.wav: expected shi [], got (none) []
+- shi__quiet__none__1094.wav: expected shi [], got (none) []
+- shi__normal__none__1095.wav: expected shi [], got (none) []
+- shi__loud__none__1096.wav: expected shi [], got (none) []
+- shi__quiet__none__1097.wav: expected shi [], got (none) []
+- shi__normal__none__1098.wav: expected shi [], got (none) []
+- shi__loud__none__1099.wav: expected shi [], got (none) []
+- shi__quiet__none__1103.wav: expected shi [], got (none) []
+- shi__normal__none__1104.wav: expected shi [], got (none) []
+- shi__loud__none__1105.wav: expected shi [], got (none) []
+- shi__quiet__none__1106.wav: expected shi [], got (none) []
+- shi__normal__none__1107.wav: expected shi [], got (none) []
+- shi__loud__none__1108.wav: expected shi [], got (none) []
+- shi__quiet__none__1109.wav: expected shi [], got (none) []
+- shi__normal__none__1110.wav: expected shi [], got (none) []
+- shi__loud__none__1111.wav: expected shi [], got (none) []
+- shi__quiet__none__1112.wav: expected shi [], got (none) []
+- shi__normal__none__1113.wav: expected shi [], got (none) []
+- shi__loud__none__1114.wav: expected shi [], got (none) []
+- shi__quiet__none__1118.wav: expected shi [], got e ['stop']
+- shi__normal__none__1119.wav: expected shi [], got e ['stop']
+- shi__normal__none__1125.wav: expected shi [], got (none) []
+- shi__loud__none__1126.wav: expected shi [], got (none) []
+- shi__quiet__none__1130.wav: expected shi [], got (none) []
+- shi__normal__none__1131.wav: expected shi [], got (none) []
+- shi__loud__none__1132.wav: expected shi [], got (none) []
+- shi__quiet__none__1136.wav: expected shi [], got (none) []
+- shi__normal__none__1137.wav: expected shi [], got (none) []
+- shi__loud__none__1138.wav: expected shi [], got (none) []
+- shi__quiet__none__1139.wav: expected shi [], got (none) []
+- shi__normal__none__1140.wav: expected shi [], got (none) []
+- shi__loud__none__1141.wav: expected shi [], got (none) []
+- shi__quiet__none__1145.wav: expected shi [], got (none) []
+- shi__quiet__none__1148.wav: expected shi [], got (none) []
+- shi__normal__none__1149.wav: expected shi [], got (none) []
+- shi__loud__none__1150.wav: expected shi [], got (none) []
+- shi__quiet__none__1151.wav: expected shi [], got (none) []
+- shi__normal__none__1152.wav: expected shi [], got (none) []
+- shi__loud__none__1153.wav: expected shi [], got (none) []
+- shi__normal__none__1158.wav: expected shi [], got (none) []
+- shi__loud__none__1159.wav: expected shi [], got (none) []
+- shi__quiet__none__1160.wav: expected shi [], got (none) []
+- shi__normal__none__1161.wav: expected shi [], got i []
+- shi__loud__none__1162.wav: expected shi [], got i []
+- shi__quiet__none__1163.wav: expected shi [], got (none) []
+- shi__normal__none__1164.wav: expected shi [], got (none) []
+- shi__loud__none__1165.wav: expected shi [], got (none) []
+- shi__quiet__none__1172.wav: expected shi [], got (none) []
+- shi__normal__none__1173.wav: expected shi [], got (none) []
+- shi__loud__none__1174.wav: expected shi [], got (none) []
+- shi__quiet__none__1175.wav: expected shi [], got (none) []
+- shi__normal__none__1176.wav: expected shi [], got (none) []
+- shi__loud__none__1177.wav: expected shi [], got (none) []
+- shi__quiet__none__1178.wav: expected shi [], got (none) []
+- shi__normal__none__1179.wav: expected shi [], got e ['stop']
+- shi__loud__none__1180.wav: expected shi [], got e ['stop']
+- shi__quiet__none__1181.wav: expected shi [], got (none) []
+- shi__normal__none__1182.wav: expected shi [], got (none) []
+- shi__loud__none__1183.wav: expected shi [], got (none) []
+- shi__normal__none__1188.wav: expected shi [], got e ['stop']
+- shi__loud__none__1189.wav: expected shi [], got e ['stop']
+- shi__quiet__none__1193.wav: expected shi [], got shi ['stop']
+- shi__normal__none__1194.wav: expected shi [], got shi ['stop']
+- shi__loud__none__1195.wav: expected shi [], got shi ['stop']
+- shi__quiet__none__1196.wav: expected shi [], got (none) []
+- shi__normal__none__1197.wav: expected shi [], got (none) []
+- shi__loud__none__1198.wav: expected shi [], got (none) []
+- shi__quiet__none__1199.wav: expected shi [], got (none) []
+- shi__quiet__none__1202.wav: expected shi [], got (none) []
+- shi__normal__none__1203.wav: expected shi [], got (none) []
+- shi__loud__none__1204.wav: expected shi [], got (none) []
+- shi__quiet__none__1205.wav: expected shi [], got (none) []
+- shi__normal__none__1206.wav: expected shi [], got (none) []
+- shi__loud__none__1207.wav: expected shi [], got (none) []
+- shi__quiet__none__1208.wav: expected shi [], got (none) []
+- shi__quiet__none__1211.wav: expected shi [], got (none) []
+- shi__normal__none__1212.wav: expected shi [], got (none) []
+- shi__loud__none__1213.wav: expected shi [], got (none) []
+- shi__quiet__none__1214.wav: expected shi [], got (none) []
+- shi__normal__none__1215.wav: expected shi [], got u []
+- shi__loud__none__1216.wav: expected shi [], got u []
+- shi__quiet__none__1217.wav: expected shi [], got (none) []
+- shi__normal__none__1218.wav: expected shi [], got (none) []
+- shi__loud__none__1219.wav: expected shi [], got (none) []
+- shi__quiet__none__1223.wav: expected shi [], got (none) []
+- shi__normal__none__1224.wav: expected shi [], got (none) []
+- shi__loud__none__1225.wav: expected shi [], got (none) []
+- shi__normal__none__1233.wav: expected shi [], got u []
+- shi__quiet__none__1235.wav: expected shi [], got u []
+- shi__normal__none__1236.wav: expected shi [], got (none) []
+- shi__loud__none__1237.wav: expected shi [], got (none) []
+- shi__quiet__none__1238.wav: expected shi [], got (none) []
+- shi__normal__none__1239.wav: expected shi [], got (none) []
+- shi__loud__none__1240.wav: expected shi [], got (none) []
+- shi__quiet__none__1247.wav: expected shi [], got (none) []
+- shi__quiet__none__1250.wav: expected shi [], got (none) []
+- shi__normal__none__1251.wav: expected shi [], got (none) []
+- shi__loud__none__1252.wav: expected shi [], got (none) []
+- shi__quiet__none__1253.wav: expected shi [], got (none) []
+- shi__normal__none__1254.wav: expected shi [], got (none) []
+- shi__loud__none__1255.wav: expected shi [], got (none) []
+- shi__quiet__none__1256.wav: expected shi [], got (none) []
+- shi__normal__none__1257.wav: expected shi [], got e ['stop']
+- shi__loud__none__1258.wav: expected shi [], got e ['stop']
+- shi__quiet__none__1259.wav: expected shi [], got a ['jump']
+- ya__normal__none__1260.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1261.wav: expected ya ['turn'], got a ['big_jump', 'jump', 'turn']
+- ya__normal__none__1262.wav: expected ya ['turn'], got n ['big_jump', 'jump', 'turn']
+- ya__loud__none__1263.wav: expected ya ['turn'], got a ['jump', 'turn']
+- ya__normal__none__1264.wav: expected ya ['turn'], got a ['jump', 'turn']
+- ya__loud__none__1265.wav: expected ya ['turn'], got ya ['jump', 'turn']
+- ya__normal__none__1266.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1267.wav: expected ya ['turn'], got shi ['crouch', 'jump']
+- ya__normal__none__1268.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__loud__none__1269.wav: expected ya ['turn'], got yo ['jump']
+- ya__normal__none__1270.wav: expected ya ['turn'], got yu []
+- ya__loud__none__1271.wav: expected ya ['turn'], got e ['jump', 'stop']
+- ya__normal__none__1272.wav: expected ya ['turn'], got e ['jump', 'stop']
+- ya__loud__none__1273.wav: expected ya ['turn'], got e ['jump', 'stop', 'turn']
+- ya__loud__none__1275.wav: expected ya ['turn'], got ya ['jump', 'turn']
+- ya__normal__none__1276.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1277.wav: expected ya ['turn'], got a ['jump']
+- ya__normal__none__1278.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1279.wav: expected ya ['turn'], got a ['jump']
+- ya__normal__none__1280.wav: expected ya ['turn'], got a ['jump', 'turn']
+- ya__loud__none__1285.wav: expected ya ['turn'], got ya ['jump', 'turn']
+- ya__normal__none__1286.wav: expected ya ['turn'], got a ['jump', 'turn']
+- ya__normal__none__1288.wav: expected ya ['turn'], got ya ['big_jump', 'turn']
+- ya__loud__none__1289.wav: expected ya ['turn'], got n ['big_jump', 'jump', 'turn']
+- ya__normal__none__1290.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1291.wav: expected ya ['turn'], got u ['jump', 'turn']
+- ya__normal__none__1292.wav: expected ya ['turn'], got ya ['big_jump', 'turn']
+- ya__loud__none__1293.wav: expected ya ['turn'], got n ['big_jump', 'turn']
+- ya__loud__none__1297.wav: expected ya ['turn'], got (none) []
+- ya__normal__none__1298.wav: expected ya ['turn'], got (none) []
+- ya__normal__none__1302.wav: expected ya ['turn'], got u []
+- ya__loud__none__1303.wav: expected ya ['turn'], got u ['turn']
+- ya__normal__none__1306.wav: expected ya ['turn'], got e ['stop']
+- ya__loud__none__1307.wav: expected ya ['turn'], got e ['big_jump', 'stop', 'turn']
+- ya__normal__none__1308.wav: expected ya ['turn'], got n ['big_jump', 'turn']
+- ya__loud__none__1309.wav: expected ya ['turn'], got n ['big_jump', 'jump', 'turn']
+- ya__normal__none__1310.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1311.wav: expected ya ['turn'], got a ['jump', 'turn']
+- ya__normal__none__1314.wav: expected ya ['turn'], got yo ['turn']
+- ya__loud__none__1315.wav: expected ya ['turn'], got yo ['jump', 'stop', 'turn']
+- ya__normal__none__1316.wav: expected ya ['turn'], got e ['jump', 'stop']
+- ya__loud__none__1317.wav: expected ya ['turn'], got e ['jump', 'stop', 'turn']
+- ya__loud__none__1319.wav: expected ya ['turn'], got ya ['big_jump', 'turn']
+- ya__normal__none__1320.wav: expected ya ['turn'], got n ['big_jump', 'turn']
+- ya__loud__none__1321.wav: expected ya ['turn'], got i ['big_jump', 'turn']
+- ya__loud__none__1323.wav: expected ya ['turn'], got ya ['big_jump', 'crouch', 'turn']
+- ya__normal__none__1324.wav: expected ya ['turn'], got n ['big_jump', 'crouch', 'jump']
+- ya__loud__none__1325.wav: expected ya ['turn'], got n ['big_jump', 'crouch', 'jump']
+- ya__normal__none__1326.wav: expected ya ['turn'], got (none) []
+- ya__loud__none__1327.wav: expected ya ['turn'], got a ['jump']
+- ya__normal__none__1328.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1329.wav: expected ya ['turn'], got yo ['jump']
+- ya__normal__none__1330.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1331.wav: expected ya ['turn'], got a ['jump']
+- ya__normal__none__1332.wav: expected ya ['turn'], got i []
+- ya__loud__none__1333.wav: expected ya ['turn'], got i []
+- ya__normal__none__1334.wav: expected ya ['turn'], got (none) []
+- ya__loud__none__1335.wav: expected ya ['turn'], got i []
+- ya__normal__none__1336.wav: expected ya ['turn'], got i []
+- ya__loud__none__1337.wav: expected ya ['turn'], got i ['big_jump', 'turn']
+- ya__normal__none__1338.wav: expected ya ['turn'], got i ['big_jump', 'turn']
+- ya__loud__none__1339.wav: expected ya ['turn'], got i ['big_jump', 'turn']
+- ya__normal__none__1340.wav: expected ya ['turn'], got e ['stop']
+- ya__loud__none__1341.wav: expected ya ['turn'], got e ['stop', 'turn']
+- ya__normal__none__1344.wav: expected ya ['turn'], got i []
+- ya__loud__none__1345.wav: expected ya ['turn'], got i []
+- ya__normal__none__1346.wav: expected ya ['turn'], got u ['big_jump']
+- ya__loud__none__1347.wav: expected ya ['turn'], got n ['big_jump']
+- ya__normal__none__1348.wav: expected ya ['turn'], got n ['big_jump']
+- ya__loud__none__1349.wav: expected ya ['turn'], got n ['big_jump', 'turn']
+- ya__normal__none__1350.wav: expected ya ['turn'], got yo ['turn']
+- ya__loud__none__1351.wav: expected ya ['turn'], got yo ['turn']
+- ya__normal__none__1352.wav: expected ya ['turn'], got yo ['crouch']
+- ya__loud__none__1353.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__normal__none__1354.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1355.wav: expected ya ['turn'], got a ['jump']
+- ya__normal__none__1356.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1357.wav: expected ya ['turn'], got a ['jump']
+- ya__normal__none__1358.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1359.wav: expected ya ['turn'], got a ['jump', 'turn']
+- ya__normal__none__1360.wav: expected ya ['turn'], got ya ['jump', 'turn']
+- ya__loud__none__1361.wav: expected ya ['turn'], got a ['jump', 'stop']
+- ya__normal__none__1362.wav: expected ya ['turn'], got e ['crouch', 'jump', 'stop']
+- ya__loud__none__1363.wav: expected ya ['turn'], got e ['crouch', 'stop']
+- ya__normal__none__1364.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__loud__none__1365.wav: expected ya ['turn'], got o ['big_jump', 'crouch', 'jump']
+- ya__normal__none__1366.wav: expected ya ['turn'], got n ['big_jump', 'jump', 'stop']
+- ya__loud__none__1367.wav: expected ya ['turn'], got e ['crouch', 'jump', 'stop']
+- ya__normal__none__1368.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__loud__none__1369.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__normal__none__1370.wav: expected ya ['turn'], got o ['crouch', 'jump', 'stop']
+- ya__loud__none__1371.wav: expected ya ['turn'], got a ['crouch', 'jump', 'stop']
+- ya__normal__none__1372.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__loud__none__1373.wav: expected ya ['turn'], got o ['crouch', 'jump']
+- ya__normal__none__1374.wav: expected ya ['turn'], got (none) []
+- ya__loud__none__1377.wav: expected ya ['turn'], got ya ['jump', 'turn']
+- ya__normal__none__1378.wav: expected ya ['turn'], got a ['jump']
+- ya__loud__none__1379.wav: expected ya ['turn'], got a ['jump']
+
+## False triggers on non-speech clips: 121
+- hiss__none__hiss__1383.wav: sounds ['a'] commands ['jump']
+- speech__normal__speech__1384.wav: sounds ['a', 'n', 'u', 'a', 'o', 'a', 'o', 'yu', 'yo', 'ya', 'i', 'e', 'i', 'e', 'e', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1385.wav: sounds ['a', 'e', 'a', 'shi'] commands ['jump', 'stop']
+- speech__normal__speech__1386.wav: sounds ['o', 'ya', 'yo', 'n', 'o', 'shi', 'o', 'u', 'o', 'u', 'o', 'e', 'e', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1387.wav: sounds ['o', 'shi', 'o', 'a', 'o', 'e', 'n', 'a', 'shi', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1388.wav: sounds ['a', 'shi', 'n', 'u', 'o', 'u', 'e', 'o', 'ya', 'shi', 'ya'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1389.wav: sounds ['shi', 'ya', 'n', 'yo', 'shi', 'o', 'a', 'yo', 'ya', 'ya', 'n'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1390.wav: sounds ['n', 'u', 'e', 'n', 'u'] commands ['big_jump', 'stop']
+- speech__normal__speech__1391.wav: sounds ['shi', 'i', 'e', 'u', 'e', 'yu', 'i', 'e', 'o', 'a'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1392.wav: sounds ['i', 'e', 'shi', 'ya', 'yo', 'a'] commands ['jump', 'stop', 'turn']
+- speech__normal__speech__1393.wav: sounds ['u', 'o', 'a', 'o', 'n', 'e', 'a', 'a', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1394.wav: sounds ['a', 'n', 'u', 'shi', 'ya', 'n', 'o', 'u', 'o', 'u', 'o', 'n', 'a', 'shi'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1395.wav: sounds ['shi', 'u', 'yo', 'o', 'yo', 'a', 'n', 'o', 'a', 'shi', 'shi', 'u'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1396.wav: sounds ['u', 'yo', 'ya', 'u', 'e', 'a', 'yu', 'a', 'e', 'a', 'n', 'o', 'a', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1397.wav: sounds ['a', 'o', 'a', 'u', 'e', 'n', 'ya', 'o', 'a', 'a', 'a', 'shi', 'shi', 'n', 'yo'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1398.wav: sounds ['shi', 'n', 'yo', 'a', 'n', 'ya', 'yo', 'a', 'i', 'n', 'ya', 'shi', 'a', 'a', 'a', 'o'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1399.wav: sounds ['a', 'a', 'o', 'a', 'shi', 'ya', 'ya', 'e', 'o', 'e', 'n', 'ya', 'o', 'a', 'ya', 'u', 'o'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1400.wav: sounds ['o', 'a', 'o', 'shi', 'o', 'a', 'ya'] commands ['crouch', 'jump', 'turn']
+- speech__normal__speech__1401.wav: sounds ['n', 'shi', 'o', 'n', 'ya', 'i', 'a', 'n', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1402.wav: sounds ['n', 'e', 'a', 'o', 'ya', 'i', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1403.wav: sounds ['a', 'u', 'n', 'n', 'u', 'o', 'yu', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1404.wav: sounds ['yu', 'a', 'yo', 'a', 'ya', 'e', 'a'] commands ['jump', 'stop', 'turn']
+- speech__normal__speech__1405.wav: sounds ['i', 'shi', 'i', 'i', 'o', 'a', 'u'] commands ['crouch', 'jump']
+- speech__normal__speech__1406.wav: sounds ['o', 'a', 'u', 'o', 'n', 'ya'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1407.wav: sounds ['n', 'o', 'o', 'a', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1408.wav: sounds ['a', 'u', 'e', 'o', 'u', 'o', 'u', 'a', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1409.wav: sounds ['a', 'n', 'a'] commands ['big_jump', 'jump']
+- speech__normal__speech__1410.wav: sounds ['i', 'shi', 'o', 'shi', 'yo', 'yu', 'yo', 'shi', 'yu', 'e'] commands ['crouch', 'stop']
+- speech__normal__speech__1411.wav: sounds ['u', 'i', 'e', 'shi', 'yo', 'a', 'o'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1412.wav: sounds ['shi', 'yu', 'ya', 'u', 'i'] commands ['turn']
+- speech__normal__speech__1413.wav: sounds ['a', 'a'] commands ['jump']
+- speech__normal__speech__1414.wav: sounds ['n', 'yo', 'a', 'o', 'a', 'i', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1415.wav: sounds ['a', 'e', 'i', 'n', 'ya', 'u', 'e', 'u', 'n', 'a'] commands ['big_jump', 'jump', 'stop', 'turn']
+- speech__normal__speech__1416.wav: sounds ['n', 'e', 'n', 'o', 'n', 'a', 'e', 'n', 'e', 'u'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1417.wav: sounds ['shi', 'o', 'shi', 'n', 'o', 'a', 'i', 'e', 'n', 'i', 'shi', 'a', 'a', 'n', 'a', 'o', 'a', 'o', 'a', 'yu', 'a', 'n', 'o', 'n', 'o'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1418.wav: sounds ['a', 'n', 'o', 'n', 'o', 'n', 'yo', 'n', 'yo', 'n', 'yo', 'ya', 'n', 'a', 'n', 'yo'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1419.wav: sounds ['e', 'u', 'a', 'n', 'u', 'a', 'yu', 'o', 'n', 'a', 'o', 'a', 'n', 'shi', 'e', 'i', 'n', 'ya'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1420.wav: sounds ['e', 'a', 'a', 'shi', 'a'] commands ['jump', 'stop']
+- speech__normal__speech__1421.wav: sounds ['a', 'u', 'n', 'o', 'yo', 'ya', 'yo', 'n', 'o', 'ya', 'n', 'i', 'n', 'ya', 'a', 'n', 'i', 'a'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1422.wav: sounds ['a', 'e', 'o', 'a', 'o', 'a', 'shi', 'e', 'a', 'a', 'e', 'i', 'n', 'ya', 'a', 'o', 'a', 'o', 'a', 'shi', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1423.wav: sounds ['u', 'a', 'a', 'ya', 'a', 'o', 'e', 'ya', 'u', 'a'] commands ['crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1424.wav: sounds ['u', 'a', 'ya', 'o', 'n', 'i', 'ya', 'u', 'o', 'a', 'o', 'i', 'e', 'n', 'yo', 'ya'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1425.wav: sounds ['o', 'a', 'a', 'a', 'e', 'i', 'o', 'a', 'o', 'e', 'a', 'shi', 'u'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1426.wav: sounds ['a', 'shi', 'u', 'a', 'o', 'o', 'e', 'a', 'o', 'u', 'n', 'e', 'yo', 'u', 'yu', 'ya', 'ya', 'a', 'a', 'shi'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1427.wav: sounds ['a', 'ya', 'shi', 'yo', 'e', 'o', 'a'] commands ['crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1428.wav: sounds ['a', 'shi', 'yo', 'a', 'ya', 'yo', 'a', 'ya', 'yu', 'ya', 'e'] commands ['jump', 'stop', 'turn']
+- speech__normal__speech__1429.wav: sounds ['n', 'a', 'u', 'a', 'a', 'i', 'e', 'ya'] commands ['big_jump', 'jump', 'stop', 'turn']
+- speech__normal__speech__1430.wav: sounds ['ya', 'o', 'shi', 'n', 'a', 'n', 'i', 'a', 'a', 'o', 'shi', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1431.wav: sounds ['e', 'a', 'o', 'o', 'ya', 'yo', 'o', 'a', 'yu'] commands ['crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1432.wav: sounds ['a', 'u', 'a', 'i', 'shi', 'yo', 'shi', 'o', 'a', 'o', 'u', 'ya', 'a', 'o'] commands ['crouch', 'jump', 'turn']
+- speech__normal__speech__1433.wav: sounds ['o', 'e', 'u', 'n', 'ya', 'e', 'u', 'n'] commands ['big_jump', 'crouch', 'stop', 'turn']
+- speech__normal__speech__1434.wav: sounds ['i', 'n', 'n', 'o', 'n', 'a', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1435.wav: sounds ['o', 'n', 'a', 'e', 'a', 'n', 'a', 'shi', 'u', 'a', 'a', 'u', 'e', 'yu', 'i', 'e', 'n', 'yu'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1436.wav: sounds ['n', 'o', 'n', 'o', 'i', 'e', 'shi', 'o', 'a', 'a', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1437.wav: sounds ['a', 'n', 'n', 'o', 'n', 'i', 'a', 'o', 'a', 'n', 'o', 'n', 'e', 'ya', 'n', 'yo', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1438.wav: sounds ['o', 'n', 'a', 'o', 'n', 'o', 'o', 'a', 'a', 'n', 'a', 'n', 'yo', 'n', 'a', 'o', 'n'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1439.wav: sounds ['o', 'n', 'o', 'a', 'n', 'a', 'o', 'e', 'a', 'n', 'ya', 'yu', 'a', 'o', 'o', 'u', 'i', 'shi'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1440.wav: sounds ['o', 'e', 'o', 'u', 'e', 'n', 'e', 'shi'] commands ['big_jump', 'crouch', 'stop']
+- speech__normal__speech__1441.wav: sounds ['shi', 'u', 'shi', 'yo', 'o', 'u', 'o', 'u', 'a', 'n', 'yu', 'shi', 'e', 'ya', 'a', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1442.wav: sounds ['a', 'a', 'a', 'a', 'a', 'e', 'a', 'a', 'a'] commands ['jump', 'stop']
+- speech__normal__speech__1443.wav: sounds ['o'] commands ['crouch']
+- speech__normal__speech__1444.wav: sounds ['o', 'e', 'n', 'yu', 'o', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1445.wav: sounds ['n', 'n', 'ya', 'e', 'n', 'a', 'i', 'e', 'a'] commands ['big_jump', 'jump', 'stop', 'turn']
+- speech__normal__speech__1446.wav: sounds ['yo', 'n', 'a', 'shi', 'u', 'shi', 'n', 'yo', 'a', 'e', 'a', 'o', 'a', 'n', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1447.wav: sounds ['a', 'shi', 'u', 'a', 'n', 'yu', 'a', 'a', 'o', 'a', 'shi', 'yu', 'yu', 'yu'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1448.wav: sounds ['n', 'i', 'n', 'ya', 'ya', 'a', 'n', 'yo', 'e', 'u', 'o', 'a', 'yo', 'u', 'ya'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1449.wav: sounds ['ya', 'n', 'i', 'shi', 'n', 'a', 'shi', 'ya'] commands ['big_jump', 'jump', 'turn']
+- speech__normal__speech__1450.wav: sounds ['shi', 'ya', 'e', 'yo', 'shi', 'ya'] commands ['stop', 'turn']
+- speech__normal__speech__1451.wav: sounds ['a', 'o', 'n', 'i', 'o', 'n', 'o', 'a', 'o', 'e', 'n', 'e', 'a', 'a', 'i'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1452.wav: sounds ['o', 'i', 'n', 'ya', 'shi'] commands ['big_jump', 'crouch', 'turn']
+- speech__normal__speech__1453.wav: sounds ['ya', 'n', 'ya', 'n', 'a', 'e', 'e', 'ya', 'a', 'a'] commands ['big_jump', 'jump', 'stop', 'turn']
+- speech__normal__speech__1454.wav: sounds ['a', 'a', 'shi', 'a', 'n', 'yo', 'i', 'e', 'n', 'yu'] commands ['big_jump', 'jump', 'stop']
+- speech__normal__speech__1455.wav: sounds ['a', 'a', 'o', 'ya', 'o', 'o', 'ya', 'ya', 'yo'] commands ['crouch', 'jump', 'turn']
+- speech__normal__speech__1456.wav: sounds ['e', 'n', 'e', 'n', 'e', 'e', 'a'] commands ['big_jump', 'jump', 'stop']
+- speech__normal__speech__1457.wav: sounds ['a', 'a', 'ya', 'ya', 'yo', 'a', 'yo', 'a', 'e', 'yo', 'ya', 'n', 'ya', 'ya'] commands ['big_jump', 'jump', 'stop', 'turn']
+- speech__normal__speech__1458.wav: sounds ['u', 'e', 'n', 'e', 'n', 'ya', 'e', 'n', 'shi', 'o', 'a', 'u', 'n', 'yo', 'n', 'a', 'o', 'a', 'u', 'n', 'e', 'u', 'a', 'ya', 'yo', 'a', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1459.wav: sounds ['e', 'shi', 'ya'] commands ['stop', 'turn']
+- speech__normal__speech__1460.wav: sounds ['a', 'n', 'a', 'u', 'o', 'yo', 'e', 'e', 'yo', 'yu', 'yo', 'n', 'a', 'yu', 'yu', 'yo'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1461.wav: sounds ['n'] commands ['big_jump']
+- speech__normal__speech__1462.wav: sounds ['n', 'o', 'a', 'n', 'e', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1463.wav: sounds ['e', 'a', 'o', 'e', 'shi', 'u', 'a', 'n', 'n', 'o', 'o', 'yo', 'i', 'n', 'i', 'o', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1464.wav: sounds ['a', 'yu', 'yo', 'a', 'shi', 'o', 'shi', 'yu', 'a', 'e', 'n', 'u', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1465.wav: sounds ['a', 'u', 'n', 'o', 'u', 'o'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1466.wav: sounds ['o', 'u', 'o', 'shi', 'o', 'u', 'e', 'o', 'shi', 'e', 'n', 'o', 'a', 'shi', 'u', 'o', 'e', 'u', 'o', 'n', 'a', 'e', 'i', 'u', 'o', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1467.wav: sounds ['a', 'n', 'i', 'u', 'i', 'shi', 'e', 'o', 'a', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1468.wav: sounds ['n', 'i', 'shi', 'n', 'o', 'a', 'o', 'a', 'o', 'i', 'shi', 'yu', 'shi', 'n', 'i', 'a', 'ya', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1469.wav: sounds ['o', 'i', 'u', 'a', 'n', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1470.wav: sounds ['n', 'o', 'yo', 'ya', 'o', 'a', 'u', 'o', 'e', 'a', 'e', 'o', 'e', 'n', 'o', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1471.wav: sounds ['n', 'a', 'shi', 'i', 'shi', 'a', 'shi', 'o', 'shi', 'n'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1472.wav: sounds ['o', 'n', 'o', 'n', 'u', 'i', 'n', 'yo', 'o', 'u', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1473.wav: sounds ['o', 'u', 'a', 'i', 'u', 'a', 'o'] commands ['crouch', 'jump']
+- speech__normal__speech__1474.wav: sounds ['o', 'e', 'yo', 'o', 'shi', 'n', 'e', 'n', 'o', 'e', 'n'] commands ['big_jump', 'crouch', 'stop']
+- speech__normal__speech__1475.wav: sounds ['i', 'e', 'n', 'ya', 'e', 'i', 'n', 'ya'] commands ['big_jump', 'stop', 'turn']
+- speech__normal__speech__1476.wav: sounds ['a', 'o', 'o', 'e', 'n', 'i', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1477.wav: sounds ['e', 'a', 'a', 'ya', 'n', 'e', 'yu', 'n', 'o', 'e', 'o', 'u', 'shi'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1478.wav: sounds ['shi', 'ya', 'n', 'o'] commands ['big_jump', 'crouch', 'turn']
+- speech__normal__speech__1479.wav: sounds ['a', 'i', 'n', 'o', 'a', 'n', 'ya', 'yu', 'e', 'n', 'o', 'a', 'u', 'i', 'o', 'a', 'n', 'a', 'shi', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1480.wav: sounds ['shi', 'a', 'e', 'i', 'e', 'o', 'a', 'a', 'o', 'a', 'e', 'a', 'u', 'a', 'e', 'a'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1481.wav: sounds ['o', 'a', 'shi', 'a', 'o', 'a', 'e', 'a', 'a'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1482.wav: sounds ['a', 'e', 'a', 'o', 'a', 'ya', 'n', 'a', 'o', 'a', 'e', 'shi', 'yu'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1483.wav: sounds ['shi', 'a', 'o', 'a', 'n', 'a', 'o', 'a', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1484.wav: sounds ['a', 'e', 'e', 'e', 'a'] commands ['jump', 'stop']
+- speech__normal__speech__1485.wav: sounds ['yo', 'o', 'n', 'o', 'u', 'a'] commands ['big_jump', 'crouch', 'jump']
+- speech__normal__speech__1486.wav: sounds ['shi', 'ya', 'ya', 'o', 'n', 'a', 'e', 'ya', 'e', 'a', 'a'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1487.wav: sounds ['i', 'n', 'ya', 'e', 'o', 'u', 'u', 'a', 'e', 'a', 'o', 'shi'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1488.wav: sounds ['a', 'o', 'shi', 'o', 'i', 'yu', 'a'] commands ['crouch', 'jump']
+- speech__normal__speech__1489.wav: sounds ['yu', 'a', 'ya', 'o', 'a', 'e', 'o', 'yo', 'a', 'a', 'u'] commands ['crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1490.wav: sounds ['u', 'o', 'u', 'n', 'i', 'n', 'yo', 'n', 'u', 'ya', 'e', 'shi', 'a', 'o', 'ya', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1491.wav: sounds ['e', 'n', 'u', 'a', 'e', 'n', 'n', 'a', 'a', 'n'] commands ['big_jump', 'jump', 'stop']
+- speech__normal__speech__1492.wav: sounds ['a', 'n', 'i', 'o', 'u', 'o', 'a', 'yu', 'i', 'e', 'u', 'i', 'n', 'ya', 'e', 'o', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1493.wav: sounds ['a', 'shi', 'a', 'e', 'yu', 'yo', 'shi', 'a', 'u', 'o', 'a'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1494.wav: sounds ['o', 'a', 'n', 'ya', 'n', 'yo', 'shi'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1495.wav: sounds ['n', 'a', 'e', 'u', 'n', 'shi', 'u'] commands ['big_jump', 'jump', 'stop']
+- speech__normal__speech__1496.wav: sounds ['o', 'ya', 'i', 'a', 'n', 'u', 'i', 'n', 'ya', 'ya', 'shi', 'u', 'a', 'o', 'a', 'o', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1497.wav: sounds ['o', 'e', 'o', 'shi', 'o', 'n', 'a', 'i', 'shi', 'yo'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1498.wav: sounds ['shi', 'i', 'e', 'u', 'o', 'a', 'u', 'a', 'n', 'e', 'a', 'e', 'u', 'o', 'e', 'o', 'e'] commands ['big_jump', 'crouch', 'jump', 'stop']
+- speech__normal__speech__1499.wav: sounds ['e', 'o', 'e', 'yu', 'ya', 'a', 'n', 'o', 'shi', 'a', 'n', 'yo', 'ya', 'shi', 'a', 'e', 'a', 'o', 'shi', 'a', 'i', 'o', 'shi'] commands ['big_jump', 'crouch', 'jump', 'stop', 'turn']
+- speech__normal__speech__1500.wav: sounds ['a', 'shi', 'a', 'e', 'a', 'a', 'e', 'u', 'e', 'n', 'ya', 'n', 'a', 'n', 'a', 'a'] commands ['big_jump', 'jump', 'stop', 'turn']
+- speech__normal__speech__1501.wav: sounds ['u', 'a', 'o', 'a', 'n', 'i', 'n', 'a', 'a', 'a', 'ya', 'a', 'a', 'shi', 'o'] commands ['big_jump', 'crouch', 'jump', 'turn']
+- speech__normal__speech__1502.wav: sounds ['a', 'shi', 'o', 'a', 'shi', 'o', 'yo', 'i', 'shi', 'yu', 'e', 'o', 'e', 'yo', 'a', 'a'] commands ['crouch', 'jump', 'stop']
+- speech__normal__speech__1503.wav: sounds ['o', 'a', 'e', 'o', 'n'] commands ['big_jump', 'crouch', 'jump', 'stop']

@@ -1,0 +1,18 @@
+train frames 2245516 per class [1437578, 191994, 124942, 99913, 117005, 168008, 75632, 30444]
+epoch 1/6 loss 1.3640 | dev frame acc 0.7456
+epoch 2/6 loss 1.1376 | dev frame acc 0.7568
+epoch 3/6 loss 1.0961 | dev frame acc 0.7640
+epoch 4/6 loss 1.0715 | dev frame acc 0.7689
+epoch 5/6 loss 1.0528 | dev frame acc 0.7720
+epoch 6/6 loss 1.0419 | dev frame acc 0.7721
+confusion on dev (rows = true, cols = predicted)
+         reject       a       i       u       e       o       n     shi
+ reject  249119    7163    5564    3968    4428    8073   11491    4572   recall 0.846
+      a    3256   24432     262     932    1351    4747    1345     203   recall 0.669
+      i    1778     195   11902     568    1799     468    1942     814   recall 0.611
+      u    2305     812     870    4191     995    1315    1086     683   recall 0.342
+      e    1694     701    2002     900    9088     599     644     252   recall 0.572
+      o    3259    4198     500    1200    1007   17305    2163     414   recall 0.576
+      n    1557     824    1034     445     369    1227   12969      27   recall 0.703
+    shi     607      51     153      91      78      86      26    6764   recall 0.861
+wrote /home/user/voice-data/model_c1.json 513234 bytes

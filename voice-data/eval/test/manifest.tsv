@@ -1,0 +1,1505 @@
+file	voice	kana	expected_sound	expected_commands	level	noise	held	dur	onset_s	duration_s
+a__normal__none__0000.wav	7d2c7e693df0	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0001.wav	7d2c7e693df0	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0002.wav	7d2c7e693df0	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0003.wav	81532011acf0	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0004.wav	81532011acf0	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0005.wav	81532011acf0	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0006.wav	201056499d55	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0007.wav	201056499d55	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0008.wav	201056499d55	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0009.wav	e78bfd161e9a	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0010.wav	e78bfd161e9a	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0011.wav	e78bfd161e9a	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0012.wav	a567d2dad310	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0013.wav	a567d2dad310	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0014.wav	a567d2dad310	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0015.wav	fdd7b631d3b7	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0016.wav	fdd7b631d3b7	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0017.wav	fdd7b631d3b7	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0018.wav	4fedccd43a73	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0019.wav	4fedccd43a73	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0020.wav	4fedccd43a73	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0021.wav	29be34df1eb4	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0022.wav	29be34df1eb4	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0023.wav	29be34df1eb4	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0024.wav	9e218caaf6a7	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0025.wav	9e218caaf6a7	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0026.wav	9e218caaf6a7	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0027.wav	993da052b78f	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0028.wav	993da052b78f	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0029.wav	993da052b78f	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0030.wav	c1550c98cd76	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0031.wav	c1550c98cd76	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0032.wav	c1550c98cd76	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0033.wav	a0ae43623720	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0034.wav	a0ae43623720	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0035.wav	a0ae43623720	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0036.wav	ff8ebbb5c587	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0037.wav	ff8ebbb5c587	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0038.wav	ff8ebbb5c587	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0039.wav	68d595f19ab9	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0040.wav	68d595f19ab9	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0041.wav	68d595f19ab9	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0042.wav	c94f0ea92cf0	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0043.wav	c94f0ea92cf0	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0044.wav	c94f0ea92cf0	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0045.wav	94de6db7cbb9	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0046.wav	94de6db7cbb9	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0047.wav	94de6db7cbb9	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0048.wav	0007bf9eff40	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0049.wav	0007bf9eff40	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0050.wav	0007bf9eff40	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0051.wav	fa6f6ab772e4	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0052.wav	fa6f6ab772e4	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0053.wav	fa6f6ab772e4	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0054.wav	07c722d18939	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0055.wav	07c722d18939	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0056.wav	07c722d18939	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0057.wav	1ff7e7e49205	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0058.wav	1ff7e7e49205	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0059.wav	1ff7e7e49205	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0060.wav	016dac3e8733	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0061.wav	016dac3e8733	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0062.wav	016dac3e8733	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0063.wav	b65d4c6c1d81	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0064.wav	b65d4c6c1d81	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0065.wav	b65d4c6c1d81	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0066.wav	04e3a547eb49	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0067.wav	04e3a547eb49	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0068.wav	04e3a547eb49	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0069.wav	282f136bd781	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0070.wav	282f136bd781	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0071.wav	282f136bd781	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0072.wav	64793c2d55d4	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0073.wav	64793c2d55d4	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0074.wav	64793c2d55d4	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0075.wav	81f099fe4627	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0076.wav	81f099fe4627	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0077.wav	81f099fe4627	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0078.wav	49edd9d94605	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0079.wav	49edd9d94605	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0080.wav	49edd9d94605	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0081.wav	e92c2fa650de	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0082.wav	e92c2fa650de	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0083.wav	e92c2fa650de	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0084.wav	2e9a820952c4	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0085.wav	2e9a820952c4	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0086.wav	2e9a820952c4	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0087.wav	23df4452f8f6	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0088.wav	23df4452f8f6	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0089.wav	23df4452f8f6	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0090.wav	c0f1b5bef271	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0091.wav	c0f1b5bef271	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0092.wav	c0f1b5bef271	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0093.wav	da4a9ac4827c	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0094.wav	da4a9ac4827c	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0095.wav	da4a9ac4827c	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0096.wav	66888c27869b	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0097.wav	66888c27869b	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0098.wav	66888c27869b	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0099.wav	10258047c5e0	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0100.wav	10258047c5e0	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0101.wav	10258047c5e0	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0102.wav	d95e3d9b19ea	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0103.wav	d95e3d9b19ea	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0104.wav	d95e3d9b19ea	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0105.wav	1d3a1d989d3c	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0106.wav	1d3a1d989d3c	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0107.wav	1d3a1d989d3c	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0108.wav	72f6c63876c1	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0109.wav	72f6c63876c1	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0110.wav	72f6c63876c1	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0111.wav	e38b81eb8b7d	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0112.wav	e38b81eb8b7d	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0113.wav	e38b81eb8b7d	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0114.wav	0ab4dd80b050	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0115.wav	0ab4dd80b050	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0116.wav	0ab4dd80b050	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0117.wav	ce2a6b4b92ea	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0118.wav	ce2a6b4b92ea	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0119.wav	ce2a6b4b92ea	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0120.wav	aa68e3ab24c4	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0121.wav	aa68e3ab24c4	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0122.wav	aa68e3ab24c4	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0123.wav	fb260b47fa4d	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0124.wav	fb260b47fa4d	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0125.wav	fb260b47fa4d	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0126.wav	e5073b65e708	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0127.wav	e5073b65e708	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0128.wav	e5073b65e708	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0129.wav	463a90da9db7	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0130.wav	463a90da9db7	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0131.wav	463a90da9db7	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0132.wav	4f7a87a2f067	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0133.wav	4f7a87a2f067	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0134.wav	4f7a87a2f067	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0135.wav	5ced83addb2b	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0136.wav	5ced83addb2b	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0137.wav	5ced83addb2b	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0138.wav	150b4605ca2b	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0139.wav	150b4605ca2b	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0140.wav	150b4605ca2b	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0141.wav	275ec45bc3e9	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0142.wav	275ec45bc3e9	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0143.wav	275ec45bc3e9	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0144.wav	b192d36e5ed3	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0145.wav	b192d36e5ed3	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0146.wav	b192d36e5ed3	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0147.wav	05b8dea8973d	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0148.wav	05b8dea8973d	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0149.wav	05b8dea8973d	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0150.wav	319d393bb6d8	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0151.wav	319d393bb6d8	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0152.wav	319d393bb6d8	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0153.wav	18ae5e210360	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0154.wav	18ae5e210360	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0155.wav	18ae5e210360	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0156.wav	696c7a770b8b	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0157.wav	696c7a770b8b	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0158.wav	696c7a770b8b	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0159.wav	368edf7c5af3	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0160.wav	368edf7c5af3	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0161.wav	368edf7c5af3	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0162.wav	0d4c95d0b9d9	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0163.wav	0d4c95d0b9d9	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0164.wav	0d4c95d0b9d9	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0165.wav	9d234cd515a9	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0166.wav	9d234cd515a9	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0167.wav	9d234cd515a9	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0168.wav	59bfd90bb25e	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0169.wav	59bfd90bb25e	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0170.wav	59bfd90bb25e	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0171.wav	a05868a0c1b0	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0172.wav	a05868a0c1b0	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0173.wav	a05868a0c1b0	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0174.wav	41cdd5db5fc1	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0175.wav	41cdd5db5fc1	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0176.wav	41cdd5db5fc1	a	a	jump	quiet	none	0	cut	0.400	4.200
+a__normal__none__0177.wav	aa3d5e1f43fa	a	a	jump	normal	none	0	cut	0.400	4.200
+a__loud__none__0178.wav	aa3d5e1f43fa	a	a	jump	loud	none	0	cut	0.400	4.200
+a__quiet__none__0179.wav	aa3d5e1f43fa	a	a	jump	quiet	none	0	cut	0.400	4.200
+i__normal__none__0180.wav	1d3a1d989d3c	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0181.wav	1d3a1d989d3c	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0182.wav	1d3a1d989d3c	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0183.wav	d95e3d9b19ea	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0184.wav	d95e3d9b19ea	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0185.wav	d95e3d9b19ea	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0186.wav	dda1bf6ae4a9	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0187.wav	dda1bf6ae4a9	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0188.wav	dda1bf6ae4a9	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0189.wav	102dcd4e6f2d	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0190.wav	102dcd4e6f2d	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0191.wav	102dcd4e6f2d	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0192.wav	04855042983b	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0193.wav	04855042983b	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0194.wav	04855042983b	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0195.wav	b233493b869c	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0196.wav	b233493b869c	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0197.wav	b233493b869c	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0198.wav	90e7982dd648	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0199.wav	90e7982dd648	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0200.wav	90e7982dd648	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0201.wav	784b7842b0dd	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0202.wav	784b7842b0dd	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0203.wav	784b7842b0dd	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0204.wav	ed29f793ce4d	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0205.wav	ed29f793ce4d	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0206.wav	ed29f793ce4d	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0207.wav	e089dc66f182	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0208.wav	e089dc66f182	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0209.wav	e089dc66f182	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0210.wav	ec85a44ab738	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0211.wav	ec85a44ab738	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0212.wav	ec85a44ab738	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0213.wav	5c36d4bb1c05	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0214.wav	5c36d4bb1c05	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0215.wav	5c36d4bb1c05	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0216.wav	444c130d441f	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0217.wav	444c130d441f	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0218.wav	444c130d441f	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0219.wav	78fbefbde8e4	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0220.wav	78fbefbde8e4	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0221.wav	78fbefbde8e4	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0222.wav	2b04518a088e	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0223.wav	2b04518a088e	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0224.wav	2b04518a088e	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0225.wav	bcf82efaaf53	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0226.wav	bcf82efaaf53	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0227.wav	bcf82efaaf53	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0228.wav	cf4556191097	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0229.wav	cf4556191097	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0230.wav	cf4556191097	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0231.wav	03bdf295a90c	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0232.wav	03bdf295a90c	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0233.wav	03bdf295a90c	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0234.wav	5b1c26d15e82	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0235.wav	5b1c26d15e82	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0236.wav	5b1c26d15e82	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0237.wav	aa3955ba6047	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0238.wav	aa3955ba6047	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0239.wav	aa3955ba6047	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0240.wav	eea41fd80c5a	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0241.wav	eea41fd80c5a	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0242.wav	eea41fd80c5a	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0243.wav	94de6db7cbb9	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0244.wav	94de6db7cbb9	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0245.wav	94de6db7cbb9	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0246.wav	47575b28e5c0	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0247.wav	47575b28e5c0	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0248.wav	47575b28e5c0	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0249.wav	0ecdc3ac42cc	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0250.wav	0ecdc3ac42cc	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0251.wav	0ecdc3ac42cc	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0252.wav	64dac904fab3	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0253.wav	64dac904fab3	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0254.wav	64dac904fab3	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0255.wav	1bad9c9147a5	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0256.wav	1bad9c9147a5	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0257.wav	1bad9c9147a5	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0258.wav	14c7a388501c	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0259.wav	14c7a388501c	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0260.wav	14c7a388501c	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0261.wav	3bc8163d5ca5	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0262.wav	3bc8163d5ca5	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0263.wav	3bc8163d5ca5	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0264.wav	99451752bcce	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0265.wav	99451752bcce	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0266.wav	99451752bcce	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0267.wav	a1c7fe408ebe	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0268.wav	a1c7fe408ebe	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0269.wav	a1c7fe408ebe	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0270.wav	be1804e504cd	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0271.wav	be1804e504cd	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0272.wav	be1804e504cd	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0273.wav	9b8f3b42f331	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0274.wav	9b8f3b42f331	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0275.wav	9b8f3b42f331	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0276.wav	04e3a547eb49	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0277.wav	04e3a547eb49	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0278.wav	04e3a547eb49	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0279.wav	2e008f469593	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0280.wav	2e008f469593	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0281.wav	2e008f469593	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0282.wav	1661bc9baaa3	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0283.wav	1661bc9baaa3	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0284.wav	1661bc9baaa3	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0285.wav	28295d214e27	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0286.wav	28295d214e27	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0287.wav	28295d214e27	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0288.wav	ab3256b514bb	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0289.wav	ab3256b514bb	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0290.wav	ab3256b514bb	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0291.wav	132bb7110e44	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0292.wav	132bb7110e44	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0293.wav	132bb7110e44	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0294.wav	88173485a414	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0295.wav	88173485a414	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0296.wav	88173485a414	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0297.wav	868ce17e37ba	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0298.wav	868ce17e37ba	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0299.wav	868ce17e37ba	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0300.wav	2656740f0e9f	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0301.wav	2656740f0e9f	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0302.wav	2656740f0e9f	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0303.wav	5390666f59c1	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0304.wav	5390666f59c1	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0305.wav	5390666f59c1	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0306.wav	7ded1124f595	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0307.wav	7ded1124f595	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0308.wav	7ded1124f595	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0309.wav	0fe586a783ac	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0310.wav	0fe586a783ac	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0311.wav	0fe586a783ac	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0312.wav	0007bf9eff40	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0313.wav	0007bf9eff40	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0314.wav	0007bf9eff40	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0315.wav	af08a986f875	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0316.wav	af08a986f875	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0317.wav	af08a986f875	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0318.wav	515834a02f9f	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0319.wav	515834a02f9f	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0320.wav	515834a02f9f	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0321.wav	7d2c7e693df0	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0322.wav	7d2c7e693df0	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0323.wav	7d2c7e693df0	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0324.wav	61555ade6b4e	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0325.wav	61555ade6b4e	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0326.wav	61555ade6b4e	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0327.wav	eebc39418f0e	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0328.wav	eebc39418f0e	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0329.wav	eebc39418f0e	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0330.wav	369922589100	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0331.wav	369922589100	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0332.wav	369922589100	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0333.wav	b694b900d3aa	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0334.wav	b694b900d3aa	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0335.wav	b694b900d3aa	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0336.wav	f50ff26bf7ff	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0337.wav	f50ff26bf7ff	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0338.wav	f50ff26bf7ff	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0339.wav	e9f95f456b0b	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0340.wav	e9f95f456b0b	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0341.wav	e9f95f456b0b	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0342.wav	3869c259f685	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0343.wav	3869c259f685	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0344.wav	3869c259f685	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0345.wav	8790b6acc423	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0346.wav	8790b6acc423	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0347.wav	8790b6acc423	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0348.wav	182db42d7ce8	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0349.wav	182db42d7ce8	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0350.wav	182db42d7ce8	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0351.wav	c703de4aea9b	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0352.wav	c703de4aea9b	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0353.wav	c703de4aea9b	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0354.wav	4e8d0050c3ed	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0355.wav	4e8d0050c3ed	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0356.wav	4e8d0050c3ed	i	i		quiet	none	0	cut	0.400	4.200
+i__normal__none__0357.wav	52c41a6ddb1a	i	i		normal	none	0	cut	0.400	4.200
+i__loud__none__0358.wav	52c41a6ddb1a	i	i		loud	none	0	cut	0.400	4.200
+i__quiet__none__0359.wav	52c41a6ddb1a	i	i		quiet	none	0	cut	0.400	4.200
+u__normal__none__0360.wav	154e90d574ba	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0361.wav	154e90d574ba	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0362.wav	154e90d574ba	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0363.wav	d7d82ad9b6bd	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0364.wav	d7d82ad9b6bd	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0365.wav	d7d82ad9b6bd	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0366.wav	ec85a44ab738	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0367.wav	ec85a44ab738	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0368.wav	ec85a44ab738	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0369.wav	5e9c3c7e430c	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0370.wav	5e9c3c7e430c	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0371.wav	5e9c3c7e430c	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0372.wav	521e473a01d8	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0373.wav	521e473a01d8	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0374.wav	521e473a01d8	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0375.wav	a950520c2b79	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0376.wav	a950520c2b79	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0377.wav	a950520c2b79	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0378.wav	2c7277dc1912	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0379.wav	2c7277dc1912	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0380.wav	2c7277dc1912	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0381.wav	25c197df15e6	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0382.wav	25c197df15e6	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0383.wav	25c197df15e6	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0384.wav	37b4f6ecc984	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0385.wav	37b4f6ecc984	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0386.wav	37b4f6ecc984	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0387.wav	9eb9e9823726	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0388.wav	9eb9e9823726	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0389.wav	9eb9e9823726	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0390.wav	1fbc569e3175	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0391.wav	1fbc569e3175	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0392.wav	1fbc569e3175	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0393.wav	368edf7c5af3	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0394.wav	368edf7c5af3	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0395.wav	368edf7c5af3	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0396.wav	51db8841ca87	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0397.wav	51db8841ca87	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0398.wav	51db8841ca87	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0399.wav	158d001b6006	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0400.wav	158d001b6006	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0401.wav	158d001b6006	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0402.wav	b61dbd1a3c08	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0403.wav	b61dbd1a3c08	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0404.wav	b61dbd1a3c08	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0405.wav	b3b6e70f658b	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0406.wav	b3b6e70f658b	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0407.wav	b3b6e70f658b	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0408.wav	f86b9f7b6d89	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0409.wav	f86b9f7b6d89	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0410.wav	f86b9f7b6d89	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0411.wav	a2058f4b8f14	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0412.wav	a2058f4b8f14	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0413.wav	a2058f4b8f14	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0414.wav	c60365e5bd4b	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0415.wav	c60365e5bd4b	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0416.wav	c60365e5bd4b	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0417.wav	7666114f48d3	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0418.wav	7666114f48d3	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0419.wav	7666114f48d3	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0420.wav	00d45b9b237b	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0421.wav	00d45b9b237b	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0422.wav	00d45b9b237b	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0423.wav	a82975a7fb8e	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0424.wav	a82975a7fb8e	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0425.wav	a82975a7fb8e	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0426.wav	26fb09aadf02	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0427.wav	26fb09aadf02	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0428.wav	26fb09aadf02	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0429.wav	d24d42bc9405	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0430.wav	d24d42bc9405	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0431.wav	d24d42bc9405	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0432.wav	91f9c9d6b6c8	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0433.wav	91f9c9d6b6c8	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0434.wav	91f9c9d6b6c8	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0435.wav	7c162af55453	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0436.wav	7c162af55453	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0437.wav	7c162af55453	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0438.wav	1d3a1d989d3c	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0439.wav	1d3a1d989d3c	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0440.wav	1d3a1d989d3c	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0441.wav	054324303841	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0442.wav	054324303841	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0443.wav	054324303841	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0444.wav	20090e7d0f1a	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0445.wav	20090e7d0f1a	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0446.wav	20090e7d0f1a	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0447.wav	8610602196df	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0448.wav	8610602196df	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0449.wav	8610602196df	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0450.wav	2cc30d0e418e	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0451.wav	2cc30d0e418e	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0452.wav	2cc30d0e418e	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0453.wav	73ba17ccefed	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0454.wav	73ba17ccefed	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0455.wav	73ba17ccefed	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0456.wav	98c7879062cc	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0457.wav	98c7879062cc	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0458.wav	98c7879062cc	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0459.wav	4b4dea9ab96f	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0460.wav	4b4dea9ab96f	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0461.wav	4b4dea9ab96f	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0462.wav	0ad747328a97	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0463.wav	0ad747328a97	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0464.wav	0ad747328a97	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0465.wav	eb336d99eee1	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0466.wav	eb336d99eee1	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0467.wav	eb336d99eee1	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0468.wav	3869c259f685	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0469.wav	3869c259f685	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0470.wav	3869c259f685	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0471.wav	058242dd3dce	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0472.wav	058242dd3dce	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0473.wav	058242dd3dce	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0474.wav	d377ef11b328	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0475.wav	d377ef11b328	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0476.wav	d377ef11b328	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0477.wav	5f2613d2cace	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0478.wav	5f2613d2cace	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0479.wav	5f2613d2cace	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0480.wav	ccee3d491601	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0481.wav	ccee3d491601	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0482.wav	ccee3d491601	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0483.wav	8790b6acc423	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0484.wav	8790b6acc423	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0485.wav	8790b6acc423	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0486.wav	1bad9c9147a5	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0487.wav	1bad9c9147a5	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0488.wav	1bad9c9147a5	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0489.wav	fab8c31def03	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0490.wav	fab8c31def03	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0491.wav	fab8c31def03	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0492.wav	d852c35cec3a	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0493.wav	d852c35cec3a	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0494.wav	d852c35cec3a	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0495.wav	282f136bd781	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0496.wav	282f136bd781	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0497.wav	282f136bd781	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0498.wav	20f53edd38eb	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0499.wav	20f53edd38eb	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0500.wav	20f53edd38eb	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0501.wav	ce2a6b4b92ea	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0502.wav	ce2a6b4b92ea	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0503.wav	ce2a6b4b92ea	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0504.wav	1c66ff6413be	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0505.wav	1c66ff6413be	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0506.wav	1c66ff6413be	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0507.wav	d38104d8e431	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0508.wav	d38104d8e431	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0509.wav	d38104d8e431	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0510.wav	ff649e8f1361	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0511.wav	ff649e8f1361	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0512.wav	ff649e8f1361	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0513.wav	620a30073100	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0514.wav	620a30073100	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0515.wav	620a30073100	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0516.wav	4a0e1179aa24	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0517.wav	4a0e1179aa24	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0518.wav	4a0e1179aa24	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0519.wav	1f6dbda162d6	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0520.wav	1f6dbda162d6	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0521.wav	1f6dbda162d6	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0522.wav	2a81daa477db	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0523.wav	2a81daa477db	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0524.wav	2a81daa477db	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0525.wav	016ffec2459d	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0526.wav	016ffec2459d	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0527.wav	016ffec2459d	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0528.wav	55bb82e7285e	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0529.wav	55bb82e7285e	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0530.wav	55bb82e7285e	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0531.wav	a6cbf6fd922a	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0532.wav	a6cbf6fd922a	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0533.wav	a6cbf6fd922a	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0534.wav	98bca12bd9b8	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0535.wav	98bca12bd9b8	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0536.wav	98bca12bd9b8	u	u		quiet	none	0	cut	0.400	4.200
+u__normal__none__0537.wav	4892d9f8d24d	u	u		normal	none	0	cut	0.400	4.200
+u__loud__none__0538.wav	4892d9f8d24d	u	u		loud	none	0	cut	0.400	4.200
+u__quiet__none__0539.wav	4892d9f8d24d	u	u		quiet	none	0	cut	0.400	4.200
+e__normal__none__0540.wav	7cc638c97d26	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0541.wav	7cc638c97d26	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0542.wav	7cc638c97d26	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0543.wav	aaaa5bea2411	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0544.wav	aaaa5bea2411	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0545.wav	aaaa5bea2411	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0546.wav	369922589100	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0547.wav	369922589100	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0548.wav	369922589100	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0549.wav	c6290cb25b69	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0550.wav	c6290cb25b69	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0551.wav	c6290cb25b69	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0552.wav	f3aa5bacf5a0	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0553.wav	f3aa5bacf5a0	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0554.wav	f3aa5bacf5a0	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0555.wav	cf429159461e	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0556.wav	cf429159461e	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0557.wav	cf429159461e	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0558.wav	6e6b4eca48fc	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0559.wav	6e6b4eca48fc	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0560.wav	6e6b4eca48fc	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0561.wav	70bc737dc58e	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0562.wav	70bc737dc58e	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0563.wav	70bc737dc58e	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0564.wav	4e87d968d338	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0565.wav	4e87d968d338	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0566.wav	4e87d968d338	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0567.wav	1641c56d6301	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0568.wav	1641c56d6301	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0569.wav	1641c56d6301	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0570.wav	28295d214e27	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0571.wav	28295d214e27	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0572.wav	28295d214e27	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0573.wav	fb260b47fa4d	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0574.wav	fb260b47fa4d	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0575.wav	fb260b47fa4d	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0576.wav	b1b064ab2def	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0577.wav	b1b064ab2def	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0578.wav	b1b064ab2def	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0579.wav	03bdf295a90c	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0580.wav	03bdf295a90c	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0581.wav	03bdf295a90c	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0582.wav	aa521d481cdb	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0583.wav	aa521d481cdb	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0584.wav	aa521d481cdb	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0585.wav	55bb82e7285e	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0586.wav	55bb82e7285e	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0587.wav	55bb82e7285e	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0588.wav	a341d647e432	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0589.wav	a341d647e432	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0590.wav	a341d647e432	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0591.wav	d8955c8cadb2	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0592.wav	d8955c8cadb2	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0593.wav	d8955c8cadb2	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0594.wav	5fb5007f4f4a	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0595.wav	5fb5007f4f4a	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0596.wav	5fb5007f4f4a	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0597.wav	155f7f09afdf	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0598.wav	155f7f09afdf	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0599.wav	155f7f09afdf	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0600.wav	d42d1f95d763	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0601.wav	d42d1f95d763	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0602.wav	d42d1f95d763	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0603.wav	d24d42bc9405	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0604.wav	d24d42bc9405	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0605.wav	d24d42bc9405	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0606.wav	6ade55a0711b	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0607.wav	6ade55a0711b	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0608.wav	6ade55a0711b	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0609.wav	46fe01e18d2e	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0610.wav	46fe01e18d2e	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0611.wav	46fe01e18d2e	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0612.wav	5502312c3241	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0613.wav	5502312c3241	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0614.wav	5502312c3241	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0615.wav	c42185353f68	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0616.wav	c42185353f68	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0617.wav	c42185353f68	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0618.wav	4ab5a5858393	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0619.wav	4ab5a5858393	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0620.wav	4ab5a5858393	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0621.wav	965f0a16e3ec	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0622.wav	965f0a16e3ec	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0623.wav	965f0a16e3ec	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0624.wav	87a18ece0772	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0625.wav	87a18ece0772	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0626.wav	87a18ece0772	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0627.wav	24d1264128fc	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0628.wav	24d1264128fc	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0629.wav	24d1264128fc	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0630.wav	04851ac841d2	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0631.wav	04851ac841d2	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0632.wav	04851ac841d2	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0633.wav	cba77fabafca	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0634.wav	cba77fabafca	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0635.wav	cba77fabafca	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0636.wav	5632d127cbe1	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0637.wav	5632d127cbe1	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0638.wav	5632d127cbe1	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0639.wav	d4c6c926bdab	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0640.wav	d4c6c926bdab	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0641.wav	d4c6c926bdab	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0642.wav	a48418367a98	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0643.wav	a48418367a98	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0644.wav	a48418367a98	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0645.wav	39e5a01a5cb1	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0646.wav	39e5a01a5cb1	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0647.wav	39e5a01a5cb1	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0648.wav	a6a484d97be7	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0649.wav	a6a484d97be7	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0650.wav	a6a484d97be7	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0651.wav	68d595f19ab9	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0652.wav	68d595f19ab9	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0653.wav	68d595f19ab9	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0654.wav	c6a14463c389	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0655.wav	c6a14463c389	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0656.wav	c6a14463c389	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0657.wav	8d6cf535b370	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0658.wav	8d6cf535b370	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0659.wav	8d6cf535b370	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0660.wav	0a8eb136246b	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0661.wav	0a8eb136246b	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0662.wav	0a8eb136246b	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0663.wav	e17c99dcfe73	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0664.wav	e17c99dcfe73	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0665.wav	e17c99dcfe73	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0666.wav	1a178c86c159	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0667.wav	1a178c86c159	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0668.wav	1a178c86c159	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0669.wav	e856c31c334a	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0670.wav	e856c31c334a	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0671.wav	e856c31c334a	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0672.wav	0b2c8a821907	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0673.wav	0b2c8a821907	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0674.wav	0b2c8a821907	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0675.wav	7b5892a3e9b8	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0676.wav	7b5892a3e9b8	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0677.wav	7b5892a3e9b8	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0678.wav	a8e78fca08cc	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0679.wav	a8e78fca08cc	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0680.wav	a8e78fca08cc	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0681.wav	02c4160d68cd	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0682.wav	02c4160d68cd	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0683.wav	02c4160d68cd	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0684.wav	9049729bf48d	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0685.wav	9049729bf48d	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0686.wav	9049729bf48d	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0687.wav	2f3cb3a5ff58	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0688.wav	2f3cb3a5ff58	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0689.wav	2f3cb3a5ff58	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0690.wav	aab827e2cd1a	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0691.wav	aab827e2cd1a	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0692.wav	aab827e2cd1a	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0693.wav	12bc5c0c8d3e	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0694.wav	12bc5c0c8d3e	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0695.wav	12bc5c0c8d3e	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0696.wav	53d192395ef6	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0697.wav	53d192395ef6	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0698.wav	53d192395ef6	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0699.wav	81532011acf0	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0700.wav	81532011acf0	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0701.wav	81532011acf0	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0702.wav	21799b5edee1	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0703.wav	21799b5edee1	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0704.wav	21799b5edee1	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0705.wav	327580feabcc	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0706.wav	327580feabcc	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0707.wav	327580feabcc	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0708.wav	2f50b1dddfef	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0709.wav	2f50b1dddfef	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0710.wav	2f50b1dddfef	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0711.wav	4f94e8ad6c90	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0712.wav	4f94e8ad6c90	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0713.wav	4f94e8ad6c90	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0714.wav	146bc50ecad1	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0715.wav	146bc50ecad1	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0716.wav	146bc50ecad1	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+e__normal__none__0717.wav	49edd9d94605	e	e	stop:held	normal	none	1	cut	0.400	4.200
+e__loud__none__0718.wav	49edd9d94605	e	e	stop:held	loud	none	1	cut	0.400	4.200
+e__quiet__none__0719.wav	49edd9d94605	e	e	stop:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0720.wav	975efd525a49	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0721.wav	975efd525a49	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0722.wav	975efd525a49	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0723.wav	26d9e4b27e02	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0724.wav	26d9e4b27e02	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0725.wav	26d9e4b27e02	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0726.wav	2fba1f9ab0f7	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0727.wav	2fba1f9ab0f7	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0728.wav	2fba1f9ab0f7	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0729.wav	8bc08dbdd87b	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0730.wav	8bc08dbdd87b	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0731.wav	8bc08dbdd87b	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0732.wav	0007bf9eff40	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0733.wav	0007bf9eff40	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0734.wav	0007bf9eff40	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0735.wav	1f5448952874	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0736.wav	1f5448952874	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0737.wav	1f5448952874	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0738.wav	2e008f469593	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0739.wav	2e008f469593	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0740.wav	2e008f469593	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0741.wav	8a4efe4ad838	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0742.wav	8a4efe4ad838	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0743.wav	8a4efe4ad838	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0744.wav	ed29f793ce4d	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0745.wav	ed29f793ce4d	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0746.wav	ed29f793ce4d	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0747.wav	d77f40fff00c	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0748.wav	d77f40fff00c	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0749.wav	d77f40fff00c	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0750.wav	515834a02f9f	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0751.wav	515834a02f9f	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0752.wav	515834a02f9f	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0753.wav	fc53f5cc8e13	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0754.wav	fc53f5cc8e13	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0755.wav	fc53f5cc8e13	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0756.wav	0f0d471be67d	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0757.wav	0f0d471be67d	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0758.wav	0f0d471be67d	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0759.wav	c8a7a2377f4c	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0760.wav	c8a7a2377f4c	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0761.wav	c8a7a2377f4c	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0762.wav	03c173a6aad0	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0763.wav	03c173a6aad0	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0764.wav	03c173a6aad0	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0765.wav	054324303841	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0766.wav	054324303841	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0767.wav	054324303841	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0768.wav	25c197df15e6	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0769.wav	25c197df15e6	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0770.wav	25c197df15e6	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0771.wav	4e7252c4c6b6	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0772.wav	4e7252c4c6b6	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0773.wav	4e7252c4c6b6	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0774.wav	7706d70c6499	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0775.wav	7706d70c6499	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0776.wav	7706d70c6499	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0777.wav	1179feea870c	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0778.wav	1179feea870c	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0779.wav	1179feea870c	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0780.wav	154e90d574ba	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0781.wav	154e90d574ba	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0782.wav	154e90d574ba	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0783.wav	04fd693b9ef2	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0784.wav	04fd693b9ef2	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0785.wav	04fd693b9ef2	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0786.wav	5ced83addb2b	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0787.wav	5ced83addb2b	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0788.wav	5ced83addb2b	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0789.wav	0ab4dd80b050	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0790.wav	0ab4dd80b050	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0791.wav	0ab4dd80b050	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0792.wav	643e259f5616	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0793.wav	643e259f5616	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0794.wav	643e259f5616	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0795.wav	bdc7fd542709	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0796.wav	bdc7fd542709	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0797.wav	bdc7fd542709	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0798.wav	53e1ed38f689	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0799.wav	53e1ed38f689	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0800.wav	53e1ed38f689	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0801.wav	a774b7f85d10	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0802.wav	a774b7f85d10	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0803.wav	a774b7f85d10	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0804.wav	1286f96ef74a	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0805.wav	1286f96ef74a	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0806.wav	1286f96ef74a	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0807.wav	773eda7863bf	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0808.wav	773eda7863bf	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0809.wav	773eda7863bf	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0810.wav	4bc9f148f3a6	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0811.wav	4bc9f148f3a6	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0812.wav	4bc9f148f3a6	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0813.wav	17033c922117	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0814.wav	17033c922117	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0815.wav	17033c922117	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0816.wav	0380b3847324	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0817.wav	0380b3847324	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0818.wav	0380b3847324	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0819.wav	75c861cf3275	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0820.wav	75c861cf3275	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0821.wav	75c861cf3275	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0822.wav	9d234cd515a9	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0823.wav	9d234cd515a9	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0824.wav	9d234cd515a9	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0825.wav	ec4db47b319b	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0826.wav	ec4db47b319b	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0827.wav	ec4db47b319b	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0828.wav	3d538c22a1ab	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0829.wav	3d538c22a1ab	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0830.wav	3d538c22a1ab	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0831.wav	ba82e0fb2c56	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0832.wav	ba82e0fb2c56	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0833.wav	ba82e0fb2c56	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0834.wav	bd129c273bc6	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0835.wav	bd129c273bc6	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0836.wav	bd129c273bc6	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0837.wav	5d4904d065e7	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0838.wav	5d4904d065e7	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0839.wav	5d4904d065e7	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0840.wav	73fdf836bee0	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0841.wav	73fdf836bee0	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0842.wav	73fdf836bee0	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0843.wav	9fa89545eb39	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0844.wav	9fa89545eb39	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0845.wav	9fa89545eb39	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0846.wav	b5f326f328e8	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0847.wav	b5f326f328e8	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0848.wav	b5f326f328e8	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0849.wav	65b4c30b0215	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0850.wav	65b4c30b0215	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0851.wav	65b4c30b0215	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0852.wav	bbf6bb8e338c	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0853.wav	bbf6bb8e338c	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0854.wav	bbf6bb8e338c	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0855.wav	ad9725acf809	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0856.wav	ad9725acf809	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0857.wav	ad9725acf809	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0858.wav	51db8841ca87	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0859.wav	51db8841ca87	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0860.wav	51db8841ca87	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0861.wav	99ec13d3e6b8	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0862.wav	99ec13d3e6b8	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0863.wav	99ec13d3e6b8	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0864.wav	146bc50ecad1	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0865.wav	146bc50ecad1	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0866.wav	146bc50ecad1	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0867.wav	b81503b3b743	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0868.wav	b81503b3b743	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0869.wav	b81503b3b743	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0870.wav	995b73ee7613	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0871.wav	995b73ee7613	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0872.wav	995b73ee7613	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0873.wav	3e5ee49661b3	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0874.wav	3e5ee49661b3	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0875.wav	3e5ee49661b3	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0876.wav	ec85a44ab738	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0877.wav	ec85a44ab738	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0878.wav	ec85a44ab738	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0879.wav	9f791dd3c7f9	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0880.wav	9f791dd3c7f9	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0881.wav	9f791dd3c7f9	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0882.wav	37b4f6ecc984	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0883.wav	37b4f6ecc984	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0884.wav	37b4f6ecc984	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0885.wav	23155b3c9b54	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0886.wav	23155b3c9b54	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0887.wav	23155b3c9b54	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0888.wav	4238ba2808e5	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0889.wav	4238ba2808e5	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0890.wav	4238ba2808e5	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0891.wav	2bf82b5a36bb	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0892.wav	2bf82b5a36bb	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0893.wav	2bf82b5a36bb	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0894.wav	bdcf8e8fa4f1	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0895.wav	bdcf8e8fa4f1	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0896.wav	bdcf8e8fa4f1	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+o__normal__none__0897.wav	b72478991c29	o	o	crouch:held	normal	none	1	cut	0.400	4.200
+o__loud__none__0898.wav	b72478991c29	o	o	crouch:held	loud	none	1	cut	0.400	4.200
+o__quiet__none__0899.wav	b72478991c29	o	o	crouch:held	quiet	none	1	cut	0.400	4.200
+n__normal__none__0900.wav	03bdf295a90c	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0901.wav	03bdf295a90c	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0902.wav	03bdf295a90c	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0903.wav	9672d94b6c3e	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0904.wav	9672d94b6c3e	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0905.wav	9672d94b6c3e	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0906.wav	5ced83addb2b	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0907.wav	5ced83addb2b	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0908.wav	5ced83addb2b	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0909.wav	bc7dcc04bbb7	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0910.wav	bc7dcc04bbb7	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0911.wav	bc7dcc04bbb7	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0912.wav	73ba17ccefed	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0913.wav	73ba17ccefed	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0914.wav	73ba17ccefed	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0915.wav	88173485a414	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0916.wav	88173485a414	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0917.wav	88173485a414	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0918.wav	750907321510	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0919.wav	750907321510	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0920.wav	750907321510	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0921.wav	d3fffb725f66	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0922.wav	d3fffb725f66	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0923.wav	d3fffb725f66	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0924.wav	b5f953dbb58a	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0925.wav	b5f953dbb58a	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0926.wav	b5f953dbb58a	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0927.wav	ec85a44ab738	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0928.wav	ec85a44ab738	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0929.wav	ec85a44ab738	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0930.wav	a82975a7fb8e	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0931.wav	a82975a7fb8e	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0932.wav	a82975a7fb8e	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0933.wav	70bc737dc58e	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0934.wav	70bc737dc58e	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0935.wav	70bc737dc58e	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0936.wav	e9f95f456b0b	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0937.wav	e9f95f456b0b	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0938.wav	e9f95f456b0b	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0939.wav	8ec456010606	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0940.wav	8ec456010606	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0941.wav	8ec456010606	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0942.wav	519e7723d27d	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0943.wav	519e7723d27d	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0944.wav	519e7723d27d	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0945.wav	d12f4c07272c	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0946.wav	d12f4c07272c	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0947.wav	d12f4c07272c	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0948.wav	2decfcd0fe44	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0949.wav	2decfcd0fe44	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0950.wav	2decfcd0fe44	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0951.wav	4400b19eb846	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0952.wav	4400b19eb846	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0953.wav	4400b19eb846	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0954.wav	4e681efd091a	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0955.wav	4e681efd091a	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0956.wav	4e681efd091a	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0957.wav	7de5b172fb5c	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0958.wav	7de5b172fb5c	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0959.wav	7de5b172fb5c	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0960.wav	0a28b8ebfd16	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0961.wav	0a28b8ebfd16	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0962.wav	0a28b8ebfd16	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0963.wav	4b1daa12d75a	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0964.wav	4b1daa12d75a	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0965.wav	4b1daa12d75a	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0966.wav	eea41fd80c5a	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0967.wav	eea41fd80c5a	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0968.wav	eea41fd80c5a	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0969.wav	1115a32d04b6	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0970.wav	1115a32d04b6	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0971.wav	1115a32d04b6	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0972.wav	9796c0243345	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0973.wav	9796c0243345	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0974.wav	9796c0243345	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0975.wav	b0aaec59a6dc	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0976.wav	b0aaec59a6dc	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0977.wav	b0aaec59a6dc	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0978.wav	2060ce40ac46	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0979.wav	2060ce40ac46	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0980.wav	2060ce40ac46	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0981.wav	dda1bf6ae4a9	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0982.wav	dda1bf6ae4a9	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0983.wav	dda1bf6ae4a9	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0984.wav	b72478991c29	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0985.wav	b72478991c29	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0986.wav	b72478991c29	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0987.wav	d7d82ad9b6bd	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0988.wav	d7d82ad9b6bd	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0989.wav	d7d82ad9b6bd	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0990.wav	ad564cf560b8	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0991.wav	ad564cf560b8	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0992.wav	ad564cf560b8	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0993.wav	a6a484d97be7	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0994.wav	a6a484d97be7	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0995.wav	a6a484d97be7	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0996.wav	b61dbd1a3c08	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__0997.wav	b61dbd1a3c08	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__0998.wav	b61dbd1a3c08	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__0999.wav	d3c98a0b2433	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1000.wav	d3c98a0b2433	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1001.wav	d3c98a0b2433	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1002.wav	3d1fa54049d2	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1003.wav	3d1fa54049d2	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1004.wav	3d1fa54049d2	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1005.wav	28031ab3c49b	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1006.wav	28031ab3c49b	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1007.wav	28031ab3c49b	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1008.wav	b694b900d3aa	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1009.wav	b694b900d3aa	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1010.wav	b694b900d3aa	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1011.wav	70da920a225b	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1012.wav	70da920a225b	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1013.wav	70da920a225b	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1014.wav	c011b09d47be	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1015.wav	c011b09d47be	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1016.wav	c011b09d47be	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1017.wav	4f7a87a2f067	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1018.wav	4f7a87a2f067	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1019.wav	4f7a87a2f067	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1020.wav	25395cf292aa	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1021.wav	25395cf292aa	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1022.wav	25395cf292aa	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1023.wav	1179feea870c	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1024.wav	1179feea870c	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1025.wav	1179feea870c	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1026.wav	9fa89545eb39	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1027.wav	9fa89545eb39	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1028.wav	9fa89545eb39	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1029.wav	ff51ab6dd736	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1030.wav	ff51ab6dd736	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1031.wav	ff51ab6dd736	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1032.wav	bdcf8e8fa4f1	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1033.wav	bdcf8e8fa4f1	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1034.wav	bdcf8e8fa4f1	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1035.wav	7b5892a3e9b8	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1036.wav	7b5892a3e9b8	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1037.wav	7b5892a3e9b8	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1038.wav	8e084a88d10d	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1039.wav	8e084a88d10d	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1040.wav	8e084a88d10d	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1041.wav	3bbc0953bb4d	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1042.wav	3bbc0953bb4d	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1043.wav	3bbc0953bb4d	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1044.wav	56ada357f721	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1045.wav	56ada357f721	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1046.wav	56ada357f721	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1047.wav	0b2c8a821907	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1048.wav	0b2c8a821907	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1049.wav	0b2c8a821907	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1050.wav	91d53647e6e1	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1051.wav	91d53647e6e1	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1052.wav	91d53647e6e1	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1053.wav	113f7e8711f6	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1054.wav	113f7e8711f6	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1055.wav	113f7e8711f6	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1056.wav	643e259f5616	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1057.wav	643e259f5616	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1058.wav	643e259f5616	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1059.wav	8a675eb706ee	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1060.wav	8a675eb706ee	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1061.wav	8a675eb706ee	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1062.wav	054324303841	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1063.wav	054324303841	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1064.wav	054324303841	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1065.wav	1d3a1d989d3c	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1066.wav	1d3a1d989d3c	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1067.wav	1d3a1d989d3c	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1068.wav	bbfb21e6db5d	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1069.wav	bbfb21e6db5d	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1070.wav	bbfb21e6db5d	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1071.wav	1a178c86c159	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1072.wav	1a178c86c159	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1073.wav	1a178c86c159	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1074.wav	e92c2fa650de	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1075.wav	e92c2fa650de	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1076.wav	e92c2fa650de	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+n__normal__none__1077.wav	1fc1654953b6	n	n	big_jump	normal	none	0	cut	0.400	4.200
+n__loud__none__1078.wav	1fc1654953b6	n	n	big_jump	loud	none	0	cut	0.400	4.200
+n__quiet__none__1079.wav	1fc1654953b6	n	n	big_jump	quiet	none	0	cut	0.400	4.200
+shi__normal__none__1080.wav	5e9c3c7e430c	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1081.wav	5e9c3c7e430c	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1082.wav	5e9c3c7e430c	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1083.wav	2c7277dc1912	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1084.wav	2c7277dc1912	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1085.wav	2c7277dc1912	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1086.wav	42469557dd76	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1087.wav	42469557dd76	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1088.wav	42469557dd76	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1089.wav	739e1aa54272	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1090.wav	739e1aa54272	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1091.wav	739e1aa54272	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1092.wav	3464bfd37d08	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1093.wav	3464bfd37d08	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1094.wav	3464bfd37d08	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1095.wav	9cd5f9090665	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1096.wav	9cd5f9090665	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1097.wav	9cd5f9090665	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1098.wav	5ced83addb2b	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1099.wav	5ced83addb2b	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1100.wav	5ced83addb2b	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1101.wav	d77f40fff00c	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1102.wav	d77f40fff00c	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1103.wav	d77f40fff00c	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1104.wav	dca0cc73863c	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1105.wav	dca0cc73863c	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1106.wav	dca0cc73863c	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1107.wav	102c92f15749	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1108.wav	102c92f15749	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1109.wav	102c92f15749	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1110.wav	1f6dbda162d6	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1111.wav	1f6dbda162d6	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1112.wav	1f6dbda162d6	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1113.wav	97115754a042	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1114.wav	97115754a042	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1115.wav	97115754a042	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1116.wav	2e008f469593	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1117.wav	2e008f469593	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1118.wav	2e008f469593	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1119.wav	4e7252c4c6b6	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1120.wav	4e7252c4c6b6	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1121.wav	4e7252c4c6b6	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1122.wav	60d05a023df7	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1123.wav	60d05a023df7	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1124.wav	60d05a023df7	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1125.wav	e162f6c0dc9c	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1126.wav	e162f6c0dc9c	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1127.wav	e162f6c0dc9c	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1128.wav	c6db82184d07	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1129.wav	c6db82184d07	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1130.wav	c6db82184d07	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1131.wav	d53c45a7ace9	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1132.wav	d53c45a7ace9	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1133.wav	d53c45a7ace9	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1134.wav	182db42d7ce8	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1135.wav	182db42d7ce8	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1136.wav	182db42d7ce8	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1137.wav	ff649e8f1361	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1138.wav	ff649e8f1361	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1139.wav	ff649e8f1361	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1140.wav	4b4dea9ab96f	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1141.wav	4b4dea9ab96f	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1142.wav	4b4dea9ab96f	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1143.wav	3df4f48bfc72	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1144.wav	3df4f48bfc72	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1145.wav	3df4f48bfc72	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1146.wav	0ecf4103edeb	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1147.wav	0ecf4103edeb	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1148.wav	0ecf4103edeb	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1149.wav	146bc50ecad1	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1150.wav	146bc50ecad1	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1151.wav	146bc50ecad1	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1152.wav	9d234cd515a9	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1153.wav	9d234cd515a9	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1154.wav	9d234cd515a9	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1155.wav	70bc737dc58e	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1156.wav	70bc737dc58e	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1157.wav	70bc737dc58e	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1158.wav	08eef48da229	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1159.wav	08eef48da229	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1160.wav	08eef48da229	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1161.wav	20c47e4d2a89	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1162.wav	20c47e4d2a89	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1163.wav	20c47e4d2a89	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1164.wav	a6d9cd5ded50	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1165.wav	a6d9cd5ded50	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1166.wav	a6d9cd5ded50	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1167.wav	2060ce40ac46	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1168.wav	2060ce40ac46	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1169.wav	2060ce40ac46	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1170.wav	29be34df1eb4	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1171.wav	29be34df1eb4	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1172.wav	29be34df1eb4	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1173.wav	39ccf49668e2	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1174.wav	39ccf49668e2	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1175.wav	39ccf49668e2	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1176.wav	0b82b10ff58f	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1177.wav	0b82b10ff58f	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1178.wav	0b82b10ff58f	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1179.wav	3f4acad2c6cd	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1180.wav	3f4acad2c6cd	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1181.wav	3f4acad2c6cd	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1182.wav	cbd66d42c09a	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1183.wav	cbd66d42c09a	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1184.wav	cbd66d42c09a	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1185.wav	17fe0f4a7243	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1186.wav	17fe0f4a7243	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1187.wav	17fe0f4a7243	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1188.wav	2d855238147b	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1189.wav	2d855238147b	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1190.wav	2d855238147b	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1191.wav	1847b6242531	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1192.wav	1847b6242531	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1193.wav	1847b6242531	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1194.wav	0f8891e2f6f1	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1195.wav	0f8891e2f6f1	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1196.wav	0f8891e2f6f1	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1197.wav	6d0b2feb930a	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1198.wav	6d0b2feb930a	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1199.wav	6d0b2feb930a	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1200.wav	235c3ce8a0bc	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1201.wav	235c3ce8a0bc	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1202.wav	235c3ce8a0bc	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1203.wav	14c7a388501c	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1204.wav	14c7a388501c	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1205.wav	14c7a388501c	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1206.wav	04855042983b	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1207.wav	04855042983b	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1208.wav	04855042983b	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1209.wav	68f3ff0f9f5f	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1210.wav	68f3ff0f9f5f	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1211.wav	68f3ff0f9f5f	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1212.wav	1bad9c9147a5	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1213.wav	1bad9c9147a5	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1214.wav	1bad9c9147a5	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1215.wav	73befd9ce1c4	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1216.wav	73befd9ce1c4	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1217.wav	73befd9ce1c4	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1218.wav	695e447354b0	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1219.wav	695e447354b0	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1220.wav	695e447354b0	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1221.wav	d44613fb21a5	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1222.wav	d44613fb21a5	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1223.wav	d44613fb21a5	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1224.wav	899b9ea72dfe	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1225.wav	899b9ea72dfe	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1226.wav	899b9ea72dfe	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1227.wav	3aa699e6e3fc	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1228.wav	3aa699e6e3fc	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1229.wav	3aa699e6e3fc	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1230.wav	a6cbf6fd922a	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1231.wav	a6cbf6fd922a	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1232.wav	a6cbf6fd922a	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1233.wav	bdd1b57a972e	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1234.wav	bdd1b57a972e	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1235.wav	bdd1b57a972e	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1236.wav	10258047c5e0	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1237.wav	10258047c5e0	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1238.wav	10258047c5e0	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1239.wav	5dd8ad260789	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1240.wav	5dd8ad260789	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1241.wav	5dd8ad260789	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1242.wav	1d3a1d989d3c	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1243.wav	1d3a1d989d3c	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1244.wav	1d3a1d989d3c	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1245.wav	5b13d1297038	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1246.wav	5b13d1297038	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1247.wav	5b13d1297038	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1248.wav	99451752bcce	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1249.wav	99451752bcce	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1250.wav	99451752bcce	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1251.wav	5180513a86b4	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1252.wav	5180513a86b4	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1253.wav	5180513a86b4	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1254.wav	98bca12bd9b8	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1255.wav	98bca12bd9b8	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1256.wav	98bca12bd9b8	shi	shi		quiet	none	0	cut	0.400	4.200
+shi__normal__none__1257.wav	b25997433734	shi	shi		normal	none	0	cut	0.400	4.200
+shi__loud__none__1258.wav	b25997433734	shi	shi		loud	none	0	cut	0.400	4.200
+shi__quiet__none__1259.wav	b25997433734	shi	shi		quiet	none	0	cut	0.400	4.200
+ya__normal__none__1260.wav	28031ab3c49b	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1261.wav	28031ab3c49b	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1262.wav	fef9c24e9e07	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1263.wav	fef9c24e9e07	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1264.wav	a234909f5983	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1265.wav	a234909f5983	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1266.wav	04605d4dc809	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1267.wav	04605d4dc809	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1268.wav	eebc39418f0e	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1269.wav	eebc39418f0e	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1270.wav	c60365e5bd4b	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1271.wav	c60365e5bd4b	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1272.wav	48116e183c01	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1273.wav	48116e183c01	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1274.wav	9d234cd515a9	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1275.wav	9d234cd515a9	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1276.wav	ad564cf560b8	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1277.wav	ad564cf560b8	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1278.wav	6e3c15100d9e	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1279.wav	6e3c15100d9e	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1280.wav	14c7a388501c	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1281.wav	14c7a388501c	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1282.wav	1fc1654953b6	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1283.wav	1fc1654953b6	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1284.wav	3e5ee49661b3	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1285.wav	3e5ee49661b3	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1286.wav	d3a328988673	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1287.wav	d3a328988673	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1288.wav	e162f6c0dc9c	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1289.wav	e162f6c0dc9c	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1290.wav	3fc6c17971e4	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1291.wav	3fc6c17971e4	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1292.wav	b2b39b7d9c02	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1293.wav	b2b39b7d9c02	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1294.wav	0a28b8ebfd16	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1295.wav	0a28b8ebfd16	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1296.wav	57ee3a802d1f	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1297.wav	57ee3a802d1f	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1298.wav	519e7723d27d	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1299.wav	519e7723d27d	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1300.wav	35a665da9234	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1301.wav	35a665da9234	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1302.wav	04e3a547eb49	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1303.wav	04e3a547eb49	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1304.wav	47575b28e5c0	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1305.wav	47575b28e5c0	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1306.wav	0b82b10ff58f	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1307.wav	0b82b10ff58f	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1308.wav	4f7a87a2f067	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1309.wav	4f7a87a2f067	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1310.wav	25e67571c6ce	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1311.wav	25e67571c6ce	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1312.wav	06fe0935ded7	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1313.wav	06fe0935ded7	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1314.wav	d2aba21a129c	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1315.wav	d2aba21a129c	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1316.wav	78fbefbde8e4	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1317.wav	78fbefbde8e4	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1318.wav	5d4904d065e7	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1319.wav	5d4904d065e7	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1320.wav	9049729bf48d	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1321.wav	9049729bf48d	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1322.wav	d12f4c07272c	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1323.wav	d12f4c07272c	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1324.wav	af08a986f875	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1325.wav	af08a986f875	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1326.wav	275ec45bc3e9	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1327.wav	275ec45bc3e9	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1328.wav	b5f326f328e8	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1329.wav	b5f326f328e8	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1330.wav	49edd9d94605	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1331.wav	49edd9d94605	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1332.wav	d73fb89841c8	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1333.wav	d73fb89841c8	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1334.wav	63a33a65bcfc	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1335.wav	63a33a65bcfc	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1336.wav	bb3a1f8636e3	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1337.wav	bb3a1f8636e3	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1338.wav	0458ddc77305	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1339.wav	0458ddc77305	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1340.wav	a1c7fe408ebe	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1341.wav	a1c7fe408ebe	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1342.wav	049b3c6a75c4	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1343.wav	049b3c6a75c4	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1344.wav	e2481ec4aaf4	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1345.wav	e2481ec4aaf4	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1346.wav	e4c97f8fab49	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1347.wav	e4c97f8fab49	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1348.wav	054324303841	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1349.wav	054324303841	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1350.wav	9e218caaf6a7	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1351.wav	9e218caaf6a7	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1352.wav	53e1ed38f689	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1353.wav	53e1ed38f689	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1354.wav	bbfb21e6db5d	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1355.wav	bbfb21e6db5d	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1356.wav	4bae254e4a80	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1357.wav	4bae254e4a80	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1358.wav	b35e4da8ddd5	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1359.wav	b35e4da8ddd5	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1360.wav	cf429159461e	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1361.wav	cf429159461e	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1362.wav	bae25770e6a6	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1363.wav	bae25770e6a6	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1364.wav	8580b92850bb	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1365.wav	8580b92850bb	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1366.wav	fdd7b631d3b7	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1367.wav	fdd7b631d3b7	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1368.wav	3e48b9b4c1a9	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1369.wav	3e48b9b4c1a9	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1370.wav	a8d0dfc57027	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1371.wav	a8d0dfc57027	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1372.wav	2988db16a38c	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1373.wav	2988db16a38c	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1374.wav	c4c54d93457e	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1375.wav	c4c54d93457e	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1376.wav	9727b250abfb	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1377.wav	9727b250abfb	ya	ya	turn	loud	none	0	cut	0.400	4.200
+ya__normal__none__1378.wav	a05868a0c1b0	ya	ya	turn	normal	none	0	cut	0.400	4.200
+ya__loud__none__1379.wav	a05868a0c1b0	ya	ya	turn	loud	none	0	cut	0.400	4.200
+silence__none__silence__1380.wav	-	silence			none	silence	0	cut	0.400	4.200
+room-40dB__none__room__1381.wav	-	room-40dB			none	room	0	cut	0.400	4.200
+room-30dB__none__room__1382.wav	-	room-30dB			none	room	0	cut	0.400	4.200
+hiss__none__hiss__1383.wav	-	hiss			none	hiss	0	cut	0.400	4.200
+speech__normal__speech__1384.wav	1eb1894dcdc6	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1385.wav	c3c01db3923d	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1386.wav	e002b9790729	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1387.wav	03c173a6aad0	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1388.wav	04605d4dc809	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1389.wav	b35e4da8ddd5	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1390.wav	519e7723d27d	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1391.wav	275ec45bc3e9	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1392.wav	20090e7d0f1a	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1393.wav	4ae845ad1a74	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1394.wav	3bc8163d5ca5	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1395.wav	b76fb113acce	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1396.wav	8252de71c686	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1397.wav	ee88e2b3c013	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1398.wav	d5d7af0735b7	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1399.wav	4ab5a5858393	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1400.wav	016ffec2459d	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1401.wav	5c4969618650	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1402.wav	a2637b5b01a7	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1403.wav	bbf6bb8e338c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1404.wav	153803d0809c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1405.wav	c006b7ea7134	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1406.wav	20f53edd38eb	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1407.wav	0a8eb136246b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1408.wav	cdec7db0a6f9	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1409.wav	be43ed012da4	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1410.wav	ea47833d6fe4	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1411.wav	7031ae94b14b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1412.wav	554aef2bddb0	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1413.wav	bf6e968ca724	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1414.wav	f0a230118725	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1415.wav	993da052b78f	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1416.wav	bae25770e6a6	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1417.wav	4bc9f148f3a6	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1418.wav	2988db16a38c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1419.wav	4c1ea05381fc	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1420.wav	fc53f5cc8e13	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1421.wav	a48418367a98	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1422.wav	8790b6acc423	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1423.wav	1661bc9baaa3	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1424.wav	d1a52de66376	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1425.wav	cffc31ffe32d	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1426.wav	d24d42bc9405	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1427.wav	c6290cb25b69	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1428.wav	d2aba21a129c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1429.wav	4bae254e4a80	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1430.wav	37b4f6ecc984	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1431.wav	43887ba080e7	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1432.wav	fc53f5cc8e13	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1433.wav	5b9a482516da	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1434.wav	3435a98dbe0b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1435.wav	7e7091fb2c6d	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1436.wav	d7b475191fa1	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1437.wav	6849286ff278	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1438.wav	1641c56d6301	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1439.wav	5ced83addb2b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1440.wav	64d6ffc9bc2f	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1441.wav	3e471f537520	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1442.wav	dca0cc73863c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1443.wav	50799c91133e	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1444.wav	b1f9f3a8c781	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1445.wav	06141ec5ed88	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1446.wav	2cc30d0e418e	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1447.wav	af08a986f875	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1448.wav	2f3cb3a5ff58	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1449.wav	782a6452e9fd	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1450.wav	e93c2d29c67b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1451.wav	9cd5f9090665	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1452.wav	9049729bf48d	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1453.wav	0b2c8a821907	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1454.wav	3499fa523682	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1455.wav	98bca12bd9b8	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1456.wav	fc541de6626a	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1457.wav	dda1bf6ae4a9	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1458.wav	b38b141d4e8b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1459.wav	0b6cf32328d5	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1460.wav	21b594b9f783	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1461.wav	1115a32d04b6	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1462.wav	6136810b772e	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1463.wav	9d320bc2427e	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1464.wav	0f8891e2f6f1	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1465.wav	3e5ee49661b3	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1466.wav	22b57e7baf26	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1467.wav	23c4da70cd22	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1468.wav	ea47833d6fe4	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1469.wav	93bd4ffc8030	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1470.wav	4f7a87a2f067	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1471.wav	57ee3a802d1f	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1472.wav	06c83d77a599	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1473.wav	aa9d9de02c98	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1474.wav	91f9c9d6b6c8	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1475.wav	da4a9ac4827c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1476.wav	5670a1e641c0	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1477.wav	83c57a60e0c7	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1478.wav	b251ef1c8822	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1479.wav	8533078a9c73	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1480.wav	0c3d04989da1	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1481.wav	0e491b57d754	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1482.wav	5eb33e96048b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1483.wav	4fedccd43a73	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1484.wav	2db22e70ee50	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1485.wav	71c5eeeca21b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1486.wav	1bad9c9147a5	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1487.wav	3435a98dbe0b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1488.wav	0dd0064205d4	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1489.wav	4cc24577904c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1490.wav	1fbc569e3175	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1491.wav	8a643325e5d1	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1492.wav	2efb2ec255aa	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1493.wav	c1b0d64128f4	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1494.wav	49edd9d94605	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1495.wav	150b4605ca2b	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1496.wav	91a94c87f70c	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1497.wav	685b28b5889f	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1498.wav	d0e15063441e	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1499.wav	146bc50ecad1	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1500.wav	07cfa96792ac	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1501.wav	0b2c8a821907	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1502.wav	b5c07a2796ff	speech			normal	speech	0	cut	0.400	4.200
+speech__normal__speech__1503.wav	ed29f793ce4d	speech			normal	speech	0	cut	0.400	4.200

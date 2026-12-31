@@ -1,0 +1,17 @@
+oversampled source 1 x 4 +1225191 frames
+train frames 4443306 per class {'reject': 1318139, 'a': 726455, 'i': 724836, 'e': 723911, 'o': 714231, 'n': 235734}
+epoch 1/6 loss 0.9900 | dev frame acc 0.5815
+epoch 2/6 loss 0.7689 | dev frame acc 0.6040
+epoch 3/6 loss 0.7144 | dev frame acc 0.6184
+epoch 4/6 loss 0.6830 | dev frame acc 0.6256
+epoch 5/6 loss 0.6611 | dev frame acc 0.6252
+epoch 6/6 loss 0.6482 | dev frame acc 0.6267
+dev frame accuracy 0.6267
+         reject       a       i       e       o       n
+ reject  428133   43645   35579   28916   37436   22501   recall 0.718
+      a   14472   84529    7537   10702   22080   15200   recall 0.547
+      i   11635   10538   78825   17138    7371   14586   recall 0.563
+      e   12347   10441   19136   61782    7093   13678   recall 0.496
+      o   13211   18237    8570    7895   80852   14666   recall 0.564
+      n    3549   10276    9438    8906    8681   47198   recall 0.536
+wrote /home/user/voice-data/runs/v6/b_256_128_c4.json 1352417 bytes

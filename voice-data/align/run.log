@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 4552.94it/s]
+0/6261 skipped=0 0s
+Warning: ONNX Runtime is not installed. Nani prediction will be disabled.
+Please install ONNX Runtime by `pip install pyopenjtalk-plus[onnxruntime]`
+200/6261 skipped=0 77s
+400/6261 skipped=0 150s
+600/6261 skipped=0 215s

@@ -1,0 +1,11 @@
+loaded (2215187, 257) (800850, 257) 4.8
+with sustained tones (2575725, 257)
+features (2575725, 25) 10.1
+epoch 1/6 loss 1.3181 (16 s)
+epoch 2/6 loss 1.0230 (19 s)
+epoch 3/6 loss 0.9752 (21 s)
+epoch 4/6 loss 0.9485 (24 s)
+epoch 5/6 loss 0.9296 (27 s)
+epoch 6/6 loss 0.9186 (29 s)
+dev frame acc 0.6915 recall {'reject': 0.831, 'a': 0.5, 'i': 0.388, 'u': 0.092, 'e': 0.312, 'o': 0.449, 'n': 0.354, 'shi': 0.55}
+{"sustained_acc": 0.4583333333333333, "sustained_per": {"a": 0.625, "i": 0.271, "u": 0.458, "e": 0.646, "o": 0.292}, "cv_acc": 0.1761904761904762, "cv_per": {"a": 0.256, "i": 0.161, "u": 0.011, "e": 0.072, "o": 0.239, "n": 0.039, "shi": 0.456}, "speech_fp_per_s": 2.565284178187408, "speech_clips_with_fp": 118, "variant": "base_sus_game", "epochs": 6, "dev_frame_acc": 0.6914621582839693, "dev_recall": {"reject": 0.831, "a": 0.5, "i": 0.388, "u": 0.092, "e": 0.312, "o": 0.449, "n": 0.354, "shi": 0.55}, "train_secs": 32}

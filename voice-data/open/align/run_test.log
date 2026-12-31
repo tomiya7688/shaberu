@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights:   4%|▍         | 9/213 [00:00<00:06, 33.68it/s]Loading weights:   6%|▌         | 13/213 [00:00<00:15, 12.94it/s]Loading weights:  10%|█         | 22/213 [00:01<00:10, 17.58it/s]Loading weights:  12%|█▏        | 25/213 [00:01<00:12, 15.32it/s]Loading weights:  13%|█▎        | 27/213 [00:01<00:12, 15.27it/s]Loading weights:  14%|█▍        | 30/213 [00:01<00:12, 15.03it/s]Loading weights:  16%|█▋        | 35/213 [00:01<00:08, 20.39it/s]Loading weights:  19%|█▉        | 41/213 [00:02<00:07, 24.09it/s]Loading weights:  21%|██        | 44/213 [00:02<00:10, 15.78it/s]Loading weights:  23%|██▎       | 49/213 [00:02<00:09, 17.63it/s]Loading weights:  24%|██▍       | 52/213 [00:03<00:13, 12.16it/s]Loading weights:  27%|██▋       | 57/213 [00:03<00:09, 16.20it/s]Loading weights:  28%|██▊       | 60/213 [00:04<00:14, 10.64it/s]Loading weights:  30%|███       | 64/213 [00:04<00:12, 12.03it/s]Loading weights:  32%|███▏      | 69/213 [00:04<00:11, 12.16it/s]Loading weights:  36%|███▌      | 76/213 [00:04<00:08, 15.72it/s]Loading weights:  38%|███▊      | 81/213 [00:05<00:07, 18.06it/s]Loading weights:  40%|███▉      | 85/213 [00:05<00:07, 18.21it/s]Loading weights:  44%|████▍     | 94/213 [00:05<00:06, 18.99it/s]Loading weights:  46%|████▌     | 97/213 [00:05<00:06, 18.36it/s]Loading weights:  46%|████▋     | 99/213 [00:06<00:07, 14.40it/s]Loading weights:  47%|████▋     | 101/213 [00:06<00:08, 13.65it/s]Loading weights:  49%|████▉     | 104/213 [00:06<00:07, 15.13it/s]Loading weights:  51%|█████     | 108/213 [00:06<00:05, 18.81it/s]Loading weights:  52%|█████▏    | 111/213 [00:07<00:10,  9.95it/s]Loading weights:  56%|█████▋    | 120/213 [00:07<00:04, 18.85it/s]Loading weights:  58%|█████▊    | 124/213 [00:07<00:05, 17.79it/s]Loading weights:  60%|██████    | 128/213 [00:08<00:04, 17.15it/s]Loading weights:  64%|██████▍   | 136/213 [00:08<00:03, 23.68it/s]Loading weights:  66%|██████▌   | 141/213 [00:08<00:03, 23.83it/s]Loading weights:  68%|██████▊   | 145/213 [00:08<00:03, 21.27it/s]Loading weights: 100%|██████████| 213/213 [00:08<00:00, 24.60it/s]
+2000/6261 skipped=13 23s
+2200/6261 skipped=13 161s
+2400/6261 skipped=13 373s
+2600/6261 skipped=13 497s
+2800/6261 skipped=13 643s
+3000/6261 skipped=13 716s
+3200/6261 skipped=13 771s
+3400/6261 skipped=13 826s
+3600/6261 skipped=13 878s
+3800/6261 skipped=13 937s
+4000/6261 skipped=13 985s
+4200/6261 skipped=13 1040s
+4400/6261 skipped=13 1096s
+4600/6261 skipped=13 1152s
+4800/6261 skipped=14 1207s
+5000/6261 skipped=14 1271s
+5200/6261 skipped=14 1333s
+5400/6261 skipped=14 1381s
+5600/6261 skipped=14 1426s
+5800/6261 skipped=14 1479s
+6000/6261 skipped=14 1532s
+6200/6261 skipped=14 1586s
+done /home/user/voice-data/open/align/test.jsonl skipped 14

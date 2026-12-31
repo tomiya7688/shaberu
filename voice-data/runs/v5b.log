@@ -1,0 +1,16 @@
+train frames 2736399 per class {'reject': 1090298, 'a': 380165, 'i': 353165, 'e': 343444, 'o': 368323, 'n': 201004}
+epoch 1/6 loss 1.1840 | dev frame acc 0.5703
+epoch 2/6 loss 0.9332 | dev frame acc 0.5860
+epoch 3/6 loss 0.8821 | dev frame acc 0.5942
+epoch 4/6 loss 0.8531 | dev frame acc 0.6164
+epoch 5/6 loss 0.8325 | dev frame acc 0.6205
+epoch 6/6 loss 0.8217 | dev frame acc 0.6220
+dev frame accuracy 0.6220
+         reject       a       i       e       o       n
+ reject  413978   47834   39248   33487   42594   19069   recall 0.694
+      a    9391   87710    8028   12221   24029   13141   recall 0.568
+      i    7958   10668   81869   18684    8460   12454   recall 0.584
+      e    8164   10706   21056   65144    8202   11205   recall 0.523
+      o    8712   20032    9298    8889   83969   12531   recall 0.585
+      n    2591   11017   11192   10202   10249   42797   recall 0.486
+wrote /home/user/voice-data/runs/v5b.json 509829 bytes

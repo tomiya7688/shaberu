@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 21910.16it/s]
+Warning: ONNX Runtime is not installed. Nani prediction will be disabled.
+Please install ONNX Runtime by `pip install pyopenjtalk-plus[onnxruntime]`
+1000/1500 skipped=0 95s
+1200/1500 skipped=0 193s
+1400/1500 skipped=0 276s
+done align/dev.jsonl skipped 0
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 11427.74it/s]
+0/4000 skipped=0 1s
+Warning: ONNX Runtime is not installed. Nani prediction will be disabled.
+Please install ONNX Runtime by `pip install pyopenjtalk-plus[onnxruntime]`
+200/4000 skipped=0 128s
+400/4000 skipped=0 271s
+600/4000 skipped=0 375s
+800/4000 skipped=0 452s
+1000/4000 skipped=0 529s
+1200/4000 skipped=0 613s
+1400/4000 skipped=0 689s
+1600/4000 skipped=0 764s
+1800/4000 skipped=0 846s
+2000/4000 skipped=0 933s
+2200/4000 skipped=0 1031s
+2400/4000 skipped=0 1118s
+2600/4000 skipped=0 1198s
+2800/4000 skipped=0 1282s
+3000/4000 skipped=0 1363s
+3200/4000 skipped=0 1447s
+3400/4000 skipped=0 1532s
+3600/4000 skipped=0 1610s
+3800/4000 skipped=0 1701s
+done align/train.jsonl skipped 0
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 22252.89it/s]
+0/2000 skipped=0 1s
+200/2000 skipped=4 97s
+Warning: ONNX Runtime is not installed. Nani prediction will be disabled.
+Please install ONNX Runtime by `pip install pyopenjtalk-plus[onnxruntime]`
+400/2000 skipped=6 332s
+600/2000 skipped=6 439s
+800/2000 skipped=8 588s
+1200/2000 skipped=9 903s
+1400/2000 skipped=10 1077s
+1600/2000 skipped=10 1233s
+1800/2000 skipped=13 1398s
+done align/test.jsonl skipped 13
+ALLDONE
