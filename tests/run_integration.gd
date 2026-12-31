@@ -51,6 +51,8 @@ func _new_main() -> Node:
 	GameMain.force_touch_controls = true
 	GameMain.test_stage = null
 	# The integration tests have no player voice: skip the first-play calibration and the saved file.
+	Progress.path = "user://test_progress_integration.cfg"
+	DirAccess.remove_absolute(Progress.path)
 	GameMain.require_calibration = false
 	GameMain.use_saved_calibration = false
 	var m: Node = (load(MAIN_SCENE) as PackedScene).instantiate()

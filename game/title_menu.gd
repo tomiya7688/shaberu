@@ -17,6 +17,7 @@ var _message: Label
 var _buttons: Dictionary = {}  # int -> Button
 var _editor: Button
 var _calibrate: Button
+var _quit: Button
 
 
 func _ready() -> void:
@@ -53,6 +54,15 @@ func _ready() -> void:
 	_calibrate.add_theme_font_size_override("font_size", 24)
 	_calibrate.pressed.connect(func() -> void: calibration_chosen.emit())
 	add_child(_calibrate)
+	# Phones close apps from the system; a desktop (Steam) player needs a way out without a keyboard.
+	_quit = Button.new()
+	_quit.text = "ゲームを終了"
+	_quit.position = Vector2(940, 620)
+	_quit.size = Vector2(320, 64)
+	_quit.add_theme_font_size_override("font_size", 24)
+	_quit.pressed.connect(func() -> void: get_tree().quit())
+	_quit.visible = not OS.has_feature("mobile")
+	add_child(_quit)
 
 
 ## Refreshes the labels from the stage files (GameMain.load_stage). `message` is shown under the title.
@@ -63,7 +73,7 @@ func show_menu(show_editor: bool, message := "") -> void:
 		var data := GameMain.load_stage(n)
 		if data != null:
 			b.disabled = false
-			b.text = "%d  %s" % [n, data.name if data.name != "" else "(無題)"]
+			b.text = "%s%d  %s" % ["★ " if Progress.is_cleared(n) else "", n, data.name if data.name != "" else "(無題)"]
 		else:
 			b.disabled = true
 			var broken := GameMain.missing_stage_message(n).find("壊れている") >= 0

@@ -23,7 +23,6 @@ const STAGE_COUNT := 20
 const ENDING_TEXT := "全20ステージ クリア！おめでとう！"
 const MINIGAME_LINGER := 3.0  ## seconds the minigame stays up after its verdict (result animation)
 const RECORD_AUDIO := "android.permission.RECORD_AUDIO"
-const COMMAND_NAMES := {&"jump": "小ジャンプ", &"big_jump": "大ジャンプ", &"turn": "向きを変える", &"crouch": "しゃがむ", &"stop": "とまる"}
 
 enum State { TITLE, PLAY, MINIGAME, RESULT, PAUSED, CALIBRATION }
 
@@ -49,7 +48,6 @@ var _mini_layer: CanvasLayer
 var _ui_layer: CanvasLayer
 var _title: TitleMenu
 var _panel: Control = null
-var _last_label: Label
 var _status_label: Label
 var _hint_label: Label
 var _menu_button: Button
@@ -290,6 +288,8 @@ func _on_cleared() -> void:
 	if _state != State.PLAY:
 		return
 	_fx.celebrate(_player.position)
+	if not _test_mode:
+		Progress.mark_cleared(_stage_no)
 	_release_held()
 	_status_label.text = "クリア！"
 	if _data.minigame == "":
@@ -555,10 +555,6 @@ func _setup_voice() -> void:
 
 ## "お" arrives as both the crouch command and the "o" sound; both are forwarded to the minigame.
 func _on_command(cmd: StringName, pressed: bool) -> void:
-	var text: String = COMMAND_NAMES.get(cmd, String(cmd))
-	if cmd == &"crouch" or cmd == &"stop":
-		text += " (ON)" if pressed else " (OFF)"
-	_last_label.text = "最後の操作: " + text
 	if _state == State.PLAY:
 		if _player != null:
 			_player.handle_command(cmd, pressed)
@@ -586,12 +582,14 @@ func _build_hud() -> void:
 	_hud = CanvasLayer.new()
 	_hud.layer = 12  # above the minigame layer so the pads and status stay visible
 	add_child(_hud)
-	_last_label = _make_label(Vector2(16, 12), 22)
-	_status_label = _make_label(Vector2(16, 44), 22)
-	_hint_label = _make_label(Vector2(16, 84), 18)
-	_hint_label.text = "声で操作：「あ」小ジャンプ　「ん」大ジャンプ　「や」向きを変える\n「お」しゃがむ（おさえている間）　「え」とまる（おさえている間）"
-	if OS.is_debug_build():
-		_hint_label.text += "\n開発用キー：Space 小ジャンプ　↓ しゃがむ　Tab 向き　Shift とまる"
+	var strip := ColorRect.new()
+	strip.color = Color(0, 0, 0, 0.55)
+	strip.size = Vector2(1096, 72)
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud.add_child(strip)
+	_status_label = _make_label(Vector2(16, 6), 22)
+	_hint_label = _make_label(Vector2(16, 40), 18)
+	_hint_label.text = "「あ」小ジャンプ　「ん」大ジャンプ　「お」しゃがむ　「え」とまる　「や」向きを変える"
 	_menu_button = Button.new()
 	_menu_button.text = "メニュー"
 	_menu_button.position = Vector2(1112, 10)
