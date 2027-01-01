@@ -15,7 +15,7 @@ const JUMP_BIG := -620.0    ## ん
 const GRAVITY := 1400.0
 const STAND_SIZE := Vector2(40, 60)
 const CROUCH_SIZE := Vector2(40, 30)
-const SKINS := {&"robo": "ロボ", &"firefly": "ほたる"}
+const SKINS := {&"girl": "女の子", &"robo": "ロボ", &"firefly": "ほたる"}
 ## 64x64 pixel art drawn at 1x; the feet are on the bottom edge of row 61.
 const ROBO_RECT := Rect2(-32, -62, 64, 64)
 const ROBO := {
@@ -26,12 +26,20 @@ const ROBO := {
 	&"crouch": preload("res://game/sprites/robo/crouch.png"),
 	&"stop": preload("res://game/sprites/robo/stop.png"),
 }
+const GIRL := {
+	&"idle": preload("res://game/sprites/girl/idle.png"),
+	&"run1": preload("res://game/sprites/girl/run1.png"),
+	&"run2": preload("res://game/sprites/girl/run2.png"),
+	&"jump": preload("res://game/sprites/girl/jump.png"),
+	&"crouch": preload("res://game/sprites/girl/crouch.png"),
+	&"stop": preload("res://game/sprites/girl/stop.png"),
+}
 
 ## 1 = right, -1 = left.
 var direction: int = 1
 var crouching: bool = false
 ## Which look to draw (a key of SKINS). Drawing only.
-var skin: StringName = &"robo"
+var skin: StringName = &"girl"
 ## True while "ん" (stop) is held: no horizontal movement. Gravity still applies.
 var stopped: bool = false
 ## Set from is_on_floor() each physics frame. Also settable by tests.
@@ -223,7 +231,8 @@ func _draw() -> void:
 func _draw_robo() -> void:
 	var pose := pose_for(on_floor, crouching, stopped, velocity.x)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(direction, 1))  # the art faces right
-	draw_texture_rect(ROBO[robo_frame(pose, _anim_t)], ROBO_RECT, false)
+	var frames: Dictionary = GIRL if skin == &"girl" else ROBO
+	draw_texture_rect(frames[robo_frame(pose, _anim_t)], ROBO_RECT, false)
 	draw_set_transform(Vector2.ZERO)
 	if _turn_flash > 0.0:
 		var a := _turn_flash / TURN_FLASH_SECONDS

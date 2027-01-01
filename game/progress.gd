@@ -36,8 +36,8 @@ static func mark_cleared(stage_no: int) -> void:
 static func skin() -> StringName:
 	var cfg := ConfigFile.new()
 	if cfg.load(path) != OK:
-		return &"robo"
-	var s := StringName(str(cfg.get_value("player", "skin", "robo")))
+		return &"girl"
+	var s := StringName(str(cfg.get_value("player", "skin", "girl")))
 	return s if Player.SKINS.has(s) else &"robo"
 
 

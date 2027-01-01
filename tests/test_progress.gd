@@ -41,6 +41,6 @@ func test_skin_choice_and_cleared_stages_keep_each_other() -> String:
 	Progress.set_skin(&"robo")
 	var cleared := Progress.cleared()
 	Progress.path = old
-	if first != &"robo" or skin != &"firefly" or cleared != ([2] as Array[int]):
+	if first != &"girl" or skin != &"firefly" or cleared != ([2] as Array[int]):
 		return "first=%s skin=%s cleared=%s" % [first, skin, cleared]
 	return ""
