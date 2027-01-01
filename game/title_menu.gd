@@ -62,6 +62,16 @@ func _ready() -> void:
 	credits.add_theme_font_size_override("font_size", 20)
 	credits.pressed.connect(func() -> void: credits_chosen.emit())
 	add_child(credits)
+	var skin := Button.new()
+	skin.position = Vector2(20, 24)
+	skin.size = Vector2(260, 48)
+	skin.add_theme_font_size_override("font_size", 20)
+	skin.text = "主人公：" + Player.SKINS[Progress.skin()]
+	skin.pressed.connect(func() -> void:
+		var ids := Player.SKINS.keys()
+		Progress.set_skin(ids[(ids.find(Progress.skin()) + 1) % ids.size()])
+		skin.text = "主人公：" + Player.SKINS[Progress.skin()])
+	add_child(skin)
 	# Phones close apps from the system; a desktop (Steam) player needs a way out without a keyboard.
 	_quit = Button.new()
 	_quit.text = "ゲームを終了"

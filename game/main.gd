@@ -525,6 +525,7 @@ func _spawn_player() -> bool:
 		return false
 	_player = p
 	_player.name = "Player"
+	_player.skin = Progress.skin()
 	_world.add_child(_player)
 	_player.jumped.connect(_on_player_jumped)
 	var cam := Camera2D.new()

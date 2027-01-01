@@ -1,6 +1,6 @@
 class_name Player
 extends CharacterBody2D
-## The firefly. Auto-runs forward; voice commands turn, jump and crouch.
+## The player (radio robot, or the firefly). Auto-runs forward; voice commands turn, jump and crouch.
 
 ## Emitted when a jump actually starts (not when a press is dropped in the air). Used for the jump effect only.
 signal jumped
@@ -15,10 +15,23 @@ const JUMP_BIG := -620.0    ## ん
 const GRAVITY := 1400.0
 const STAND_SIZE := Vector2(40, 60)
 const CROUCH_SIZE := Vector2(40, 30)
+const SKINS := {&"robo": "ロボ", &"firefly": "ほたる"}
+## 64x64 pixel art drawn at 1x; the feet are on the bottom edge of row 61.
+const ROBO_RECT := Rect2(-32, -62, 64, 64)
+const ROBO := {
+	&"idle": preload("res://game/sprites/robo/idle.png"),
+	&"run1": preload("res://game/sprites/robo/run1.png"),
+	&"run2": preload("res://game/sprites/robo/run2.png"),
+	&"jump": preload("res://game/sprites/robo/jump.png"),
+	&"crouch": preload("res://game/sprites/robo/crouch.png"),
+	&"stop": preload("res://game/sprites/robo/stop.png"),
+}
 
 ## 1 = right, -1 = left.
 var direction: int = 1
 var crouching: bool = false
+## Which look to draw (a key of SKINS). Drawing only.
+var skin: StringName = &"robo"
 ## True while "ん" (stop) is held: no horizontal movement. Gravity still applies.
 var stopped: bool = false
 ## Set from is_on_floor() each physics frame. Also settable by tests.
@@ -44,6 +57,7 @@ func _init() -> void:
 	_stand_probe.size = STAND_SIZE
 	_place_shape()
 	add_child(_shape_node)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 
 func get_shape_node() -> CollisionShape2D:
@@ -192,7 +206,31 @@ func _set_box(crouch: bool) -> void:
 	_place_shape()
 
 
+## The robot frame for a pose. The run cycle passes through idle between the two strides.
+static func robo_frame(pose: StringName, anim_t: float) -> StringName:
+	if pose != &"run":
+		return pose
+	return [&"run1", &"idle", &"run2", &"idle"][int(anim_t / (PI * 0.5)) % 4]
+
+
 func _draw() -> void:
+	if skin == &"firefly":
+		_draw_firefly()
+	else:
+		_draw_robo()
+
+
+func _draw_robo() -> void:
+	var pose := pose_for(on_floor, crouching, stopped, velocity.x)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(direction, 1))  # the art faces right
+	draw_texture_rect(ROBO[robo_frame(pose, _anim_t)], ROBO_RECT, false)
+	draw_set_transform(Vector2.ZERO)
+	if _turn_flash > 0.0:
+		var a := _turn_flash / TURN_FLASH_SECONDS
+		draw_arc(Vector2(0, -_rect.size.y - 22.0), 9.0, 0.6 * PI, 2.2 * PI, 16, Color(1.0, 0.95, 0.5, a), 2.5)
+
+
+func _draw_firefly() -> void:
 	# Original firefly-child character, drawn in code. Feet at local (0, 0); the body sits on the collision box.
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * VISUAL_SCALE)
 	var pose := pose_for(on_floor, crouching, stopped, velocity.x)

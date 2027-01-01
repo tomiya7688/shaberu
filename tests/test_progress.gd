@@ -30,3 +30,17 @@ func test_broken_file_means_nothing_cleared() -> String:
 	var got := Progress.cleared()
 	Progress.path = old
 	return "" if got.is_empty() else "got %s" % [got]
+
+
+func test_skin_choice_and_cleared_stages_keep_each_other() -> String:
+	var old := _fresh()
+	var first := Progress.skin()
+	Progress.set_skin(&"firefly")
+	Progress.mark_cleared(2)
+	var skin := Progress.skin()
+	Progress.set_skin(&"robo")
+	var cleared := Progress.cleared()
+	Progress.path = old
+	if first != &"robo" or skin != &"firefly" or cleared != ([2] as Array[int]):
+		return "first=%s skin=%s cleared=%s" % [first, skin, cleared]
+	return ""
