@@ -15,6 +15,7 @@ const UNIQUE_CHARS := ["S", "G"]
 var name := ""
 var minigame := ""
 var rows := PackedStringArray()
+var actors: Array[Dictionary] = []
 ## Set when the stage was loaded from a file and had to be repaired to fit the format.
 var notice := ""
 ## Serialized text as it was last loaded or saved. is_dirty() compares against it.
@@ -35,6 +36,7 @@ static func from_stage(sd: StageData) -> EditorModel:
 	m.name = sd.name
 	m.minigame = sd.minigame
 	m.rows = sd.rows.duplicate()
+	m.actors = sd.actors.duplicate(true)
 	m.saved_text = m.to_text()  # the file as it is; normalize() makes the model dirty if it changes it
 	if m.normalize():
 		m.notice = "行や幅を形式に合わせて補正しました。保存すると反映されます"
@@ -58,6 +60,7 @@ func to_stage() -> StageData:
 	sd.name = name
 	sd.minigame = minigame
 	sd.rows = rows.duplicate()
+	sd.actors = actors.duplicate(true)
 	return sd
 
 
@@ -86,6 +89,24 @@ func count(ch: String) -> int:
 	return n
 
 
+## Id of the gimmick character in this cell, "" if none.
+func actor_at(x: int, y: int) -> String:
+	for a in actors:
+		if a["x"] == x and a["y"] == y:
+			return a["id"]
+	return ""
+
+
+## Puts a character in the cell ("" removes it). Returns true if something changed.
+func set_actor(x: int, y: int, id: String) -> bool:
+	if not in_bounds(x, y) or actor_at(x, y) == id:
+		return false
+	actors = actors.filter(func(a: Dictionary) -> bool: return a["x"] != x or a["y"] != y)
+	if id != "":
+		actors.append({"id": id, "x": x, "y": y})
+	return true
+
+
 ## Returns true if the cell changed. Out-of-bounds cells are ignored.
 func set_cell(x: int, y: int, ch: String) -> bool:
 	if not in_bounds(x, y) or ch.length() != 1 or get_cell(x, y) == ch:
@@ -99,7 +120,7 @@ func set_cell(x: int, y: int, ch: String) -> bool:
 
 
 func begin_action() -> void:
-	_undo.append(rows.duplicate())
+	_undo.append([rows.duplicate(), actors.duplicate(true)])
 	if _undo.size() > UNDO_LIMIT:
 		_undo.pop_front()
 
@@ -108,7 +129,7 @@ func begin_action() -> void:
 func end_action() -> bool:
 	if _undo.is_empty():
 		return false
-	if _undo.back() == rows:
+	if _undo.back() == [rows, actors]:
 		_undo.pop_back()
 		return false
 	return true
@@ -117,7 +138,9 @@ func end_action() -> bool:
 func undo() -> bool:
 	if _undo.is_empty():
 		return false
-	rows = _undo.pop_back()
+	var last: Array = _undo.pop_back()
+	rows = last[0]
+	actors = last[1]
 	return true
 
 
@@ -136,6 +159,9 @@ func resize(new_width: int) -> String:
 	if new_width < old:
 		for r in rows:
 			if r.substr(new_width).replace(EMPTY, "").length() > 0:
+				return "右端に置いたものがあるため幅を減らせません。先に消してください"
+		for a in actors:
+			if a["x"] >= new_width:
 				return "右端に置いたものがあるため幅を減らせません。先に消してください"
 	begin_action()
 	for y in rows.size():

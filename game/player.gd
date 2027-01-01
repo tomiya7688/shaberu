@@ -45,6 +45,17 @@ var stopped: bool = false
 ## Set from is_on_floor() each physics frame. Also settable by tests.
 var on_floor: bool = false
 
+# Effects set by gimmick characters (game/gimmicks). clear_effects() restores all of them.
+var speed_mult := 1.0
+var jump_mult := 1.0
+var jumps_swapped := false
+var gravity_dir := 1.0
+var shrunk := false
+var held := false   ## a character is carrying the player: no movement of its own
+var wind := 0.0     ## extra horizontal speed, set again by the stage every frame
+var _launch_vx := 0.0
+var _launch_t := 0.0
+
 var _shape_node: CollisionShape2D
 var _rect: RectangleShape2D
 ## True while the player has released crouch but has not yet stood up
@@ -78,9 +89,9 @@ func get_shape_rect() -> RectangleShape2D:
 
 ## Only from the floor. A press in the air is dropped, not stored.
 func jump(strength: float = JUMP_SMALL) -> void:
-	if not on_floor:
+	if not on_floor or held:
 		return
-	velocity.y = strength
+	velocity.y = strength * jump_mult * gravity_dir
 	on_floor = false
 	jumped.emit()
 
@@ -119,10 +130,10 @@ func handle_command(command: StringName, pressed: bool) -> void:
 	match command:
 		&"jump":
 			if pressed:
-				jump(JUMP_SMALL)
+				jump(JUMP_BIG if jumps_swapped else JUMP_SMALL)
 		&"big_jump":
 			if pressed:
-				jump(JUMP_BIG)
+				jump(JUMP_SMALL if jumps_swapped else JUMP_BIG)
 		&"turn":
 			if pressed:
 				turn()
@@ -145,15 +156,50 @@ func reset_for_respawn(pos: Vector2) -> void:
 	direction = 1
 	on_floor = false
 	stopped = false
+	clear_effects()
 	_stand_requested = false
 	_set_box(false)
 
 
+## Throws the player: vertical speed at once, and optionally a fixed horizontal speed for `seconds`.
+func launch(vy: float, vx: float = 0.0, seconds: float = 0.0) -> void:
+	held = false
+	velocity.y = vy * gravity_dir
+	on_floor = false
+	_launch_vx = vx
+	_launch_t = seconds
+
+
+func set_gravity_dir(d: float) -> void:
+	gravity_dir = d
+	up_direction = Vector2(0, -d)
+
+
+func set_shrunk(on: bool) -> void:
+	shrunk = on
+	_set_box(crouching)
+
+
+func clear_effects() -> void:
+	speed_mult = 1.0
+	jump_mult = 1.0
+	jumps_swapped = false
+	held = false
+	wind = 0.0
+	_launch_t = 0.0
+	set_gravity_dir(1.0)
+	set_shrunk(false)
+
+
 ## Pure velocity step: forward speed from direction, gravity, floor clamp.
 func step_velocity(v: Vector2, floor_contact: bool, delta: float) -> Vector2:
-	var vx := 0.0 if stopped else direction * SPEED
-	var out := Vector2(vx, v.y + GRAVITY * delta)
-	if floor_contact and out.y > 0.0:
+	if held:
+		return Vector2.ZERO
+	var vx := (0.0 if stopped else direction * SPEED * speed_mult) + wind
+	if _launch_t > 0.0:
+		vx = _launch_vx
+	var out := Vector2(vx, v.y + GRAVITY * gravity_dir * delta)
+	if floor_contact and out.y * gravity_dir > 0.0:
 		out.y = 0.0
 	return out
 
@@ -162,6 +208,7 @@ func step_velocity(v: Vector2, floor_contact: bool, delta: float) -> Vector2:
 ## drive several frames without a physics world.
 func tick(delta: float, floor_contact: bool) -> void:
 	on_floor = floor_contact
+	_launch_t = 0.0 if floor_contact and velocity.y * gravity_dir > 0.0 else maxf(0.0, _launch_t - delta)
 	if _stand_requested:
 		try_stand(_stand_blocked())
 	velocity = step_velocity(velocity, on_floor, delta)
@@ -210,7 +257,7 @@ func _stand_blocked() -> bool:
 
 func _set_box(crouch: bool) -> void:
 	crouching = crouch
-	_rect.size = CROUCH_SIZE if crouch else STAND_SIZE
+	_rect.size = (CROUCH_SIZE if crouch else STAND_SIZE) * (0.6 if shrunk else 1.0)
 	_place_shape()
 
 
@@ -230,7 +277,9 @@ func _draw() -> void:
 
 func _draw_robo() -> void:
 	var pose := pose_for(on_floor, crouching, stopped, velocity.x)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(direction, 1))  # the art faces right
+	var s := 0.6 if shrunk else 1.0
+	var at := Vector2(0, -_rect.size.y) if gravity_dir < 0.0 else Vector2.ZERO
+	draw_set_transform(at, 0.0, Vector2(direction * s, gravity_dir * s))  # the art faces right
 	var frames: Dictionary = GIRL if skin == &"girl" else ROBO
 	draw_texture_rect(frames[robo_frame(pose, _anim_t)], ROBO_RECT, false)
 	draw_set_transform(Vector2.ZERO)

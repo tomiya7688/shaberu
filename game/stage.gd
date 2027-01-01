@@ -40,6 +40,7 @@ var _solid_runs: Array[Rect2] = []
 var _cleared := false
 var _clock := 0.0
 var _fire_was_on := false
+var fire_off_until := 0.0     ## stage clock time until which the fire pillars stay out
 
 
 ## The cell whose bottom edge the feet stand on. Half a pixel of slack on each side means a foot
@@ -106,8 +107,15 @@ func reset() -> void:
 	_keys_taken.clear()
 	_cleared = false
 	_clock = 0.0
+	fire_off_until = 0.0
 	_fire_was_on = fire_is_on_now()
 	queue_redraw()
+
+
+## True if the cell at this world position is solid ground.
+func is_solid_at(p: Vector2) -> bool:
+	var c := Vector2i(floori(p.x / CELL), floori(p.y / CELL))
+	return c.y >= 0 and c.y < data.rows.size() and c.x >= 0 and c.x < data.width() and data.rows[c.y][c.x] == "#"
 
 
 ## Advances the stage clock (fire cycle). Call once per physics frame while playing.
@@ -124,7 +132,7 @@ func clock() -> float:
 
 
 func fire_is_on_now() -> bool:
-	return fire_is_on(_clock)
+	return _clock >= fire_off_until and fire_is_on(_clock)
 
 
 func spawn_point() -> Vector2:

@@ -7,10 +7,11 @@ const MAIN_SCRIPT := "res://game/main.gd"
 const CELL_PX := 30
 const SCROLL_STEP := 3
 const KEY_SCROLL_STEP := 2
-const TOOL_ORDER := ["empty", "solid", "spike", "start", "goal", "key", "fire"]
+const TOOL_ORDER := ["empty", "solid", "spike", "start", "goal", "key", "fire", "actor"]
 const TOOL_LABELS := {
 	"empty": "空（消しゴム）", "solid": "床", "spike": "トゲ",
 	"start": "スタート (S)", "goal": "ゴール (G)", "key": "鍵 (K)", "fire": "火柱 (F)",
+	"actor": "キャラ",
 }
 const COLOR_BG := Color(0.10, 0.12, 0.20)
 const COLOR_GRID := Color(1, 1, 1, 0.08)
@@ -29,6 +30,7 @@ static var _kept_stage_no := 1
 var _model: EditorModel
 var _stage_no := 1
 var _tool := "solid"
+var _actor_opt: OptionButton
 var _scroll := 0
 var _stroke := ""  # "" = no stroke, otherwise "paint" or "erase"
 var _last_cell := Vector2i(-1, -1)
@@ -114,7 +116,7 @@ func _build_ui() -> void:
 	var palette := VBoxContainer.new()
 	palette.custom_minimum_size.x = 180
 	mid.add_child(palette)
-	palette.add_child(_label("道具（数字キー 1〜7）"))
+	palette.add_child(_label("道具（数字キー 1〜8）"))
 	var group := ButtonGroup.new()
 	for i in TOOL_ORDER.size():
 		var key: String = TOOL_ORDER[i]
@@ -127,6 +129,13 @@ func _build_ui() -> void:
 		b.pressed.connect(_on_tool_pressed.bind(key))
 		palette.add_child(b)
 		_tool_buttons.append(b)
+
+	_actor_opt = OptionButton.new()
+	for id in GimmickRegistry.ids():
+		_actor_opt.add_item("%d. %s" % [_actor_opt.item_count + 1, GimmickRegistry.title(id)])
+		_actor_opt.set_item_metadata(_actor_opt.item_count - 1, id)
+	_actor_opt.item_selected.connect(func(_i: int) -> void: _select_tool_index(TOOL_ORDER.find("actor")))
+	palette.add_child(_actor_opt)
 
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -391,8 +400,13 @@ func _paint_line(a: Vector2i, b: Vector2i) -> void:
 
 
 func _paint_cell(c: Vector2i) -> void:
-	var ch: String = EditorModel.TOOL_CHARS[_tool] if _stroke == "paint" else EditorModel.EMPTY
-	_model.set_cell(c.x, c.y, ch)
+	if _stroke == "erase":
+		_model.set_cell(c.x, c.y, EditorModel.EMPTY)
+		_model.set_actor(c.x, c.y, "")
+	elif _tool == "actor":
+		_model.set_actor(c.x, c.y, str(_actor_opt.get_item_metadata(_actor_opt.selected)))
+	else:
+		_model.set_cell(c.x, c.y, EditorModel.TOOL_CHARS[_tool])
 
 
 # ---- scrolling ----

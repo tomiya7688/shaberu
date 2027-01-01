@@ -38,6 +38,7 @@ var _stage_no := 0
 var _data: StageData = null
 var _world: Node2D
 var _stage: Stage = null
+var _gimmicks: GimmickWorld = null
 var _player = null
 var _voice = null
 var _minigame = null
@@ -96,6 +97,7 @@ func _physics_process(delta: float) -> void:
 	if _state != State.PLAY or _stage == null or _player == null:
 		return
 	_stage.tick(delta)
+	_gimmicks.update(delta, _player)
 	_stage.check(_player.position)
 
 
@@ -307,6 +309,9 @@ func _start_data(data: StageData) -> bool:
 	_world.add_child(_stage)
 	_world.move_child(_fx, _stage.get_index() + 1) # effects draw over the stage background, under the player
 	_stage.load_data(data)
+	_gimmicks = GimmickWorld.new()
+	_world.add_child(_gimmicks)
+	_world.move_child(_gimmicks, _stage.get_index() + 1)
 	_stage.cleared.connect(_on_cleared)
 	_stage.fell.connect(_on_fell)
 	_stage.key_taken.connect(_on_key_taken)
@@ -500,6 +505,8 @@ func _clear_play() -> void:
 	_discard_minigame()
 	_remove_free(_player)
 	_player = null
+	_remove_free(_gimmicks)
+	_gimmicks = null
 	_remove_free(_stage)
 	_stage = null
 	_fx.clear()
@@ -544,6 +551,7 @@ func _spawn_player() -> bool:
 ## Puts the player back on the spawn point with nothing held, and resets the stage (keys, fire clock).
 func _respawn() -> void:
 	_stage.reset()
+	_gimmicks.reset(_stage)
 	_release_held()
 	_player.reset_for_respawn(_stage.spawn_point())
 
@@ -595,6 +603,8 @@ func _setup_voice() -> void:
 ## "お" arrives as both the crouch command and the "o" sound; both are forwarded to the minigame.
 func _on_command(cmd: StringName, pressed: bool) -> void:
 	if _state == State.PLAY:
+		if _gimmicks != null:
+			_gimmicks.voice(cmd, pressed)
 		if _player != null:
 			_player.handle_command(cmd, pressed)
 	elif _state == State.MINIGAME:
