@@ -42,6 +42,7 @@ func _run_all() -> void:
 	await _scenario_mic_retry_finds_new_microphone()
 	await _scenario_test_play_from_editor()
 	await _scenario_sound_indicator()
+	await _scenario_back_and_focus()
 
 
 # ---- helpers ----
@@ -350,4 +351,22 @@ func _scenario_sound_indicator() -> void:
 	m.get_voice().command.emit(&"jump", true)
 	_check("jump starts a dust effect", jumps[0] == 1 and m.get_fx().effect_count() > 0,
 		"jumps=%d effects=%d" % [jumps[0], m.get_fx().effect_count()])
+	await _end(m)
+
+
+## Android back button and leaving the app: the stage pauses instead of the app closing.
+func _scenario_back_and_focus() -> void:
+	print("-- back button, focus loss, licence screen")
+	var m := await _new_main()
+	m._show_credits()
+	m.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	_check("back closes the licence screen", m._credits == null and m.get_state() == GameMain.State.TITLE)
+	_start(m, 1)
+	await process_frame
+	m.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_check("leaving the app pauses the stage", m.get_state() == GameMain.State.PAUSED)
+	m.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	_check("back resumes from pause", m.get_state() == GameMain.State.PLAY)
+	m.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	_check("back pauses the stage", m.get_state() == GameMain.State.PAUSED)
 	await _end(m)

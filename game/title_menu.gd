@@ -6,6 +6,7 @@ extends Control
 signal stage_chosen(number: int)
 signal editor_chosen
 signal calibration_chosen
+signal credits_chosen
 
 const COLUMNS := 5
 const BUTTON_SIZE := Vector2(220, 80)
@@ -22,7 +23,7 @@ var _quit: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	var title := _label(Vector2(0, 30), 44, "VoiceRunner（仮）")
+	var title := _label(Vector2(0, 30), 44, "しゃべる")
 	title.size = Vector2(SCREEN.x, 60)
 	_message = _label(Vector2(0, 100), 22, "")
 	_message.size = Vector2(SCREEN.x, 36)
@@ -54,6 +55,13 @@ func _ready() -> void:
 	_calibrate.add_theme_font_size_override("font_size", 24)
 	_calibrate.pressed.connect(func() -> void: calibration_chosen.emit())
 	add_child(_calibrate)
+	var credits := Button.new()
+	credits.text = "ライセンス"
+	credits.position = Vector2(1060, 24)
+	credits.size = Vector2(200, 48)
+	credits.add_theme_font_size_override("font_size", 20)
+	credits.pressed.connect(func() -> void: credits_chosen.emit())
+	add_child(credits)
 	# Phones close apps from the system; a desktop (Steam) player needs a way out without a keyboard.
 	_quit = Button.new()
 	_quit.text = "ゲームを終了"

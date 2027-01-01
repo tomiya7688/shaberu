@@ -53,6 +53,7 @@ var _hint_label: Label
 var _menu_button: Button
 var _touch_on := false
 var _calib: CalibrationScreen = null
+var _credits: Credits = null
 var _pending_stage := 0  ## stage to start once the calibration is done (0 = back to the title)
 var _calibration_declined := false  ## the player skipped the calibration this run: do not ask again
 var _fixed_pads: Dictionary = {}  # StringName -> TouchPad
@@ -80,6 +81,7 @@ func _ready() -> void:
 	_title.stage_chosen.connect(_start_stage)
 	_title.editor_chosen.connect(_go_editor)
 	_title.calibration_chosen.connect(_show_calibration)
+	_title.credits_chosen.connect(_show_credits)
 	_setup_voice()
 	if test_stage != null:
 		_test_mode = true
@@ -107,6 +109,42 @@ func _unhandled_input(event: InputEvent) -> void:
 		_open_pause()
 	elif _state == State.PAUSED:
 		_resume()
+
+
+## Android back button, and leaving the app (a phone call, another window).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_go_back()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		_open_pause()  # does nothing outside a stage
+
+
+func _go_back() -> void:
+	if _credits != null:
+		_close_credits()
+	elif _test_mode:
+		_go_editor()
+	elif _state == State.PLAY:
+		_open_pause()
+	elif _state == State.PAUSED:
+		_resume()
+	elif _state == State.TITLE:
+		get_tree().quit()
+	else:
+		_show_title()
+
+
+func _show_credits() -> void:
+	_close_credits()
+	_credits = Credits.new()
+	_ui_layer.add_child(_credits)
+	_credits.closed.connect(_close_credits)
+
+
+func _close_credits() -> void:
+	if _credits != null:
+		_remove_free(_credits)
+	_credits = null
 
 
 # ---- accessors (used by tests/run_integration.gd) ----
