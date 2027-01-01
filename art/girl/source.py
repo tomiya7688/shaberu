@@ -5,7 +5,7 @@ from dot_editor_api import Artwork
 from PIL import Image, ImageDraw, ImageFont
 N = 64
 def C(h): return tuple(int(h[i:i+2], 16) for i in (0, 2, 4)) + (255,)
-LINE = C('3a2a4a')
+LINE = C('54406c')
 HAIR, HAIRL, HAIRD = C('c3bdf0'), C('e8e4ff'), C('938bcf')
 SKIN, SKIND, JAW, BLUSH = C('ffe6da'), C('f2bfb2'), C('e4a597'), C('ffd0c8')
 HAT, HATL = C('24202c'), C('4a4458')
@@ -34,6 +34,7 @@ class Layer:
         for p in pts: s.d.point(p, fill=c)
 
 def put(fig, layer, outline=LINE):
+    outline = LINE
     a = layer.im.getchannel('A').load(); f = fig.load()
     for y in range(N):
         for x in range(N):
@@ -172,8 +173,8 @@ def girl(pose):
                     if ch != '.': e.px([(ox + i, 23 + dy + j)], PAL[ch])
     e.line(P([(30,29),(32,29)]), BLUSH); e.line(P([(44,29),(45,29)]), BLUSH)
     pass  # nose
-    if pose in ('stop', 'crouch'): e.line(P([(38,30),(39,30)]), C('c4707c'))
-    else: e.px(P([(37,30),(40,30)]), C('c4707c')); e.line(P([(38,31),(39,31)]), C('c4707c'))
+    if pose in ('stop', 'crouch'): e.line(P([(38,30),(39,30)]), LINE)
+    else: e.px(P([(37,30),(40,30)]), LINE); e.line(P([(38,31),(39,31)]), LINE)
     fig.alpha_composite(e.im)
 
     # beret tilted back, ribbons, hairpins
