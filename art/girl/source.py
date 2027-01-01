@@ -104,7 +104,7 @@ def girl(pose):
 
     # face: back of the cheek on the left, the profile side and the chin pushed to the right
     f = Layer()
-    f.poly(P([(24,14),(45,14),(46,23),(46,26),(47,28),(46,29),(46,31),(43,33),(39,34),(34,33),(28,31),(24,28)]), SKIN)
+    f.poly(P([(24,14),(45,14),(46,23),(46,26),(46,31),(43,33),(39,34),(34,33),(28,31),(24,28)]), SKIN)
     put(fig, f, JAW)
     nk = Layer(); nk.rect(30, 34+dy, 34, min(35+dy, 61), SKIND); fig.alpha_composite(nk.im)
 
@@ -171,9 +171,9 @@ def girl(pose):
                 for i, ch in enumerate(row):
                     if ch != '.': e.px([(ox + i, 23 + dy + j)], PAL[ch])
     e.line(P([(30,29),(32,29)]), BLUSH); e.line(P([(44,29),(45,29)]), BLUSH)
-    e.px(P([(46,28)]), SKIND)  # nose
-    if pose in ('stop', 'crouch'): e.line(P([(41,31),(42,31)]), MOUTH)
-    else: e.line(P([(40,30),(43,30)]), MOUTH); e.line(P([(41,31),(42,31)]), TONGUE)
+    pass  # nose
+    if pose in ('stop', 'crouch'): e.line(P([(38,30),(39,30)]), C('c4707c'))
+    else: e.px(P([(37,30),(40,30)]), C('c4707c')); e.line(P([(38,31),(39,31)]), C('c4707c'))
     fig.alpha_composite(e.im)
 
     # beret tilted back, ribbons, hairpins

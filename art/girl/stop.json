@@ -1901,7 +1901,7 @@
       "#FFE6DA",
       "#938BCF",
       "#C3BDF0",
-      "#F2BFB2",
+      "#C3BDF0",
       "#C3BDF0",
       "#938BCF",
       null,
@@ -2025,8 +2025,8 @@
       "#FFE6DA",
       "#FFE6DA",
       "#FFE6DA",
-      "#FFE6DA",
-      "#FFE6DA",
+      "#C4707C",
+      "#C4707C",
       "#FFE6DA",
       "#FFE6DA",
       "#FFE6DA",
@@ -2094,8 +2094,8 @@
       "#FFE6DA",
       "#FFE6DA",
       "#FFE6DA",
-      "#B0455C",
-      "#B0455C",
+      "#FFE6DA",
+      "#FFE6DA",
       "#FFE6DA",
       "#FFE6DA",
       "#938BCF",
@@ -63317,7 +63317,7 @@
       ],
       "pixels": [
         [
-          "#F2BFB2"
+          "#C3BDF0"
         ]
       ],
       "offset": [
@@ -67822,7 +67822,7 @@
       ],
       "pixels": [
         [
-          "#FFE6DA"
+          "#C4707C"
         ]
       ],
       "offset": [
@@ -67875,7 +67875,7 @@
       ],
       "pixels": [
         [
-          "#FFE6DA"
+          "#C4707C"
         ]
       ],
       "offset": [
@@ -70631,7 +70631,7 @@
       ],
       "pixels": [
         [
-          "#B0455C"
+          "#FFE6DA"
         ]
       ],
       "offset": [
@@ -70684,7 +70684,7 @@
       ],
       "pixels": [
         [
-          "#B0455C"
+          "#FFE6DA"
         ]
       ],
       "offset": [

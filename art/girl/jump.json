@@ -1703,7 +1703,7 @@
       "#FFE6DA",
       "#938BCF",
       "#C3BDF0",
-      "#F2BFB2",
+      "#C3BDF0",
       "#C3BDF0",
       "#938BCF",
       "#FFE6DA",
@@ -1826,13 +1826,13 @@
       "#FFE6DA",
       "#FFE6DA",
       "#FFE6DA",
+      "#C4707C",
       "#FFE6DA",
       "#FFE6DA",
-      "#FFE6DA",
-      "#B0455C",
-      "#B0455C",
-      "#B0455C",
-      "#B0455C",
+      "#C4707C",
+      "#6F5F96",
+      "#FBF8FF",
+      "#FBF8FF",
       "#FBF8FF",
       "#938BCF",
       "#C3BDF0",
@@ -1893,11 +1893,11 @@
       "#FFE6DA",
       "#FFE6DA",
       "#FFE6DA",
-      "#FFE6DA",
-      "#FFE6DA",
+      "#C4707C",
+      "#C4707C",
       "#6F5F96",
-      "#FF7D86",
-      "#FF7D86",
+      "#FBF8FF",
+      "#FBF8FF",
       "#FBF8FF",
       "#FBF8FF",
       "#938BCF",
@@ -62469,7 +62469,7 @@
       ],
       "pixels": [
         [
-          "#F2BFB2"
+          "#C3BDF0"
         ]
       ],
       "offset": [
@@ -67239,7 +67239,7 @@
       ],
       "pixels": [
         [
-          "#FFE6DA"
+          "#C4707C"
         ]
       ],
       "offset": [
@@ -67398,7 +67398,7 @@
       ],
       "pixels": [
         [
-          "#B0455C"
+          "#C4707C"
         ]
       ],
       "offset": [
@@ -67451,7 +67451,7 @@
       ],
       "pixels": [
         [
-          "#B0455C"
+          "#6F5F96"
         ]
       ],
       "offset": [
@@ -67504,7 +67504,7 @@
       ],
       "pixels": [
         [
-          "#B0455C"
+          "#FBF8FF"
         ]
       ],
       "offset": [
@@ -67557,7 +67557,7 @@
       ],
       "pixels": [
         [
-          "#B0455C"
+          "#FBF8FF"
         ]
       ],
       "offset": [
@@ -69942,7 +69942,7 @@
       ],
       "pixels": [
         [
-          "#FFE6DA"
+          "#C4707C"
         ]
       ],
       "offset": [
@@ -69995,7 +69995,7 @@
       ],
       "pixels": [
         [
-          "#FFE6DA"
+          "#C4707C"
         ]
       ],
       "offset": [
@@ -70101,7 +70101,7 @@
       ],
       "pixels": [
         [
-          "#FF7D86"
+          "#FBF8FF"
         ]
       ],
       "offset": [
@@ -70154,7 +70154,7 @@
       ],
       "pixels": [
         [
-          "#FF7D86"
+          "#FBF8FF"
         ]
       ],
       "offset": [
