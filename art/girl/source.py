@@ -12,6 +12,13 @@ DRESS, DRESSL, DRESSD = C('34303f'), C('514b60'), C('221f2b')
 WHITE, WHITED, NAVY, GOLD = C('fbf8ff'), C('d5cde6'), C('27315c'), C('f0c34e')
 EYE, EYEM, EYEL, MOUTH, TONGUE = C('4a2a72'), C('8a5cc4'), C('c9a6f2'), C('8c2f45'), C('ff7d86')
 
+PAL = {'k': C('3a1f3f'), 'r': C('8a3a48'), 'W': C('ffffff'), 's': C('ded6ee'), 'd': C('4d2a8c'), 'm': C('8257c6'), 'g': C('bdaee0'), 'p': C('e9c9f6'), 'h': C('ffffff')}
+EYE_ART = ['.kkkkkk.',
+           'rWddddWk',
+           '.WhhddW.',
+           '.WdggmW.',
+           '..pppp..']
+
 class Layer:
     """One part: drawn on its own, then outlined onto the figure so parts stay readable."""
     def __init__(s): s.im = Image.new('RGBA', (N, N)); s.d = ImageDraw.Draw(s.im)
@@ -40,12 +47,19 @@ def girl(pose):
     def P(pts, ox=0, oy=dy): return [(x+ox, y+oy) for x, y in pts]
     def bottom(y): return min(y, 61)
 
-    # back hair: long and wavy
+    # back hair: one big wavy mass from the head to below the waist, wider toward the ends
+    def W(pts):  # the lower the point, the further it trails when moving
+        return [(x + round(flow * max(0, y-24) / 24), bottom(y + dy)) for x, y in pts]
     b = Layer()
-    b.poly([(x, bottom(y+dy)) for x, y in [(17,14),(45,14),(50,24),(49,32),(53,38),(49,43),(52,48),(45,47),(40,40),(22,40),(17,49),(10+flow,50),(13+flow,43),(8+flow,40),(13,33),(11,25)]], HAIR)
-    for x0 in (15, 47):
-        b.line([(x0, bottom(30+dy)), (x0-2+flow//2, bottom(36+dy)), (x0+1+flow, bottom(42+dy)), (x0-1+flow, bottom(47+dy))], HAIRD)
+    right = [(44,14),(48,19),(49,25),(48,29),(51,33),(53,37),(51,41),(53,45),(56,48),(55,51),(51,52),(48,50),(46,53),(43,50),(40,46)]
+    left = [(63-x, y) for x, y in right]
+    b.poly(W(left[::-1] + right), HAIR)
     put(fig, b)
+    st = Layer()
+    for strand in ([(15,27),(14,31),(12,35),(12,39),(14,43),(13,47),(11,49)], [(20,36),(19,40),(20,44),(18,48)]):
+        st.line(W(strand), HAIRD); st.line(W([(63-x, y) for x, y in strand]), HAIRD)
+    st.line(W([(14,34),(14,39)]), HAIRL, 2); st.line(W([(49,34),(49,39)]), HAIRL, 2)
+    fig.alpha_composite(st.im)
 
     # legs
     l = Layer()
@@ -88,40 +102,30 @@ def girl(pose):
     t.px([(31, top+7), (31, top+9)], GOLD)
     put(fig, t)
 
-    rb = Layer()
-    rb.poly(P([(31,34),(26,32),(27,37)], 0, top-33), NAVY); rb.poly(P([(32,34),(37,32),(36,37)], 0, top-33), NAVY)
-    rb.line(P([(31,35),(29,40)], 0, top-33), NAVY); rb.line(P([(32,35),(34,40)], 0, top-33), NAVY)
-    rb.rect(31, top, 32, top+2, GOLD)
-    put(fig, rb)
 
     # face
+    nk = Layer()
+    nk.rect(29, 32+dy, 34, 36+dy, SKIND)  # neck, in the shadow of the chin
+    fig.alpha_composite(nk.im)
     f = Layer()
-    f.ell(18, 11+dy, 45, 34+dy, SKIN)
-    put(fig, f)
-    e = Layer()
-    for x in (25, 36):
-        if crouch:
-            e.line(P([(x,25),(x+2,26),(x+5,25)]), EYE)
-        elif pose == 'jump':
-            e.line(P([(x,26),(x+2,23),(x+5,26)]), EYE)
-        else:
-            e.rect(x, 22+dy, x+5, 28+dy, EYE); e.rect(x+1, 25+dy, x+4, 27+dy, EYEM); e.rect(x+2, 27+dy, x+3, 28+dy, EYEL)
-            e.rect(x+1, 23+dy, x+2, 24+dy, WHITE); e.px(P([(x+4,26)]), WHITE); e.line(P([(x-1,21),(x+5,21)]), LINE)
-    e.line(P([(23,29),(25,29)]), BLUSH); e.line(P([(41,29),(43,29)]), BLUSH)
-    if pose in ('stop', 'crouch'):
-        e.line(P([(32,31),(35,31)]), MOUTH)
-    else:
-        e.poly(P([(31,29),(37,29),(35,32),(33,32)]), MOUTH); e.line(P([(33,32),(35,32)]), TONGUE)
-    fig.alpha_composite(e.im)
+    # round cheeks narrowing to a small chin, as in the illustration
+    f.poly(P([(19,13),(44,13),(44,27),(19,27)]), SKIN)
+    fig.alpha_composite(f.im)
 
     # front hair: bangs, side locks and the two small tails
     fr = Layer()
     fr.poly(P([(17,24),(17,15),(23,9),(33,8),(42,11),(46,17),(46,25),(43,21),(41,24),(39,18),(36,22),(34,17),(30,23),(28,17),(24,22),(23,18),(20,25)]), HAIR)
-    fr.poly([(x, bottom(y+dy)) for x, y in [(17,18),(21,20),(20,31),(20,36),(17,39),(18,43),(13+flow,41),(15,36),(14,30)]], HAIR)
-    fr.poly([(x, bottom(y+dy)) for x, y in [(46,18),(43,22),(45,30),(45,33),(48,35),(47,38),(52+0,37),(49,33),(49,28)]], HAIR)
-    fr.poly(P([(16,18),(9+flow,21),(7+flow,29),(11+flow,27),(10+flow,33),(15,27)]), HAIR)
-    fr.poly(P([(47,17),(55+flow,19),(56+flow,27),(53+flow,25),(54+flow,31),(48,25)]), HAIR)
     put(fig, fr)
+    sl = Layer()
+    lock = [(17,19),(21,21),(20,27),(21,31),(22,35),(20,39),(17,40),(19,37),(18,33),(16,28)]
+    sl.poly([(x, bottom(y+dy)) for x, y in lock], HAIR)
+    sl.poly([(x, bottom(y+dy)) for x, y in [(63-x, y) for x, y in lock]], HAIR)
+    put(fig, sl, HAIRD)
+    tw = Layer()
+    tail = [(18,16),(13,17),(10,20),(9,24),(10,28),(8,32),(6,33),(9,35),(13,33),(15,29),(14,24),(16,21)]
+    tw.poly(P([(x + (flow if y > 20 else 0), y) for x, y in tail]), HAIR)
+    tw.poly(P([(63-x + (flow if y > 20 else 0), y) for x, y in tail]), HAIR)
+    put(fig, tw, HAIRD)
     # arms: puffy white sleeves with small hands
     a = Layer(); hands = []
     sy = top + 2
@@ -139,10 +143,53 @@ def girl(pose):
         hx, hy = hands[1]; h.rect(hx-1, hy-4, hx+3, hy+2, SKIN); h.px([(hx, hy-4), (hx+2, hy-4)], SKIND)
     put(fig, h)
 
+    # chin, drawn after the sleeves so nothing cuts it off: rounded cheeks into a small point
+    jaw = {21: 28, 22: 29, 23: 30, 24: 31, 25: 31, 26: 32, 27: 32, 28: 33, 29: 33, 30: 34, 31: 34}
+    ch = Layer()
+    ch.rect(19, 28+dy, 44, 34+dy, HAIR)                          # hair behind the chin, wipes stray lines
+    for x in range(29, 35):
+        ch.line([(x, 33+dy), (x, 35+dy)], SKIND)                 # neck in shadow
+    for lx, jy in jaw.items():
+        for x in (lx, 63-lx):
+            ch.line([(x, 27+dy), (x, jy+dy-1)], SKIN)
+            if x in (21, 42): ch.px([(x, 27+dy)], C('e4a597'))
+            ch.px([(x, jy+dy)], C('e4a597'))                      # jaw line
+    fig.alpha_composite(ch.im)
+    half = ['....owwww...',
+            '...owwwwwwo.',
+            '..owwwwwwwwo',
+            '..owwwwnnwwg',
+            '..oswswnnnng',
+            '..okssswnnwn',
+            '..okkkkwnwww',
+            '..okkkkkwwwk',
+            '..okkkkkkkkk']
+    col = {'o': C('6f5f96'), 'w': WHITE, 's': WHITED, 'n': NAVY, 'g': GOLD, 'k': DRESS}
+    up = Layer()
+    rows = half[:3] if crouch else half
+    y0 = 49 if crouch else 35 + dy
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row + row[::-1]):
+            if ch != '.': up.px([(20 + i, y0 + j)], col[ch])
+    fig.alpha_composite(up.im)
+    if not crouch:
+        strap = Layer()
+        strap.line([(26, y0 + 6), (41, y0 + 9)], C('6b5a7a'))  # bag strap, below the bow
+        fig.alpha_composite(strap.im)
+
+    if pose == 'jump':
+        up_arm = Layer()
+        for (hx, hy), sx in zip(hands, (24, 39)):
+            up_arm.line([(sx, y0 + 2), (hx, hy + 2)], WHITE, 4)
+        put(fig, up_arm, C('6f5f96'))
+        hh = Layer()
+        for hx, hy in hands:
+            hh.ell(hx-2, hy-2, hx+2, hy+2, SKIN)
+        put(fig, hh)
+
     # shoulder bag and the white cat
     bg = Layer()
     by = min(waist + 1, 50)
-    bg.line([(27, top+1), (42, by+1)], DRESSD)
     bg.rect(40, by, 49, by+6, HATL); bg.line([(40, by+3), (49, by+3)], HAT); bg.px([(45, by+4)], GOLD)
     put(fig, bg)
     cat = Layer()
@@ -154,9 +201,28 @@ def girl(pose):
     hl.line(P([(22,14),(27,11),(34,11)]), HAIRL, 2); hl.line(P([(38,12),(42,15)]), HAIRL)
     for x0, x1 in ((25,23), (32,31), (38,39)):
         hl.line(P([(x0,13),(x1,18)]), HAIRD)
-    hl.line(P([(18,30),(19,36)]), HAIRL); hl.line(P([(46,30),(45,34)]), HAIRL)
+    hl.line(P([(19,28),(20,33)]), HAIRL); hl.line(P([(45,28),(45,32)]), HAIRL)
     fig.alpha_composite(hl.im)
 
+    e = Layer()
+    for x in (25, 36):
+        cx = 23 if x == 25 else 35
+        if crouch:
+            e.line(P([(cx,25),(cx+2,26),(cx+5,25)]), EYE)
+        elif pose == 'jump':
+            e.line(P([(cx,26),(cx+2,23),(cx+5,26)]), EYE)
+        else:
+            for j, row in enumerate(EYE_ART):
+                for i, ch in enumerate(row):
+                    # the right eye mirrors the lids and lashes; the highlight stays on the upper left
+                    if x == 36 and (ch in 'kr' or row[7-i] in 'kr' or ch == '.'): ch = row[7-i]
+                    if ch != '.': e.px([((22 if x == 25 else 34) + i, 23+dy+j)], PAL[ch])
+    e.line(P([(24,29),(26,29)]), BLUSH); e.line(P([(37,29),(39,29)]), BLUSH)
+    if pose in ('stop', 'crouch'):
+        e.line(P([(31,31),(32,31)]), MOUTH)
+    else:
+        e.line(P([(30,30),(33,30)]), C('b0455c')); e.line(P([(31,31),(32,31)]), TONGUE)
+    fig.alpha_composite(e.im)
     # beret, ribbons, hairpins
     ht = Layer()
     ht.ell(12, 3+dy, 44, 16+dy, HAT); ht.ell(10, 7+dy, 25, 20+dy, HAT)
