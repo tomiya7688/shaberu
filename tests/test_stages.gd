@@ -1,4 +1,4 @@
-# Stage files in stages/: 20 exist, each parses and validates, and no two are alike.
+# Stage files in stages/: the first 20 (21-23 are played by tests/play), each parses and validates, and no two are alike.
 # The clearability and timing-margin checks are in tools/validate_stages.gd (too slow for run_tests).
 extends RefCounted
 

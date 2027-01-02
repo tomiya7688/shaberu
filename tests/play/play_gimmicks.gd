@@ -16,6 +16,7 @@ var deaths := 0
 var best_y := 9999.0  ## highest place stood on
 var frames := 0
 var shots := ""
+var cleared := false
 
 
 func _initialize() -> void:
@@ -44,6 +45,19 @@ func _run() -> void:
 			await process_frame
 			await process_frame
 			root.get_texture().get_image().save_png("%s/%02d.png" % [shots, GimmickRegistry.index_of(id) + 1])
+		main.queue_free()
+		await process_frame
+		await physics_frame
+	for no in [21, 22, 23]:
+		if not only.is_empty() and not only.has("stage%d" % no):
+			continue
+		await _start_data(StageData.load_file("res://stages/stage_%02d.json" % no))
+		await _play_stage(no)
+		await wait(0.5)
+		var done := cleared and deaths == 0
+		if not done:
+			failed += 1
+		print("%s stage%d x=%d y=%d deaths=%d seconds=%.1f" % ["PASS" if done else "FAIL", no, p.position.x, p.position.y, deaths, frames / 60.0])
 		main.queue_free()
 		await process_frame
 		await physics_frame
@@ -79,17 +93,28 @@ func _stage_for(id: String) -> StageData:
 
 
 func _start(id: String) -> void:
-	GameMain.test_stage = _stage_for(id)
+	await _start_data(_stage_for(id))
+
+
+func _start_data(data: StageData) -> void:
+	GameMain.test_stage = data
 	main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await physics_frame
 	await physics_frame
 	p = main.get_player()
 	g = main._gimmicks.gimmicks[0]
+	cleared = false
+	main.get_stage().fell.disconnect(main._on_fell)
+	main.get_stage().cleared.connect(func() -> void: cleared = true)
 	deaths = 0
 	best_y = 9999.0
 	frames = 0
-	main.get_stage().fell.connect(func() -> void: deaths += 1)
+	main.get_stage().fell.connect(func() -> void:
+		deaths += 1
+		if deaths <= 3:
+			print("  died near ", p.position.round(), " at ", frames / 60.0, "s")
+		main._on_fell())
 
 
 # ---- controls ----
@@ -424,3 +449,85 @@ func _play(id: String) -> bool:
 		"giant_catfish":
 			return await until(func() -> bool: return p.position.x > 800 and p.is_on_floor(), 6.0) and deaths == 0
 	return false
+
+
+# ---- whole stages ----
+
+func _who(i: int) -> Gimmick:
+	return main._gimmicks.gimmicks[i]
+
+
+func _hold_until(cond: Callable, seconds := 20.0) -> void:
+	press(S)
+	await until(cond, seconds)
+	release(S)
+
+
+## Stops whenever the watcher is looking, until past x.
+func _sneak(i: int, x: float) -> void:
+	var holding := false
+	for n in 1200:
+		var look := fmod(_who(i).t, 4.0) >= 2.6
+		if look != holding:
+			holding = look
+			if look:
+				press(S)
+			else:
+				release(S)
+		if p.position.x > x:
+			break
+		await tick()
+
+
+func _play_stage(no: int) -> void:
+	match no:
+		21:
+			await at(330)  # still far enough from the dog to shout
+			await say(B)
+			await at(620)
+			await _hold_until(func() -> bool: return _who(1).body != null and main._gimmicks.voice_age > 2.6)
+			await hop(740, 40)
+			await until(func() -> bool: return p.is_on_floor() and p.position.y < 601, 2.0)
+			await tick()  # the game notices the floor one frame later
+			await say(B)
+			await at(1000)
+			await _sneak(2, 1600)
+			await at(1750)
+		22:
+			await board(340, 40)
+			await until(func() -> bool: return p.position.x > 735, 15.0)
+			release(S)
+			await until(func() -> bool: return p.is_on_floor() and p.position.y > 630, 3.0)
+			await at(880)
+			await hop(980, 20)
+			await until(func() -> bool: return p.position.x > 920, 2.0)
+			await say(B)  # shout on the stomp for the big bounce
+			await until(func() -> bool: return p.position.x > 1150 and p.is_on_floor(), 4.0)
+			await at(1320)
+			await _hold_until(func() -> bool: return p.position.y < 600, 5.0)
+			await at(2000)
+		23:
+			await until(func() -> bool: return _who(0).state == 1 and absf(p.position.x - _who(0).position.x) < 190)
+			await say(B)
+			await at(590)
+			await until(func() -> bool: return _who(0).state == 0, 4.0)
+			await say(T)
+			await until(func() -> bool: return _who(0).state == 1 and absf(p.position.x - _who(0).position.x) < 190)
+			await say(B)
+			await until(func() -> bool: return _who(0).door == null, 4.0)
+			await say(T)
+			await at(790)
+			await _hold_until(func() -> bool: return _who(1).extra.size() == 3, 3.0)
+			await climb(520)
+			await at(1180)
+			await say(B)
+			await until(func() -> bool: return p.position.x > 1420 and p.is_on_floor(), 4.0)
+			await _hold_until(func() -> bool: return _who(2).state == 1, 0.1)
+			await at(1500)
+			press(S)
+			for cmd in [J, C, B]:
+				await say(cmd)
+				await wait(0.9)
+			release(S)
+			await hop(1900, 30)
+			await at(2660)

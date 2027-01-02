@@ -4,7 +4,7 @@ extends RefCounted
 ## Cells use the StageData chars: "." empty, "#" solid, "^" spike, "S" start, "G" goal, "K" key, "F" fire pillar.
 ## Undo: call begin_action() before a change (one drag = one action), then end_action().
 
-const STAGE_COUNT := 20
+const STAGE_COUNT := 23
 const MAX_COLS := 300
 const UNDO_LIMIT := 200
 const EMPTY := "."

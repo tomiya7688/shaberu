@@ -22,6 +22,8 @@ func voice(cmd: StringName, pressed: bool) -> void:
 	if not pressed:
 		return
 	match id:
+		"sleeping_dog":
+			count = 1  # heard the start of a voice; step() checks how close it was
 		"choir_frog":  # echoes the command: its rhythm boards appear for a while
 			timer = 3.0
 			state = [&"jump", &"big_jump", &"crouch", &"turn", &"stop"].find(cmd)
@@ -42,9 +44,10 @@ func near_any() -> bool:
 func step(delta: float, p: Player) -> void:
 	match id:
 		"sleeping_dog":  # a voice close by wakes it: it bites
-			if world.noisy() and absf(p.position.x - position.x) < 2.5 * C:
+			if count == 1 and absf(p.position.x - position.x) < 2.5 * C:
 				state = 1
 				timer = 2.0
+			count = 0
 			timer = maxf(0.0, timer - delta)
 			if timer == 0.0:
 				state = 0
@@ -52,10 +55,10 @@ func step(delta: float, p: Player) -> void:
 			if state == 1 and touches(p, -4.0):
 				die()
 		"shy_flower":  # opens as a platform after 1.5 s of silence
-			# Slow to react: it shuts 1 s after a voice (time to jump on), and reopens after 2.5 s of silence.
+			# Slow to react: it shuts 1.6 s after a voice (time to jump on), and reopens after 2.5 s of silence.
 			if world.voice_age >= 2.5:
 				set_platform(true)
-			elif world.voice_age >= 1.0:
+			elif world.voice_age >= 1.6:
 				set_platform(false)
 			state = 1 if body != null else 0
 			modulate.a = 1.0 if state == 1 else 0.45

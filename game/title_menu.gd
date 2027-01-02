@@ -9,8 +9,8 @@ signal calibration_chosen
 signal credits_chosen
 
 const COLUMNS := 5
-const BUTTON_SIZE := Vector2(220, 80)
-const GAP := 16.0
+const BUTTON_SIZE := Vector2(220, 70)
+const GAP := 12.0
 const GRID_TOP := 150.0
 const SCREEN := Vector2(1280, 720)
 

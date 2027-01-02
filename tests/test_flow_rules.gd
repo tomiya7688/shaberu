@@ -116,7 +116,7 @@ func test_microphone_rules() -> String:
 
 
 func test_clearing_stage_20_shows_the_ending() -> String:
-	var ending := "全20ステージ クリア！おめでとう！"
+	var ending := "全23ステージ クリア！おめでとう！"
 	if GameMain.result_body(GameMain.STAGE_COUNT, "") != ending:
 		return "stage 20 without a minigame message: " + GameMain.result_body(GameMain.STAGE_COUNT, "")
 	var with_msg := GameMain.result_body(GameMain.STAGE_COUNT, "ミニゲーム成功！")

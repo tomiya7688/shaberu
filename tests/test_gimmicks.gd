@@ -151,7 +151,7 @@ func test_listen() -> String:
 	var e := _check("sleeping_dog", func() -> bool:
 		_at(-20); _run(0.2); var safe := deaths == 0; _say(&"jump"); _run(DT); return safe and deaths > 0)
 	e += _check("shy_flower", func() -> bool:
-		_run(0.1); var open := g.body != null; _say(&"jump"); _run(0.8); var still := g.body != null; _run(0.5); var closed := g.body == null; _run(1.5)
+		_run(0.1); var open := g.body != null; _say(&"jump"); _run(0.8); var still := g.body != null; _run(1.0); var closed := g.body == null; _run(1.5)
 		return open and still and closed and g.body != null)
 	e += _check("choir_frog", func() -> bool:
 		_say(&"jump"); var made := g.extra.size() == 3; _run(3.2); return made and g.extra.is_empty())

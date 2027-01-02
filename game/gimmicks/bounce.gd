@@ -24,7 +24,7 @@ func step(delta: float, p: Player) -> void:
 	match id:
 		"spring_frog":  # stomp to bounce; "ん" held or just said jumps higher
 			if stomped(p):
-				var big := world.voice_held.has(&"big_jump") or world.voice_age < 0.3
+				var big := world.voice_held.has(&"big_jump") or world.voice_age < 0.6
 				p.launch(-900.0 if big else -640.0)
 		"balloon_pig":  # rises while ridden, deflating; comes back afterwards
 			if on_top(p) and position.y > home.y - 6.0 * C:
@@ -39,7 +39,7 @@ func step(delta: float, p: Player) -> void:
 			if near(p, 70.0) and p.stopped and cooldown == 0.0:
 				timer += delta
 				if timer >= 1.0:
-					p.launch(-520.0, 520.0, 1.2)
+					p.launch(-520.0, 600.0, 1.2)
 					p.stopped = false
 					timer = 0.0
 					cooldown = 2.0

@@ -19,8 +19,8 @@ const PLAYER_PATH := "res://game/player.gd"
 const VOICE_PATH := "res://voice/voice_input.gd"
 const MINIGAME_DIR := "res://minigames/"
 const EDITOR_SCENE := "res://editor/editor.tscn"
-const STAGE_COUNT := 20
-const ENDING_TEXT := "全20ステージ クリア！おめでとう！"
+const STAGE_COUNT := 23
+const ENDING_TEXT := "全23ステージ クリア！おめでとう！"
 const MINIGAME_LINGER := 3.0  ## seconds the minigame stays up after its verdict (result animation)
 const RECORD_AUDIO := "android.permission.RECORD_AUDIO"
 
