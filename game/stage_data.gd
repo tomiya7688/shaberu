@@ -3,6 +3,7 @@
 # Cell = 40px. Chars: . empty, # solid, ^ spike, S spawn, G goal, K key (optional).
 # S/G/K mark the cell whose BOTTOM edge is the floor the player stands on.
 # F fire pillar cell: deadly while on. Cycle 4 s from level start/respawn: on 0-2 s, off 2-4 s.
+# C checkpoint: once passed, a fall restarts here instead of at S.
 # If any K exists, all keys must be collected before G clears. Falling below the grid is death.
 class_name StageData
 extends RefCounted
@@ -10,7 +11,7 @@ extends RefCounted
 const CELL := 40
 const ROWS := 18
 const MIN_COLS := 32
-const CHARS := ".#^SGKF"
+const CHARS := ".#^SGKFC"
 
 var name := ""
 var minigame := ""

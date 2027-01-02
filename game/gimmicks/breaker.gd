@@ -31,7 +31,7 @@ func step(delta: float, p: Player) -> void:
 				if door != null and absf(position.x - door.position.x) < 36.0:
 					open_door()
 					state = 2
-				elif world.is_solid_at(Vector2(position.x + dir * 30.0, position.y - 10.0)) or position.x < 30.0:
+				elif world.is_solid_at(Vector2(position.x + dir * 30.0, position.y - 10.0)) or position.x < maxf(30.0, home.x - 9.0 * C):
 					state = 0
 					dir = -dir
 				if state != 2 and touches(p, -6.0):

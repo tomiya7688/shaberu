@@ -7,11 +7,12 @@ const MAIN_SCRIPT := "res://game/main.gd"
 const CELL_PX := 30
 const SCROLL_STEP := 3
 const KEY_SCROLL_STEP := 2
-const TOOL_ORDER := ["empty", "solid", "spike", "start", "goal", "key", "fire", "actor"]
+const TOOL_ORDER := ["empty", "solid", "spike", "start", "goal", "key", "fire", "actor", "checkpoint"]
 const TOOL_LABELS := {
 	"empty": "空（消しゴム）", "solid": "床", "spike": "トゲ",
 	"start": "スタート (S)", "goal": "ゴール (G)", "key": "鍵 (K)", "fire": "火柱 (F)",
 	"actor": "キャラ",
+	"checkpoint": "中間地点 (C)",
 }
 const COLOR_BG := Color(0.10, 0.12, 0.20)
 const COLOR_GRID := Color(1, 1, 1, 0.08)
@@ -20,6 +21,7 @@ const COLOR_SPIKE := Color(0.85, 0.25, 0.25)
 const COLOR_START := Color(0.35, 0.85, 0.45)
 const COLOR_GOAL := Color(0.95, 0.85, 0.20)
 const COLOR_KEY := Color(1.0, 0.75, 0.10)
+const COLOR_CHECKPOINT := Color(0.3, 0.9, 0.5)
 const COLOR_FIRE := Color(1.0, 0.45, 0.10)
 const COLOR_ERROR := Color(1.0, 0.45, 0.45)
 
@@ -116,7 +118,7 @@ func _build_ui() -> void:
 	var palette := VBoxContainer.new()
 	palette.custom_minimum_size.x = 180
 	mid.add_child(palette)
-	palette.add_child(_label("道具（数字キー 1〜8）"))
+	palette.add_child(_label("道具（数字キー 1〜9）"))
 	var group := ButtonGroup.new()
 	for i in TOOL_ORDER.size():
 		var key: String = TOOL_ORDER[i]
@@ -478,6 +480,8 @@ func _draw_cell(origin: Vector2, ch: String, font: Font) -> void:
 			_draw_letter(origin, "K", font)
 		"F":
 			_draw_marker(rect, COLOR_FIRE, "F", font)
+		"C":
+			_draw_marker(rect, COLOR_CHECKPOINT, "C", font)
 
 
 func _draw_marker(rect: Rect2, color: Color, letter: String, font: Font) -> void:

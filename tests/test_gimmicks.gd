@@ -94,6 +94,29 @@ func test_stage_data_keeps_actors_and_rejects_unknown_ones() -> String:
 	return "" if d.validate() != "" else "unknown id accepted"
 
 
+func test_checkpoint_moves_the_restart_point() -> String:
+	var d := StageData.new()
+	for y in StageData.ROWS:
+		d.rows.append("#".repeat(40) if y >= 16 else ".".repeat(40))
+	d.rows[15] = "..S" + ".".repeat(16) + "C" + ".".repeat(18) + "G."
+	var st := Stage.new()
+	st.load_data(d)
+	var start := st.spawn_point()
+	st.check(StageData.feet(Vector2i(25, 15)))
+	st.reset()
+	var after := st.spawn_point()
+	st.load_data(d)
+	var again := st.spawn_point()
+	st.free()
+	return "" if after == StageData.feet(Vector2i(19, 15)) and again == start else "restart %s" % after
+
+
+func test_far_characters_sleep() -> String:
+	return _check("marching_duck", func() -> bool:
+		p.position = Vector2(3000, 640); var x := g.position.x; _run(1.0); _say(&"turn")
+		return g.position.x == x and g.dir == 1.0)
+
+
 func test_editor_places_and_undoes_actors() -> String:
 	var m := EditorModel.blank()
 	m.begin_action()
@@ -156,7 +179,7 @@ func test_listen() -> String:
 	e += _check("choir_frog", func() -> bool:
 		_say(&"jump"); var made := g.extra.size() == 3; _run(3.2); return made and g.extra.is_empty())
 	e += _check("big_ear_owl", func() -> bool:
-		_run(DT); var shut := g.door != null
+		_at(-100); _run(DT); var shut := g.door != null
 		for i in 3:
 			_say(&"jump")
 		_run(DT)

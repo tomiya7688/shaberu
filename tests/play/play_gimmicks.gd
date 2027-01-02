@@ -16,6 +16,8 @@ var deaths := 0
 var best_y := 9999.0  ## highest place stood on
 var frames := 0
 var shots := ""
+var o := 0.0        ## left edge of the section being played
+var cur := ""       ## id of the character being played
 var cleared := false
 
 
@@ -51,6 +53,8 @@ func _run() -> void:
 	for no in [21, 22, 23]:
 		if not only.is_empty() and not only.has("stage%d" % no):
 			continue
+		cur = ""
+		o = 0.0
 		await _start_data(StageData.load_file("res://stages/stage_%02d.json" % no))
 		await _play_stage(no)
 		await wait(0.5)
@@ -123,7 +127,10 @@ func tick() -> void:
 	await physics_frame
 	frames += 1
 	# A respawn rebuilds the characters: follow the new one.
-	g = main._gimmicks.gimmicks[0]
+	for c in main._gimmicks.gimmicks:
+		if c.id == cur or cur == "":
+			g = c
+			break
 	if p.is_on_floor():
 		best_y = minf(best_y, p.position.y)
 
@@ -157,7 +164,7 @@ func say(cmd: StringName) -> void:
 
 
 func at(x: float) -> bool:
-	return await until(func() -> bool: return p.position.x >= x)
+	return await until(func() -> bool: return p.position.x >= o + x, 20.0)
 
 
 ## Jumps so as to come down at x on something `h` pixels above the floor.
@@ -209,18 +216,18 @@ func _play(id: String) -> bool:
 			var ok := await until(func() -> bool: return p.held)
 			await wait(0.3)
 			await say(J)
-			return ok and await until(func() -> bool: return p.position.x > 650 or p.position.y < 450, 2.0)
+			return ok and await until(func() -> bool: return p.position.x > o + 650 or p.position.y < 450, 2.0)
 		"slow_turtle":
 			await board(420, 40)
 			await wait(3.0)
-			return p.position.x > 560 and p.position.y < 610
+			return p.position.x > o + 560 and p.position.y < 610
 		"ferry_whale":
-			await until(func() -> bool: return g.position.x < 450 and fmod(g.t, 8.0) > 7.0, 10.0) if false else await board(450, 40)
+			await until(func() -> bool: return g.position.x < o + 450 and fmod(g.t, 8.0) > 7.0, 10.0) if false else await board(450, 40)
 			return await until(func() -> bool: return p.position.y < 450, 10.0)
 		"sleepy_donkey":
 			await board(492, 40)  # the jump wakes it: aim ahead
 			await wait(1.5)
-			return p.position.x > 600 and p.position.y < 610
+			return p.position.x > o + 600 and p.position.y < 610
 		"hanging_bat":
 			await at(360)
 			await say(J)
@@ -228,11 +235,11 @@ func _play(id: String) -> bool:
 			await wait(1.0)
 			await say(C)
 			await wait(1.0)
-			return ok and not p.held and p.position.x > 500 and p.position.y > 630
+			return ok and not p.held and p.position.x > o + 500 and p.position.y > 630
 		"rolling_armadillo":
 			await board(420, 44)
 			await wait(2.0)
-			return p.position.x > 600 and p.position.y < 610
+			return p.position.x > o + 600 and p.position.y < 610
 		"ladder_giraffe":
 			await at(290)
 			press(S)
@@ -252,7 +259,7 @@ func _play(id: String) -> bool:
 			for i in 4:
 				await say(C)
 				await wait(0.6)
-			return deaths == 0 and p.position.x > 650
+			return deaths == 0 and p.position.x > o + 650
 		"freeze_goldfish":
 			await at(320)
 			press(S)
@@ -308,7 +315,7 @@ func _play(id: String) -> bool:
 			await until(func() -> bool: return p.position.x >= g.position.x - 6.0, 2.0)
 			press(S)
 			await wait(2.0)
-			return p.position.x > 580 and p.position.y < 620
+			return p.position.x > o + 580 and p.position.y < 620
 		"daruma_watcher":
 			var holding := false
 			for i in 600:
@@ -319,10 +326,10 @@ func _play(id: String) -> bool:
 						press(S)
 					else:
 						release(S)
-				if p.position.x > 700:
+				if p.position.x > o + 700:
 					break
 				await tick()
-			return deaths == 0 and p.position.x > 700
+			return deaths == 0 and p.position.x > o + 700
 		"charging_boar":
 			await until(func() -> bool: return g.state == 1 and absf(p.position.x - g.position.x) < 190)
 			await say(B)
@@ -424,10 +431,10 @@ func _play(id: String) -> bool:
 						press(S)
 					else:
 						release(S)
-				if p.position.x > 650:
+				if p.position.x > o + 650:
 					break
 				await tick()
-			return deaths == 0 and p.position.x > 650
+			return deaths == 0 and p.position.x > o + 650
 		"toll_keeper":
 			await at(330)
 			press(S)
@@ -447,14 +454,56 @@ func _play(id: String) -> bool:
 			release(S)
 			return await climb(520)
 		"giant_catfish":
-			return await until(func() -> bool: return p.position.x > 800 and p.is_on_floor(), 6.0) and deaths == 0
+			return await until(func() -> bool: return p.position.x > o + 800 and p.is_on_floor(), 6.0) and deaths == 0
 	return false
-
 
 # ---- whole stages ----
 
-func _who(i: int) -> Gimmick:
-	return main._gimmicks.gimmicks[i]
+## Sections of the long stage that need more than the character's own script.
+func _section(id: String) -> void:
+	match id:
+		"jumps":
+			await at(280)
+			await say(B)
+			await at(690)
+			await say(B)
+		"blocks":
+			await at(240)
+			await say(B)
+			await at(600)
+			await say(B)
+		"tunnel":
+			await at(280)
+			press(C)
+			await at(690)
+			release(C)
+		"slow_turtle":
+			await board(420, 40)
+			await until(func() -> bool: return p.position.x > o + 815, 20.0)
+			release(S)
+		"spring_frog":
+			await hop(420, 20)
+			await until(func() -> bool: return p.position.x > o + 360, 2.0)
+			await say(B)
+			await until(func() -> bool: return p.position.x > o + 590 and p.is_on_floor(), 4.0)
+		"shy_flower":
+			await at(200)
+			await _hold_until(func() -> bool: return g.body != null and main._gimmicks.voice_age > 2.6)
+			await hop(420, 40)
+			await until(func() -> bool: return p.is_on_floor() and p.position.y < 601, 2.0)
+			await tick()
+			await say(B)
+			await at(640)
+		"ladder_giraffe", "photographer":
+			await _play(id)
+			await at(700)
+			await say(B)
+			await until(func() -> bool: return p.position.x > o + 900 and p.is_on_floor(), 4.0)
+		"fire_octopus":
+			await hop(420, 30)
+			await at(1060)
+		_:
+			await _play(id)
 
 
 func _hold_until(cond: Callable, seconds := 20.0) -> void:
@@ -463,36 +512,31 @@ func _hold_until(cond: Callable, seconds := 20.0) -> void:
 	release(S)
 
 
-## Stops whenever the watcher is looking, until past x.
-func _sneak(i: int, x: float) -> void:
-	var holding := false
-	for n in 1200:
-		var look := fmod(_who(i).t, 4.0) >= 2.6
-		if look != holding:
-			holding = look
-			if look:
-				press(S)
-			else:
-				release(S)
-		if p.position.x > x:
-			break
-		await tick()
+func _who(i: int) -> Gimmick:
+	return main._gimmicks.gimmicks[i]
 
 
 func _play_stage(no: int) -> void:
+	if no == 21:
+		var restart: Vector2 = main.get_stage().spawn_point()
+		for part in JSON.parse_string(FileAccess.get_file_as_string("res://tests/play/stage21_sections.json")):
+			cur = part["id"]
+			o = part["col"] * 40.0
+			var before := deaths
+			await at(40)  # the flag, if any, stands just before the section
+			# Passing a new checkpoint: fall once on purpose, to show the stage can be finished from there.
+			if main.get_stage().spawn_point() != restart:
+				restart = main.get_stage().spawn_point()
+				main._on_fell()
+				await wait(0.1)
+				print("  restarted at column ", int(p.position.x / 40.0))
+			await _section(part["id"])
+			if deaths > before or p.position.x < o + 400.0:
+				print("  died or stuck in section ", part["id"], " x=", int(p.position.x - o))
+				return
+			print("  passed ", part["id"], " at ", snappedf(frames / 60.0, 0.1), "s x=", int(p.position.x - o))
+		await until(func() -> bool: return cleared, 10.0)
 	match no:
-		21:
-			await at(330)  # still far enough from the dog to shout
-			await say(B)
-			await at(620)
-			await _hold_until(func() -> bool: return _who(1).body != null and main._gimmicks.voice_age > 2.6)
-			await hop(740, 40)
-			await until(func() -> bool: return p.is_on_floor() and p.position.y < 601, 2.0)
-			await tick()  # the game notices the floor one frame later
-			await say(B)
-			await at(1000)
-			await _sneak(2, 1600)
-			await at(1750)
 		22:
 			await board(340, 40)
 			await until(func() -> bool: return p.position.x > 735, 15.0)

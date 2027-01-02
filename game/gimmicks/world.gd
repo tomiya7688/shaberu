@@ -3,6 +3,8 @@ extends Node2D
 ## Holds the gimmick characters of the loaded stage and what they hear. Stage itself stays unaware of
 ## the actor and of the microphone.
 
+const AWAKE := 960.0  ## characters farther than this from the actor do not move
+
 var stage: Stage
 var gimmicks: Array[Gimmick] = []
 var voice_age := 99.0          ## seconds since the last voice command started
@@ -40,7 +42,8 @@ func voice(cmd: StringName, pressed: bool) -> void:
 	else:
 		voice_held.erase(cmd)
 	for g in gimmicks:
-		g.voice(cmd, pressed)
+		if g.awake:
+			g.voice(cmd, pressed)
 
 
 ## True while a voice is being made or just was.
@@ -53,6 +56,9 @@ func update(delta: float, player: Player) -> void:
 	voice_age += delta
 	player.wind = 0.0
 	for g in gimmicks:
+		g.awake = g.always or minf(absf(g.position.x - player.position.x), absf(g.home.x - player.position.x)) <= AWAKE
+		if not g.awake:
+			continue
 		g.t += delta
 		g.cooldown = maxf(0.0, g.cooldown - delta)
 		g.step(delta, player)

@@ -5,10 +5,10 @@ extends RefCounted
 ## Undo: call begin_action() before a change (one drag = one action), then end_action().
 
 const STAGE_COUNT := 23
-const MAX_COLS := 300
+const MAX_COLS := 800
 const UNDO_LIMIT := 200
 const EMPTY := "."
-const TOOL_CHARS := {"empty": ".", "solid": "#", "spike": "^", "start": "S", "goal": "G", "key": "K", "fire": "F"}
+const TOOL_CHARS := {"empty": ".", "solid": "#", "spike": "^", "start": "S", "goal": "G", "key": "K", "fire": "F", "checkpoint": "C"}
 ## Placing one of these moves it: the old one is erased, so there is never more than one.
 const UNIQUE_CHARS := ["S", "G"]
 

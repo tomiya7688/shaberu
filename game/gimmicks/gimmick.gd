@@ -14,6 +14,8 @@ var t := 0.0
 var cooldown := 0.0
 var state := 0
 var count := 0
+var awake := true   ## false while far from the actor: neither moves nor listens
+var always := false  ## never sleeps (a timed effect on the actor must run out wherever they are)
 var timer := 0.0
 var dir := 1.0
 var body: StaticBody2D   ## platform the player can stand on, moving with the character

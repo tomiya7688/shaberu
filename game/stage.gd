@@ -35,6 +35,8 @@ var _goal := Vector2i.ZERO
 var _keys: Array[Vector2i] = []
 var _spikes: Array[Vector2i] = []
 var _fires: Array[Vector2i] = []
+var _checkpoints: Array[Vector2i] = []
+var _restart := Vector2i.ZERO  # S, or the last checkpoint passed
 var _keys_taken: Dictionary = {}  # Vector2i -> true
 var _solid_runs: Array[Rect2] = []
 var _cleared := false
@@ -79,6 +81,8 @@ func load_data(d: StageData) -> void:
 	data = d
 	_spawn = d.cells("S")[0]
 	_goal = d.cells("G")[0]
+	_checkpoints = d.cells("C")
+	_restart = _spawn
 	_keys = d.cells("K")
 	_spikes = d.cells("^")
 	_fires = d.cells("F")
@@ -136,7 +140,7 @@ func fire_is_on_now() -> bool:
 
 
 func spawn_point() -> Vector2:
-	return StageData.feet(_spawn)
+	return StageData.feet(_restart)
 
 
 func pixel_size() -> Vector2:
@@ -175,6 +179,10 @@ func check(feet: Vector2) -> void:
 	if _fires.has(c) and fire_is_on_now():
 		fell.emit()
 		return
+	for k in _checkpoints:
+		if c.x >= k.x and k.x > _restart.x:
+			_restart = k
+			queue_redraw()
 	if _keys.has(c) and not _keys_taken.has(c):
 		_keys_taken[c] = true
 		queue_redraw()
@@ -196,6 +204,12 @@ func _draw() -> void:
 	for c in _fires:
 		_draw_fire(c)
 	_draw_goal()
+	for k in _checkpoints:
+		var foot := StageData.feet(k)
+		var lit := _restart.x >= k.x
+		draw_line(foot, foot + Vector2(0, -70), Color(0.8, 0.8, 0.85), 3.0)
+		draw_colored_polygon(PackedVector2Array([foot + Vector2(0, -70), foot + Vector2(26, -60), foot + Vector2(0, -50)]),
+			Color(0.3, 0.9, 0.5) if lit else Color(0.55, 0.55, 0.65))
 	for k in _keys:
 		if not _keys_taken.has(k):
 			_draw_key(k)
@@ -212,7 +226,7 @@ func _draw_background(size: Vector2) -> void:
 		draw_rect(Rect2(-400, top + i * band_h, size.x + 800, band_h + 1.0), col)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261224
-	for i in 70:
+	for i in maxi(70, int(size.x / 40.0)):
 		var sx := rng.randf_range(-400.0, size.x + 400.0)
 		var sy := rng.randf_range(-400.0, size.y * 0.55)
 		var r := rng.randf_range(1.0, 2.2)

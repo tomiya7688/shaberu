@@ -66,8 +66,11 @@ func step(delta: float, p: Player) -> void:
 			timer = maxf(0.0, timer - delta)
 			if timer == 0.0:
 				clear_steps()
-		"big_ear_owl":  # counts voices: every third one toggles its door
-			var open := (world.voice_count / 3) % 2 == 1
+		"big_ear_owl":  # counts voices said nearby: every third one toggles its door
+			if near(p, 6.0 * C):
+				count += world.voice_count - state
+			state = world.voice_count
+			var open := (count / 3) % 2 == 1
 			if open:
 				open_door()
 			elif door == null and not player_rect(p).intersects(Rect2(home.x + 3 * C - 20, home.y - 4 * C, 40, 4 * C)):

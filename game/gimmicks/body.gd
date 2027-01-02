@@ -5,6 +5,7 @@ const SECONDS := 6.0
 
 func init() -> void:
 	size = Vector2(36, 44)
+	always = true
 	if id == "heavy_jizo":
 		make_door(5)
 
