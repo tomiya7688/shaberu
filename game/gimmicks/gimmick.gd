@@ -135,7 +135,7 @@ func clear_steps() -> void:
 
 
 func die() -> void:
-	world.stage.fell.emit()
+	world.dying = true
 
 
 func _exit_tree() -> void:

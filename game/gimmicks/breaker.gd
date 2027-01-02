@@ -49,14 +49,13 @@ func step(delta: float, p: Player) -> void:
 					position.x += 4.0 * C
 					visible = true
 					add_step(0, 2, 2)
-		"strong_ant":  # carries a block back and forth; "え" makes it stay put
-			if not world.voice_held.has(&"stop"):
-				timer += delta
-				var spot := int(timer / 1.5) % BLOCK_SPOTS
-				if spot != count:
-					count = spot
-					clear_steps()
-					add_step(2 + spot * 2, 2, 2)
+		"strong_ant":  # carries a block from spot to spot: wait with "え" and go when it suits you
+			timer += delta
+			var spot := int(timer / 2.5) % BLOCK_SPOTS
+			if spot != count:
+				count = spot
+				clear_steps()
+				add_step(2 + spot * 2, 2, 2)
 		"hungry_goat":  # once you pass in front of it, it follows to the grass wall and eats it
 			if door != null and state == 0 and p.position.x > position.x and near(p, 8.0 * C):
 				state = 1

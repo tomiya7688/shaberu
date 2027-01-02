@@ -21,7 +21,8 @@ func init() -> void:
 func step(delta: float, p: Player) -> void:
 	match id:
 		"thief_cat":  # flees with its key; meet it head on (turn) to take the key
-			if state == 0:
+			timer = maxf(0.0, timer - delta)
+			if state == 0 and timer == 0.0:
 				var away := signf(position.x - p.position.x)
 				if near(p, 4.0 * C):
 					position.x = clampf(position.x + away * 180.0 * delta, home.x - 5 * C, home.x + 5 * C)
@@ -30,7 +31,13 @@ func step(delta: float, p: Player) -> void:
 					state = 1
 					open_door()
 				elif touches(p):
-					position.x = home.x + (5 * C if position.x < home.x else -5 * C)
+					# Caught from behind: it slips behind you and stands there. Turn round to meet it.
+					position.x = p.position.x - p.direction * 150.0
+					dir = p.direction
+					timer = 3.0
+			elif state == 0 and touches(p) and p.direction * dir <= 0.0:
+				state = 1
+				open_door()
 		"lost_chick":  # follows you; bring it to its parent (6 cells right of where you met)
 			if state == 0 and touches(p):
 				state = 1

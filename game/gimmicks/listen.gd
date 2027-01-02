@@ -52,7 +52,11 @@ func step(delta: float, p: Player) -> void:
 			if state == 1 and touches(p, -4.0):
 				die()
 		"shy_flower":  # opens as a platform after 1.5 s of silence
-			set_platform(world.voice_age > 1.5 and world.voice_held.is_empty())
+			# Slow to react: it shuts 1 s after a voice (time to jump on), and reopens after 2.5 s of silence.
+			if world.voice_age >= 2.5:
+				set_platform(true)
+			elif world.voice_age >= 1.0:
+				set_platform(false)
 			state = 1 if body != null else 0
 			modulate.a = 1.0 if state == 1 else 0.45
 		"choir_frog":

@@ -52,9 +52,8 @@ func step(delta: float, p: Player) -> void:
 				timer += delta
 				if timer >= 0.8:
 					state = 1
-					add_step(2, 1, 1)
-					add_step(3, 2, 1)
-					add_step(4, 3, 3)
+					for i in 3:
+						add_step(1 + i * 3, i + 1, 3)
 			else:
 				timer = 0.0
 		"giant_catfish":  # swallows you and lets you out 10 cells on

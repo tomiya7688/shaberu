@@ -28,9 +28,8 @@ func step(delta: float, p: Player) -> void:
 				timer += delta
 				if timer >= 1.0:
 					state = 1
-					add_step(-2, 1, 1)
-					add_step(-1, 2, 1)
-					add_step(0, 3, 2)
+					for i in 3:  # three cells long each, so one small jump reaches the next
+						add_step(i * 3, i + 1, 3)
 		"stacked_daruma":  # crouch next to it to knock out the bottom layer
 			if count > 1 and cooldown == 0.0 and p.crouching and near(p, 50.0):
 				count -= 1
@@ -54,7 +53,8 @@ func step(delta: float, p: Player) -> void:
 			elif body == null:
 				make_platform()
 		"shy_hedgehog":  # spikes out after a voice; safe to stand on in silence
-			state = 1 if world.noisy() else 0
+			# Only the moment of a voice: a jump shouted before it has calmed down by the landing.
+			state = 1 if world.voice_age < 0.4 else 0
 			set_platform(state == 0)
 			if state == 1 and touches(p, 2.0):
 				die()

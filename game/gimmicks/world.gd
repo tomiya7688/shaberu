@@ -8,6 +8,7 @@ var gimmicks: Array[Gimmick] = []
 var voice_age := 99.0          ## seconds since the last voice command started
 var voice_count := 0           ## voice commands heard since the last reset
 var voice_held: Dictionary = {}  ## command -> true while it is held
+var dying := false             ## a character killed the actor this frame
 
 
 ## Builds (or rebuilds, on respawn) the characters listed in the stage data.
@@ -20,6 +21,7 @@ func reset(s: Stage) -> void:
 	voice_age = 99.0
 	voice_count = 0
 	voice_held.clear()
+	dying = false
 	for a in stage.data.actors:
 		var g := GimmickRegistry.create(a["id"])
 		if g == null:
@@ -55,6 +57,9 @@ func update(delta: float, player: Player) -> void:
 		g.cooldown = maxf(0.0, g.cooldown - delta)
 		g.step(delta, player)
 		g.queue_redraw()
+	if dying:
+		dying = false
+		stage.fell.emit()  # may reset this world, so it comes after the loop
 
 
 ## A collider for a character (platform or wall). The character moves or removes it.

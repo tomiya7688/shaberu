@@ -151,7 +151,8 @@ func test_listen() -> String:
 	var e := _check("sleeping_dog", func() -> bool:
 		_at(-20); _run(0.2); var safe := deaths == 0; _say(&"jump"); _run(DT); return safe and deaths > 0)
 	e += _check("shy_flower", func() -> bool:
-		_run(0.1); var open := g.body != null; _say(&"jump"); _run(DT); var closed := g.body == null; _run(1.7); return open and closed and g.body != null)
+		_run(0.1); var open := g.body != null; _say(&"jump"); _run(0.8); var still := g.body != null; _run(0.5); var closed := g.body == null; _run(1.5)
+		return open and still and closed and g.body != null)
 	e += _check("choir_frog", func() -> bool:
 		_say(&"jump"); var made := g.extra.size() == 3; _run(3.2); return made and g.extra.is_empty())
 	e += _check("big_ear_owl", func() -> bool:
@@ -186,8 +187,7 @@ func test_breaker() -> String:
 	e += _check("digging_mole", func() -> bool:
 		var x := g.position.x; _stomp(); _run(1.2); return g.position.x > x + 100 and g.extra.size() == 1)
 	e += _check("strong_ant", func() -> bool:
-		var a := g.extra[0].position.x; _run(1.6); var moved := g.extra[0].position.x; w.voice(&"stop", true); _run(3.0)
-		return moved > a and g.extra[0].position.x == moved)
+		var a := g.extra[0].position.x; _run(2.6); return g.extra[0].position.x > a)
 	e += _check("hungry_goat", func() -> bool:
 		_at(120); _run(6.0); return g.door == null)
 	e += _check("fire_octopus", func() -> bool:
