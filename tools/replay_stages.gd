@@ -13,7 +13,7 @@
 extends SceneTree
 
 const Sim := preload("res://tools/stage_sim.gd")
-const STAGE_DIR := "res://stages"
+const STAGE_DIR := "res://tools/stage_bases"
 # Same search and centring settings as tools/validate_stages.gd.
 const MAX_SLOTS := 4000
 const CENTRE_ROUNDS := 8

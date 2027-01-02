@@ -50,6 +50,8 @@ func step(delta: float, p: Player) -> void:
 		"pushy_rooster":  # runs behind you; stopping makes it shove you forward
 			if state == 0 and p.position.x > position.x + C:
 				state = 1
+			if state == 1 and absf(p.position.x - home.x) > 10.0 * C:
+				state = 2  # too far from its yard: it stops
 			if state == 1:
 				position = Vector2(move_toward(position.x, p.position.x - p.direction * 20.0, 190.0 * delta), p.position.y)
 				dir = p.direction

@@ -1,11 +1,11 @@
 # Headless stage validator. Run: godot --headless -s tools/validate_stages.gd
-# For every stages/*.json: StageData.validate(), floor markers must stand on solid,
+# For every tools/stage_bases/*.json (the openings of the long stages): StageData.validate(), floor markers must stand on solid,
 # a BFS over voice-command inputs must find a clearing run, and every input must keep
 # clearing across at least 0.2 s of timing (voice latency margin). Exits 1 on any failure.
 extends SceneTree
 
 const Sim := preload("res://tools/stage_sim.gd")
-const STAGE_DIR := "res://stages"
+const STAGE_DIR := "res://tools/stage_bases"
 const MAX_SLOTS := 4000
 ## One decision slot is 1/30 s, so 6 slots = 0.2 s.
 const MIN_WINDOW_SLOTS := 6

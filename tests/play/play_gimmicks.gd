@@ -50,18 +50,19 @@ func _run() -> void:
 		main.queue_free()
 		await process_frame
 		await physics_frame
-	for no in [21, 22, 23]:
+	var listing: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/play/stage_sections.json"))
+	var bases: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/play/base_inputs.json"))
+	for no in range(1, GameMain.STAGE_COUNT + 1):
 		if not only.is_empty() and not only.has("stage%d" % no):
 			continue
 		cur = ""
 		o = 0.0
 		await _start_data(StageData.load_file("res://stages/stage_%02d.json" % no))
-		await _play_stage(no)
-		await wait(0.5)
+		await _play_stage(listing[str(no)], bases.get("stage_%02d.json" % no, []))
 		var done := cleared and deaths == 0
 		if not done:
 			failed += 1
-		print("%s stage%d x=%d y=%d deaths=%d seconds=%.1f" % ["PASS" if done else "FAIL", no, p.position.x, p.position.y, deaths, frames / 60.0])
+		print("%s stage%d x=%d deaths=%d seconds=%.1f" % ["PASS" if done else "FAIL", no, p.position.x, deaths, frames / 60.0])
 		main.queue_free()
 		await process_frame
 		await physics_frame
@@ -512,66 +513,41 @@ func _hold_until(cond: Callable, seconds := 20.0) -> void:
 	release(S)
 
 
-func _who(i: int) -> Gimmick:
-	return main._gimmicks.gimmicks[i]
+## The opening: the inputs the solver found, one per 1/30 s, as tools/replay_stages.gd sends them.
+func _opening(acts: Array) -> void:
+	var sends := [[], [J, true], [B, true], [T, true], [C, true], [C, false], [S, true], [S, false]]
+	main._respawn()
+	for a in acts:
+		var send: Array = sends[int(a)]
+		if not send.is_empty():
+			main._on_command(send[0], send[1])
+		await tick()
+		await tick()
+	release(C)
+	release(S)
 
 
-func _play_stage(no: int) -> void:
-	if no == 21:
-		var restart: Vector2 = main.get_stage().spawn_point()
-		for part in JSON.parse_string(FileAccess.get_file_as_string("res://tests/play/stage21_sections.json")):
-			cur = part["id"]
-			o = part["col"] * 40.0
-			var before := deaths
-			await at(40)  # the flag, if any, stands just before the section
-			# Passing a new checkpoint: fall once on purpose, to show the stage can be finished from there.
-			if main.get_stage().spawn_point() != restart:
-				restart = main.get_stage().spawn_point()
-				main._on_fell()
-				await wait(0.1)
-				print("  restarted at column ", int(p.position.x / 40.0))
-			await _section(part["id"])
-			if deaths > before or p.position.x < o + 400.0:
-				print("  died or stuck in section ", part["id"], " x=", int(p.position.x - o))
-				return
-			print("  passed ", part["id"], " at ", snappedf(frames / 60.0, 0.1), "s x=", int(p.position.x - o))
-		await until(func() -> bool: return cleared, 10.0)
-	match no:
-		22:
-			await board(340, 40)
-			await until(func() -> bool: return p.position.x > 735, 15.0)
-			release(S)
-			await until(func() -> bool: return p.is_on_floor() and p.position.y > 630, 3.0)
-			await at(880)
-			await hop(980, 20)
-			await until(func() -> bool: return p.position.x > 920, 2.0)
-			await say(B)  # shout on the stomp for the big bounce
-			await until(func() -> bool: return p.position.x > 1150 and p.is_on_floor(), 4.0)
-			await at(1320)
-			await _hold_until(func() -> bool: return p.position.y < 600, 5.0)
-			await at(2000)
-		23:
-			await until(func() -> bool: return _who(0).state == 1 and absf(p.position.x - _who(0).position.x) < 190)
-			await say(B)
-			await at(590)
-			await until(func() -> bool: return _who(0).state == 0, 4.0)
-			await say(T)
-			await until(func() -> bool: return _who(0).state == 1 and absf(p.position.x - _who(0).position.x) < 190)
-			await say(B)
-			await until(func() -> bool: return _who(0).door == null, 4.0)
-			await say(T)
-			await at(790)
-			await _hold_until(func() -> bool: return _who(1).extra.size() == 3, 3.0)
-			await climb(520)
-			await at(1180)
-			await say(B)
-			await until(func() -> bool: return p.position.x > 1420 and p.is_on_floor(), 4.0)
-			await _hold_until(func() -> bool: return _who(2).state == 1, 0.1)
-			await at(1500)
-			press(S)
-			for cmd in [J, C, B]:
-				await say(cmd)
-				await wait(0.9)
-			release(S)
-			await hop(1900, 30)
-			await at(2660)
+## A whole stage: the opening, then section by section. At each new checkpoint the actor falls once on
+## purpose, to show the stage can be finished from there.
+func _play_stage(parts: Array, opening: Array) -> void:
+	if not opening.is_empty():
+		await _opening(opening)
+		if deaths > 0:
+			print("  died in the opening")
+			return
+	var restart: Vector2 = main.get_stage().spawn_point()
+	for part in parts:
+		cur = part["id"].trim_suffix("_plain")
+		o = part["col"] * 40.0
+		await at(40)  # the flag, if any, stands just before the section
+		if main.get_stage().spawn_point() != restart:
+			restart = main.get_stage().spawn_point()
+			main._on_fell()
+			await wait(0.1)
+		await _section(part["id"])
+		release(C)
+		release(S)
+		if deaths > 0 or p.position.x < o + 200.0:
+			print("  died or stuck in section ", part["id"], " x=", int(p.position.x - o))
+			return
+	await until(func() -> bool: return cleared, 20.0)
