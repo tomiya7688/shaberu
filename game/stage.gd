@@ -37,6 +37,7 @@ var _spikes: Array[Vector2i] = []
 var _fires: Array[Vector2i] = []
 var _checkpoints: Array[Vector2i] = []
 var _restart := Vector2i.ZERO  # S, or the last checkpoint passed
+var _kept_keys: Dictionary = {}  # keys held when the last checkpoint was passed
 var _keys_taken: Dictionary = {}  # Vector2i -> true
 var _solid_runs: Array[Rect2] = []
 var _cleared := false
@@ -83,6 +84,7 @@ func load_data(d: StageData) -> void:
 	_goal = d.cells("G")[0]
 	_checkpoints = d.cells("C")
 	_restart = _spawn
+	_kept_keys.clear()
 	_keys = d.cells("K")
 	_spikes = d.cells("^")
 	_fires = d.cells("F")
@@ -108,7 +110,7 @@ func _add_body(r: Rect2) -> void:
 
 ## Respawn / retry state: keys back, not cleared, fire clock back to 0.
 func reset() -> void:
-	_keys_taken.clear()
+	_keys_taken = _kept_keys.duplicate()
 	_cleared = false
 	_clock = 0.0
 	fire_off_until = 0.0
@@ -182,6 +184,7 @@ func check(feet: Vector2) -> void:
 	for k in _checkpoints:
 		if c.x >= k.x and k.x > _restart.x:
 			_restart = k
+			_kept_keys = _keys_taken.duplicate()
 			queue_redraw()
 	if _keys.has(c) and not _keys_taken.has(c):
 		_keys_taken[c] = true

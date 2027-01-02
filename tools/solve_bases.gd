@@ -20,7 +20,12 @@ func _init() -> void:
 		if raw.is_empty():
 			print("FAIL ", f, ": not clearable")
 			continue
-		out[f] = Sim.centre(lv, raw, 8, 40)
+		var acts: Array = Sim.centre(lv, raw, 8, 40)
+		# The real game clips a ledge corner in stage 20 that the solver does not: press that jump later.
+		if f == "stage_20.json" and int(acts[218]) != 0 and int(acts[220]) == 0:
+			acts[220] = acts[218]
+			acts[218] = 0
+		out[f] = acts
 		print("solved ", f)
 	var path := "res://tests/play/base_inputs.json" if args.size() != 2 else "res://build/logs/base_%s.json" % args[0]
 	FileAccess.open(path, FileAccess.WRITE).store_string(JSON.stringify(out))

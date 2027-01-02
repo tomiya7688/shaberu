@@ -111,6 +111,23 @@ func test_checkpoint_moves_the_restart_point() -> String:
 	return "" if after == StageData.feet(Vector2i(19, 15)) and again == start else "restart %s" % after
 
 
+func test_keys_survive_a_fall_after_a_checkpoint() -> String:
+	var d := StageData.new()
+	for y in StageData.ROWS:
+		d.rows.append("#".repeat(40) if y >= 16 else ".".repeat(40))
+	d.rows[15] = "..S..K...." + ".".repeat(9) + "C" + "....K" + ".".repeat(13) + "G."
+	var st := Stage.new()
+	st.load_data(d)
+	for x in [5, 19, 24]:
+		st.check(StageData.feet(Vector2i(x, 15)))
+	st.reset()
+	var kept := st.keys_taken()
+	st.load_data(d)
+	var fresh := st.keys_taken()
+	st.free()
+	return "" if kept == 1 and fresh == 0 else "kept %d, fresh %d" % [kept, fresh]
+
+
 func test_far_characters_sleep() -> String:
 	return _check("marching_duck", func() -> bool:
 		p.position = Vector2(3000, 640); var x := g.position.x; _run(1.0); _say(&"turn")

@@ -58,7 +58,7 @@ func _run() -> void:
 		cur = ""
 		o = 0.0
 		await _start_data(StageData.load_file("res://stages/stage_%02d.json" % no))
-		await _play_stage(listing[str(no)], bases.get("stage_%02d.json" % no, []))
+		await _play_stage(listing[str(no)], bases.get("stage_%02d.json" % no, []), no)
 		var done := cleared and deaths == 0
 		if not done:
 			failed += 1
@@ -497,7 +497,7 @@ func _section(id: String) -> void:
 			await at(640)
 		"ladder_giraffe", "photographer":
 			await _play(id)
-			await at(700)
+			await wait(1.5)  # walk up to the wall and stand on the top step against it
 			await say(B)
 			await until(func() -> bool: return p.position.x > o + 900 and p.is_on_floor(), 4.0)
 		"fire_octopus":
@@ -514,24 +514,34 @@ func _hold_until(cond: Callable, seconds := 20.0) -> void:
 
 
 ## The opening: the inputs the solver found, one per 1/30 s, as tools/replay_stages.gd sends them.
-func _opening(acts: Array) -> void:
+func _opening(acts: Array, stage_no: int) -> void:
 	var sends := [[], [J, true], [B, true], [T, true], [C, true], [C, false], [S, true], [S, false]]
 	main._respawn()
+	var trace := OS.has_environment("PLAY_TRACE")
+	var Sim = load("res://tools/stage_sim.gd")
+	var lv = Sim.make_level(StageData.load_file("res://tools/stage_bases/stage_%02d.json" % stage_no)) if trace else null
+	var body = Sim.spawn_body(lv) if trace else null
+	var off := false
 	for a in acts:
+		if trace:
+			Sim.slot(lv, body, int(a))
 		var send: Array = sends[int(a)]
 		if not send.is_empty():
 			main._on_command(send[0], send[1])
 		await tick()
 		await tick()
+		if trace and not off and p.position.distance_to(Vector2(body.fx, body.fy)) > 6.0:
+			off = true
+			print("  opening differs at ", frames / 60.0, "s game=", p.position.round(), " solver=", Vector2(body.fx, body.fy).round(), " clock=", main.get_stage().clock())
 	release(C)
 	release(S)
 
 
 ## A whole stage: the opening, then section by section. At each new checkpoint the actor falls once on
 ## purpose, to show the stage can be finished from there.
-func _play_stage(parts: Array, opening: Array) -> void:
+func _play_stage(parts: Array, opening: Array, stage_no: int) -> void:
 	if not opening.is_empty():
-		await _opening(opening)
+		await _opening(opening, stage_no)
 		if deaths > 0:
 			print("  died in the opening")
 			return
@@ -544,6 +554,8 @@ func _play_stage(parts: Array, opening: Array) -> void:
 			restart = main.get_stage().spawn_point()
 			main._on_fell()
 			await wait(0.1)
+		if OS.has_environment("PLAY_TRACE"):
+			print("  -> ", part["id"], " x=", int(p.position.x - o), " y=", int(p.position.y), " floor=", p.is_on_floor(), " stopped=", p.stopped, " dir=", p.direction)
 		await _section(part["id"])
 		release(C)
 		release(S)
